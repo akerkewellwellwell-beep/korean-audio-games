@@ -41,6 +41,18 @@ button{cursor:pointer;font-family:inherit}
 .pick.wrong{border-color:#e74c3c;background:rgba(231,76,60,.3)}
 .pick.dim{opacity:.45}
 .pick .num{display:block;font-size:14px;opacity:.75;margin-bottom:6px}
+.memgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;max-width:460px;margin:16px auto}
+.memcard{aspect-ratio:3/4;background:none;border:none;padding:0;perspective:600px;cursor:pointer}
+.memcard:disabled{cursor:default}
+.memcard .inner{position:relative;display:block;width:100%;height:100%;transform-style:preserve-3d;transition:transform .45s}
+.memcard.open .inner,.memcard.found .inner{transform:rotateY(180deg)}
+.memcard .face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:12px;display:flex;align-items:center;justify-content:center}
+.memcard .backface{background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.3);font-size:1.5rem;font-weight:700;color:rgba(255,255,255,.85)}
+.memcard .front{transform:rotateY(180deg);background:#f7f4ec;color:#26221c;border:1px solid rgba(0,0,0,.15);overflow:hidden;padding:6px}
+.memcard .front img{width:72%;height:72%;object-fit:contain}
+.memcard .front .word{font-size:1.2rem;font-weight:700;text-align:center;line-height:1.25;padding:2px}
+.memcard.found .front{border:2px solid #2ecc71;box-shadow:0 0 12px rgba(46,204,113,.45)}
+@media(max-width:480px){.memgrid{grid-template-columns:repeat(3,1fr);max-width:340px}}
 .feedback{margin-top:16px;padding:16px;border-radius:12px;font-size:1.05rem;display:none;line-height:1.5}
 .feedback.show{display:block}
 .feedback.good{background:rgba(46,204,113,.2);border:1px solid #2ecc71}
@@ -70,6 +82,7 @@ label{display:block;margin:12px 0 6px;font-size:.95rem;opacity:.9}
     <button class="menu-btn" onclick="showSetup('g1')">1️⃣ Картинка и звук <small>Совпадает ли услышанное корейское слово с картинкой? Кнопки «Да / Нет», «Снова прослушать», после ответа — объяснение</small></button>
     <button class="menu-btn" onclick="showSetup('g2')">2️⃣ Пропущенное слово <small>Говорят 3 слова, на экране 4 картинки — найди картинку, которую НЕ назвали</small></button>
     <button class="menu-btn" onclick="showSetup('g3')">3️⃣ Не та картинка <small>3 картинки, по записи называют 3 слова — одно не совпадает со своей картинкой. Угадай какое</small></button>
+    <button class="menu-btn" onclick="showSetup('g4')">4️⃣ Найди пару <small>Памятка: 12 закрытых карточек — слова и картинки. Сбери все 6 пар: пара найдена — ходишь снова, промах — ход переходит сопернику</small></button>
   </section>
 
   <!-- НАСТРОЙКА -->
@@ -167,6 +180,28 @@ label{display:block;margin:12px 0 6px;font-size:.95rem;opacity:.9}
       <div class="feedback" id="g3-fb"></div>
       <div class="row" style="margin-top:14px">
         <button class="btn btn-gray" id="g3-next" style="display:none" onclick="g3Next()">Дальше ➜</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ИГРА 4 -->
+  <section id="s-g4" class="screen">
+    <div class="top">
+      <button class="btn btn-gray" onclick="toMenu()">🏠 Меню</button>
+      <div class="round-info" id="g4-round"></div>
+    </div>
+    <div class="scorebar">
+      <div class="team" id="g4-t1"></div>
+      <div class="turn" id="g4-turn"></div>
+      <div class="team" id="g4-t2"></div>
+    </div>
+    <div class="card">
+      <div class="question">Найди пары: слово + картинка</div>
+      <div class="hint">Открывай по две карточки. Если слово и картинка совпадают — пара остаётся открытой, и ваша команда ходит снова. Если нет — карточки закроются, и ход переходит сопернику.</div>
+      <div class="memgrid" id="g4-cards"></div>
+      <div class="feedback" id="g4-fb"></div>
+      <div class="row" style="margin-top:14px">
+        <button class="btn btn-gray" id="g4-next" style="display:none" onclick="g4Next()">Новая игра ➜</button>
       </div>
     </div>
   </section>
@@ -368,7 +403,7 @@ function updateVoiceNote(){
 
 /* ---------- общее ---------- */
 let mode='teams',names=['Команда 1','Команда 2'],scores=[0,0],current=0,roundNo=1,pendingGame='g1';
-const GAME_TITLES={g1:'1️⃣ Картинка и звук',g2:'2️⃣ Пропущенное слово',g3:'3️⃣ Не та картинка'};
+const GAME_TITLES={g1:'1️⃣ Картинка и звук',g2:'2️⃣ Пропущенное слово',g3:'3️⃣ Не та картинка',g4:'4️⃣ Найди пару'};
 
 function show(name){
   stopAudio();
@@ -393,7 +428,7 @@ function startGame(g){
   names[0]=$('name1').value.trim()||names[0];
   names[1]=$('name2').value.trim()||names[1];
   scores=[0,0];current=0;roundNo=1;
-  if(g==='g1')startG1();else if(g==='g2')startG2();else startG3();
+  if(g==='g1')startG1();else if(g==='g2')startG2();else if(g==='g3')startG3();else startG4();
 }
 function paintScores(p){
   $(p+'-t1').textContent=names[0]+': '+scores[0];
@@ -528,6 +563,68 @@ function g3Pick(i){
   $('g3-next').style.display='inline-block';
 }
 function g3Next(){nextTurn('g3',g3Round);}
+
+/* ---------- ИГРА 4: памятка — найди пары ---------- */
+const G4_PAIRS=6;
+let g4=null;
+function startG4(){show('g4');paintScores('g4');g4NewBoard(false);}
+function g4NewBoard(resetScores){
+  if(resetScores){scores=[0,0];current=1-current;roundNo=1;paintScores('g4');}
+  const idxs=shuffle(WORDS.map((_,i)=>i)).slice(0,G4_PAIRS);
+  const cards=[];
+  idxs.forEach(idx=>{cards.push({kind:'w',idx,found:false});cards.push({kind:'i',idx,found:false});});
+  g4={cards:shuffle(cards),first:null,lock:false,found:0};
+  const c=$('g4-cards');c.innerHTML='';
+  g4.cards.forEach((cd,i)=>{
+    const b=document.createElement('button');
+    b.className='memcard';b.id='g4-c'+i;
+    b.innerHTML='<span class="inner"><span class="face backface">한</span><span class="face front">'+(cd.kind==='w'?'<span class="word">'+WORDS[cd.idx].w+'</span>':'<img src="'+imgSrc(cd.idx)+'" alt="">')+'</span></span>';
+    b.onclick=()=>g4Click(i);
+    c.appendChild(b);
+  });
+  $('g4-fb').className='feedback';$('g4-fb').innerHTML='';
+  $('g4-next').style.display='none';
+  g4PaintRound();
+}
+function g4PaintRound(){$('g4-round').textContent='Пары: '+g4.found+'/'+G4_PAIRS;}
+function g4SetOpen(i,open,found){
+  const el=$('g4-c'+i);
+  el.classList.toggle('open',open);
+  if(found){el.classList.add('found');el.disabled=true;}
+}
+function g4Click(i){
+  if(!g4||g4.lock)return;
+  const cd=g4.cards[i];
+  if(cd.found||i===g4.first)return;
+  g4SetOpen(i,true,false);
+  if(g4.first===null){g4.first=i;return;}
+  const j=g4.first;g4.first=null;
+  const a=g4.cards[j];
+  if(a.kind!==cd.kind&&a.idx===cd.idx){
+    a.found=cd.found=true;
+    g4.found++;
+    scores[current]++;
+    paintScores('g4');g4PaintRound();
+    g4SetOpen(j,true,true);g4SetOpen(i,true,true);
+    if(g4.found===G4_PAIRS)g4End();
+  }else{
+    g4.lock=true;
+    setTimeout(()=>{
+      g4SetOpen(j,false,false);g4SetOpen(i,false,false);
+      g4.lock=false;
+      nextTurn('g4',g4PaintRound);
+    },1000);
+  }
+}
+function g4End(){
+  g4.lock=true;
+  const fb=$('g4-fb');
+  fb.className='feedback show good';
+  const win=scores[0]===scores[1]?'Ничья!':(scores[0]>scores[1]?names[0]+' — победили!':names[1]+' — победили!');
+  fb.innerHTML='🎉 <b>Все пары найдены!</b><br>'+win+'<br>Пары: '+names[0]+' — '+scores[0]+', '+names[1]+' — '+scores[1];
+  $('g4-next').style.display='inline-block';
+}
+function g4Next(){g4NewBoard(true);}
 </script>
 </body>
 </html>
