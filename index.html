@@ -281,18 +281,19 @@ function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor
 function randInt(n){return Math.floor(Math.random()*n)}
 
 /* ---------- звук: записи из папки звук/, резерв — голос браузера ---------- */
-let audioOk=null,audioCache={},seqTimer=null;
+let audioOk=null,seqTimer=null,currentAudio=null;
 function stopAudio(){
   if(seqTimer){clearTimeout(seqTimer);seqTimer=null;}
-  if(currentAudio){try{currentAudio.pause();}catch(e){} currentAudio=null;}
+  if(currentAudio){
+    try{currentAudio.onended=null;currentAudio.onerror=null;currentAudio.pause();currentAudio.removeAttribute('src');currentAudio.load();}catch(e){}
+    currentAudio=null;
+  }
   speechSynthesis.cancel();
 }
-function nextAudio(idx){
+function freshAudio(idx){
   const fn=String(idx+1).padStart(3,'0')+'.mp3';
-  if(!audioCache[fn])audioCache[fn]=new Audio('звук/'+fn);
-  return audioCache[fn];
+  return new Audio('звук/'+fn);
 }
-let currentAudio=null;
 function ttsWord(idx){
   const w=WORDS[idx];
   const u=new SpeechSynthesisUtterance();
@@ -311,8 +312,7 @@ function ttsWords(idxs){
 }
 function playWord(idx){
   stopAudio();
-  const a=nextAudio(idx);
-  a.currentTime=0;
+  const a=freshAudio(idx);
   currentAudio=a;
   const p=a.play();
   if(p&&p.catch)p.catch(()=>{audioOk=false;updateVoiceNote();ttsWord(idx);});
@@ -322,8 +322,8 @@ function playSeq(idxs){
   let i=0;
   const step=()=>{
     if(i>=idxs.length){currentAudio=null;return;}
-    const a=nextAudio(idxs[i]);
-    a.currentTime=0;
+    const a=freshAudio(idxs[i]);
+    currentAudio=a;
     let fired=false;
     const go=()=>{
       if(fired)return;fired=true;
