@@ -30,9 +30,11 @@ button{cursor:pointer;font-family:inherit}
 .team{font-size:1.05rem;font-weight:700}
 .team.active-turn{color:#ffd54f}
 .turn{font-size:.85rem;opacity:.85;text-align:center}
-.pic{font-size:96px;text-align:center;margin:18px 0;line-height:1.2}
+.pic{text-align:center;margin:18px 0;line-height:1.2}
+.pic img{width:128px;height:128px}
 .cards{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
 .pick{background:rgba(255,255,255,.1);border:2px solid rgba(255,255,255,.25);border-radius:16px;padding:16px;font-size:72px;line-height:1.1;cursor:pointer;transition:.15s;color:#fff;min-width:110px}
+.pick img{width:80px;height:80px;display:block;margin:0 auto}
 .pick:hover{background:rgba(255,255,255,.25);transform:scale(1.05)}
 .pick:disabled{cursor:default;transform:none}
 .pick.correct{border-color:#2ecc71;background:rgba(46,204,113,.3)}
@@ -44,6 +46,7 @@ button{cursor:pointer;font-family:inherit}
 .feedback.good{background:rgba(46,204,113,.2);border:1px solid #2ecc71}
 .feedback.bad{background:rgba(231,76,60,.2);border:1px solid #e74c3c}
 .feedback b{font-size:1.15rem}
+.fbimg{width:26px;height:26px;vertical-align:-6px;margin:0 3px}
 .question{font-size:1.25rem;text-align:center;font-weight:700;margin-bottom:8px}
 .hint{text-align:center;opacity:.7;font-size:.95rem;margin-bottom:6px}
 .top{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;gap:10px}
@@ -402,6 +405,8 @@ function paintScores(p){
 }
 function nextTurn(p,fn){current=1-current;roundNo++;paintScores(p);fn();}
 const wName=i=>{const w=WORDS[i];return '«'+w.w+'» ('+w.r+', '+w.ru+')';};
+const imgSrc=i=>'картинки/'+String(i+1).padStart(3,'0')+'.png';
+const imgTag=i=>'<img class="fbimg" src="'+imgSrc(i)+'" alt="">';
 
 /* ---------- ИГРА 1: картинка и звук ---------- */
 let g1=null;
@@ -412,7 +417,7 @@ function g1Round(){
   let wordIdx=picIdx;
   if(!match){do{wordIdx=randInt(WORDS.length);}while(wordIdx===picIdx);}
   g1={picIdx,wordIdx,match,answered:false};
-  $('g1-pic').textContent=WORDS[picIdx].e;
+  $('g1-pic').innerHTML='<img src="'+imgSrc(picIdx)+'" alt="">';
   $('g1-hint').textContent='Слушайте слово и решите, совпадает ли оно с картинкой';
   $('g1-fb').className='feedback';$('g1-fb').innerHTML='';
   $('g1-next').style.display='none';
@@ -428,8 +433,8 @@ function g1Answer(yes){
   const fb=$('g1-fb');
   fb.className='feedback show '+(ok?'good':'bad');
   fb.innerHTML=(ok?'✅ <b>Верно!</b><br>':'❌ <b>Неверно.</b><br>')+
-    'Картинка: '+WORDS[g1.picIdx].e+' '+wName(g1.picIdx)+'<br>'+
-    'Слово: '+wName(g1.wordIdx)+'<br>'+
+    'Картинка: '+imgTag(g1.picIdx)+wName(g1.picIdx)+'<br>'+
+    'Слово: '+imgTag(g1.wordIdx)+wName(g1.wordIdx)+'<br>'+
     (g1.match?'Слово совпадает с картинкой.':'Слово НЕ совпадает с картинкой.');
   $('g1-yes').disabled=true;$('g1-no').disabled=true;$('g1-replay').disabled=true;
   $('g1-next').style.display='inline-block';
@@ -445,7 +450,7 @@ function g2Round(){
   const c=$('g2-cards');c.innerHTML='';
   pics.forEach((idx,i)=>{
     const b=document.createElement('button');
-    b.className='pick';b.textContent=WORDS[idx].e;
+    b.className='pick';b.innerHTML='<img src="'+imgSrc(idx)+'" alt="">';
     b.onclick=()=>g2Pick(i);
     c.appendChild(b);
   });
@@ -472,7 +477,7 @@ function g2Pick(i){
   fb.className='feedback show '+(ok?'good':'bad');
   fb.innerHTML=(ok?'✅ <b>Верно!</b><br>':'❌ <b>Неверно.</b><br>')+
     'Сказали: '+spoken.join(', ')+'<br>'+
-    'Не назвали: '+WORDS[g2.pics[g2.silent]].e+' '+wName(g2.pics[g2.silent]);
+    'Не назвали: '+imgTag(g2.pics[g2.silent])+wName(g2.pics[g2.silent]);
   $('g2-replay').disabled=true;
   $('g2-next').style.display='inline-block';
 }
@@ -493,7 +498,7 @@ function g3Round(){
   pics.forEach((idx,i)=>{
     const b=document.createElement('button');
     b.className='pick';
-    b.innerHTML='<span class="num">№ '+(i+1)+'</span>'+WORDS[idx].e;
+    b.innerHTML='<span class="num">№ '+(i+1)+'</span><img src="'+imgSrc(idx)+'" alt="">';
     b.onclick=()=>g3Pick(i);
     c.appendChild(b);
   });
@@ -518,7 +523,7 @@ function g3Pick(i){
   fb.className='feedback show '+(ok?'good':'bad');
   fb.innerHTML=(ok?'✅ <b>Верно!</b><br>':'❌ <b>Неверно.</b><br>')+
     'Слова по порядку: '+g3.words.map(wName).join(', ')+'<br>'+
-    'Картинка №'+(g3.m+1)+': '+WORDS[g3.pics[g3.m]].e+' '+WORDS[g3.pics[g3.m]].ru+', а слово было '+wName(g3.words[g3.m])+' — вот это не совпадает.';
+    'Картинка №'+(g3.m+1)+': '+imgTag(g3.pics[g3.m])+WORDS[g3.pics[g3.m]].ru+', а слово было '+imgTag(g3.words[g3.m])+wName(g3.words[g3.m])+' — вот это не совпадает.';
   $('g3-replay').disabled=true;
   $('g3-next').style.display='inline-block';
 }
