@@ -1,0 +1,528 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>🎧 Аудио-игры: корейский язык</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Segoe UI',system-ui,-apple-system,sans-serif;background:linear-gradient(135deg,#1e3a5f 0%,#2d1e5f 100%);min-height:100vh;color:#fff}
+#app{max-width:720px;margin:0 auto;padding:16px}
+h1{text-align:center;margin:24px 0 8px;font-size:2rem}
+.subtitle{text-align:center;opacity:.75;margin-bottom:8px}
+.voiicenote{text-align:center;opacity:.6;font-size:.85rem;margin-bottom:20px}
+.screen{display:none}
+.screen.active{display:block}
+.card{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.15);border-radius:16px;padding:20px;margin-bottom:16px}
+.menu-btn{display:block;width:100%;margin:12px 0;padding:18px;font-size:1.1rem;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.2);color:#fff;border-radius:14px;cursor:pointer;text-align:left;transition:.2s;font-family:inherit}
+.menu-btn:hover{background:rgba(255,255,255,.22)}
+.menu-btn small{opacity:.7;display:block;margin-top:4px;font-weight:400}
+button{cursor:pointer;font-family:inherit}
+.btn{border:none;border-radius:12px;padding:14px 22px;font-size:1.05rem;font-weight:600;transition:.15s}
+.btn:active{transform:scale(.97)}
+.btn-green{background:#2ecc71;color:#08341c}
+.btn-red{background:#e74c3c;color:#fff}
+.btn-blue{background:#3498db;color:#fff}
+.btn-gray{background:rgba(255,255,255,.18);color:#fff}
+.btn:disabled{opacity:.4;cursor:not-allowed}
+.row{display:flex;gap:12px;flex-wrap:wrap;justify-content:center}
+.scorebar{display:flex;justify-content:space-between;align-items:center;background:rgba(0,0,0,.25);border-radius:14px;padding:12px 18px;margin-bottom:16px;gap:8px}
+.team{font-size:1.05rem;font-weight:700}
+.team.active-turn{color:#ffd54f}
+.turn{font-size:.85rem;opacity:.85;text-align:center}
+.pic{font-size:96px;text-align:center;margin:18px 0;line-height:1.2}
+.cards{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+.pick{background:rgba(255,255,255,.1);border:2px solid rgba(255,255,255,.25);border-radius:16px;padding:16px;font-size:72px;line-height:1.1;cursor:pointer;transition:.15s;color:#fff;min-width:110px}
+.pick:hover{background:rgba(255,255,255,.25);transform:scale(1.05)}
+.pick:disabled{cursor:default;transform:none}
+.pick.correct{border-color:#2ecc71;background:rgba(46,204,113,.3)}
+.pick.wrong{border-color:#e74c3c;background:rgba(231,76,60,.3)}
+.pick.dim{opacity:.45}
+.pick .num{display:block;font-size:14px;opacity:.75;margin-bottom:6px}
+.feedback{margin-top:16px;padding:16px;border-radius:12px;font-size:1.05rem;display:none;line-height:1.5}
+.feedback.show{display:block}
+.feedback.good{background:rgba(46,204,113,.2);border:1px solid #2ecc71}
+.feedback.bad{background:rgba(231,76,60,.2);border:1px solid #e74c3c}
+.feedback b{font-size:1.15rem}
+.question{font-size:1.25rem;text-align:center;font-weight:700;margin-bottom:8px}
+.hint{text-align:center;opacity:.7;font-size:.95rem;margin-bottom:6px}
+.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;gap:10px}
+input[type=text]{background:rgba(0,0,0,.3);border:1px solid rgba(255,255,255,.3);border-radius:10px;padding:10px 14px;color:#fff;font-size:1rem;width:100%;font-family:inherit}
+label{display:block;margin:12px 0 6px;font-size:.95rem;opacity:.9}
+.radio-row{display:flex;gap:10px;flex-wrap:wrap}
+.radio-row label{display:flex;align-items:center;gap:6px;background:rgba(255,255,255,.1);padding:10px 14px;border-radius:10px;cursor:pointer;margin:0;font-weight:400}
+.big-listen{font-size:1.15rem;padding:16px 30px}
+.round-info{text-align:center;opacity:.75;font-weight:600}
+#setup-title{font-size:1.4rem;font-weight:700;text-align:center;margin-bottom:14px}
+</style>
+</head>
+<body>
+<div id="app">
+
+  <!-- МЕНЮ -->
+  <section id="s-menu" class="screen active">
+    <h1>🎧 Аудио-игры</h1>
+    <p class="subtitle">Корейский язык — базовые слова из уроков 01–07 учебника</p>
+    <p class="voiicenote" id="voice-note">🔊 Проверяю звук…</p>
+    <button class="menu-btn" onclick="showSetup('g1')">1️⃣ Картинка и звук <small>Совпадает ли услышанное корейское слово с картинкой? Кнопки «Да / Нет», «Снова прослушать», после ответа — объяснение</small></button>
+    <button class="menu-btn" onclick="showSetup('g2')">2️⃣ Пропущенное слово <small>Говорят 3 слова, на экране 4 картинки — найди картинку, которую НЕ назвали</small></button>
+    <button class="menu-btn" onclick="showSetup('g3')">3️⃣ Не та картинка <small>3 картинки, по записи называют 3 слова — одно не совпадает со своей картинкой. Угадай какое</small></button>
+  </section>
+
+  <!-- НАСТРОЙКА -->
+  <section id="s-setup" class="screen">
+    <div class="card">
+      <div id="setup-title">Игра</div>
+      <label>Кто играет?</label>
+      <div class="radio-row">
+        <label><input type="radio" name="mode" value="teams" checked onchange="setMode('teams')"> 2 команды</label>
+        <label><input type="radio" name="mode" value="players" onchange="setMode('players')"> 2 человека</label>
+      </div>
+      <label id="name1label">Название 1-й команды</label>
+      <input type="text" id="name1" value="Команда 1">
+      <label id="name2label">Название 2-й команды</label>
+      <input type="text" id="name2" value="Команда 2">
+      <div class="row" style="margin-top:18px">
+        <button class="btn btn-gray" onclick="toMenu()">← Назад</button>
+        <button class="btn btn-green" onclick="startGame(pendingGame)">Играть ➜</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ИГРА 1 -->
+  <section id="s-g1" class="screen">
+    <div class="top">
+      <button class="btn btn-gray" onclick="toMenu()">🏠 Меню</button>
+      <div class="round-info" id="g1-round"></div>
+    </div>
+    <div class="scorebar">
+      <div class="team" id="g1-t1"></div>
+      <div class="turn" id="g1-turn"></div>
+      <div class="team" id="g1-t2"></div>
+    </div>
+    <div class="card">
+      <div class="question">Соответствует ли картина звуку?</div>
+      <div class="pic" id="g1-pic"></div>
+      <div class="hint" id="g1-hint">Слушайте слово и решите, совпадает ли оно с картинкой</div>
+      <div class="row">
+        <button class="btn btn-blue big-listen" id="g1-replay" onclick="g1Replay()">🔊 Снова прослушать</button>
+      </div>
+      <div class="row" style="margin-top:12px">
+        <button class="btn btn-red" id="g1-no" onclick="g1Answer(false)">✖ Нет</button>
+        <button class="btn btn-green" id="g1-yes" onclick="g1Answer(true)">✔ Да</button>
+      </div>
+      <div class="feedback" id="g1-fb"></div>
+      <div class="row" style="margin-top:14px">
+        <button class="btn btn-gray" id="g1-next" style="display:none" onclick="g1Next()">Дальше ➜</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ИГРА 2 -->
+  <section id="s-g2" class="screen">
+    <div class="top">
+      <button class="btn btn-gray" onclick="toMenu()">🏠 Меню</button>
+      <div class="round-info" id="g2-round"></div>
+    </div>
+    <div class="scorebar">
+      <div class="team" id="g2-t1"></div>
+      <div class="turn" id="g2-turn"></div>
+      <div class="team" id="g2-t2"></div>
+    </div>
+    <div class="card">
+      <div class="question">Найди слово, которое НЕ сказали</div>
+      <div class="hint">Прослушай запись: назовут 3 слова из 4 картинок. Нажми на картинку, которую не назвали.</div>
+      <div class="cards" id="g2-cards" style="margin:16px 0"></div>
+      <div class="row">
+        <button class="btn btn-blue big-listen" id="g2-replay" onclick="g2Replay()">🔊 Снова прослушать</button>
+      </div>
+      <div class="feedback" id="g2-fb"></div>
+      <div class="row" style="margin-top:14px">
+        <button class="btn btn-gray" id="g2-next" style="display:none" onclick="g2Next()">Дальше ➜</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ИГРА 3 -->
+  <section id="s-g3" class="screen">
+    <div class="top">
+      <button class="btn btn-gray" onclick="toMenu()">🏠 Меню</button>
+      <div class="round-info" id="g3-round"></div>
+    </div>
+    <div class="scorebar">
+      <div class="team" id="g3-t1"></div>
+      <div class="turn" id="g3-turn"></div>
+      <div class="team" id="g3-t2"></div>
+    </div>
+    <div class="card">
+      <div class="question">Какое слово не совпадает с картинкой?</div>
+      <div class="hint">На экране 3 картинки, по записи называют 3 слова по порядку (№1, №2, №3). Одно слово не подходит к своей картинке — нажми на неё.</div>
+      <div class="cards" id="g3-cards" style="margin:16px 0"></div>
+      <div class="row">
+        <button class="btn btn-blue big-listen" id="g3-replay" onclick="g3Replay()">🔊 Снова прослушать</button>
+      </div>
+      <div class="feedback" id="g3-fb"></div>
+      <div class="row" style="margin-top:14px">
+        <button class="btn btn-gray" id="g3-next" style="display:none" onclick="g3Next()">Дальше ➜</button>
+      </div>
+    </div>
+  </section>
+
+</div>
+
+<script>
+/* ================= СЛОВАРЬ (уроки 01–07 учебника) =================
+   w — корейское слово (хангыль), r — транскрипция, e — эмодзи-картинка, ru — перевод.
+   Аудио: папка звук/, файл NNN.mp3, где NNN — номер слова в этом списке (с 001). */
+const WORDS = [
+  // Урок 01 — профессии
+  {w:'학생',    r:'саехак',      e:'🧑‍🎓', ru:'студент'},
+  {w:'선생님',  r:'сонсэнним',   e:'🧑‍🏫', ru:'учитель'},
+  {w:'회사원',  r:'хосаон',      e:'👔',   ru:'офисный работник'},
+  {w:'의사',    r:'иса',         e:'👨‍⚕️', ru:'врач'},
+  {w:'가수',    r:'гасу',        e:'🎤',   ru:'певец'},
+  {w:'경찰',    r:'кепхоль',     e:'👮',   ru:'полицейский'},
+  {w:'은행원',  r:'унхэнгвон',   e:'🏦',   ru:'банкир'},
+  {w:'변호사',  r:'пёнхоса',     e:'⚖️',   ru:'юрист'},
+  {w:'기자',    r:'гиджа',       e:'📰',   ru:'журналист'},
+  {w:'요리사',  r:'йориса',      e:'🧑‍🍳', ru:'повар'},
+  // Урок 01 — страны
+  {w:'한국',    r:'хангук',      e:'🇰🇷', ru:'Корея'},
+  {w:'카자흐스탄',r:'казахстан',  e:'🇰🇿', ru:'Казахстан'},
+  {w:'중국',    r:'чунгук',      e:'🇨🇳', ru:'Китай'},
+  {w:'일본',    r:'ильбон',      e:'🇯🇵', ru:'Япония'},
+  {w:'독일',    r:'тугиль',      e:'🇩🇪', ru:'Германия'},
+  {w:'프랑스',  r:'пёрансе',     e:'🇫🇷', ru:'Франция'},
+  {w:'미국',    r:'мигук',       e:'🇺🇸', ru:'США'},
+  {w:'몽골',    r:'мёнголь',     e:'🇲🇳', ru:'Монголия'},
+  {w:'러시아',  r:'росия',       e:'🇷🇺', ru:'Россия'},
+  {w:'영국',    r:'ёнгук',       e:'🇬🇧', ru:'Великобритания'},
+  // Урок 02 — места
+  {w:'학교',    r:'хагьо',       e:'🏫',   ru:'школа'},
+  {w:'도서관',  r:'тосирагон',   e:'📚',   ru:'библиотека'},
+  {w:'식당',    r:'сиктан',      e:'🍚',   ru:'столовая'},
+  {w:'병원',    r:'пёнван',      e:'🏥',   ru:'больница'},
+  {w:'은행',    r:'унхэнг',      e:'🏧',   ru:'банк'},
+  {w:'우체국',  r:'учегук',      e:'📮',   ru:'почта'},
+  {w:'백화점',  r:'пэхваджом',   e:'🏬',   ru:'торговый центр'},
+  {w:'화장실',  r:'хванджансиль',e:'🚻',   ru:'туалет'},
+  // Урок 03 — места
+  {w:'집',      r:'джип',        e:'🏠',   ru:'дом'},
+  {w:'극장',    r:'кюльджан',    e:'🎭',   ru:'театр'},
+  {w:'서점',    r:'соджом',      e:'📗',   ru:'книжный магазин'},
+  {w:'커피숍',  r:'копихоп',     e:'☕',   ru:'кофейня'},
+  // Урок 02 — предметы в классе
+  {w:'컴퓨터',  r:'компьюто',    e:'🖥️',   ru:'компьютер'},
+  {w:'책',      r:'чэ',          e:'📖',   ru:'книга'},
+  {w:'의자',    r:'иджа',        e:'🪑',   ru:'стул'},
+  {w:'시계',    r:'сихе',        e:'⏰',   ru:'часы'},
+  {w:'연필',    r:'ёнпиль',      e:'✏️',   ru:'карандаш'},
+  {w:'공책',    r:'кончэ',       e:'📓',   ru:'тетрадь'},
+  {w:'사전',    r:'сачон',       e:'📕',   ru:'словарь'},
+  {w:'가방',    r:'гачан',       e:'🎒',   ru:'рюкзак'},
+  {w:'문',      r:'мун',         e:'🚪',   ru:'дверь'},
+  {w:'창문',    r:'чангмун',     e:'🪟',   ru:'окно'},
+  // Урок 03 — глаголы
+  {w:'먹다',    r:'мокта',       e:'🍽️',   ru:'есть (кушать)'},
+  {w:'보다',    r:'пота',        e:'👀',   ru:'смотреть'},
+  {w:'자다',    r:'джата',       e:'😴',   ru:'спать'},
+  {w:'사다',    r:'сата',        e:'🛒',   ru:'покупать'},
+  {w:'마시다',  r:'масида',      e:'🥤',   ru:'пить'},
+  {w:'만나다',  r:'манната',     e:'🤝',   ru:'встречаться'},
+  {w:'읽다',    r:'илькта',      e:'📄',   ru:'читать'},
+  {w:'쉬다',    r:'суда',        e:'🛋️',   ru:'отдыхать'},
+  {w:'듣다',    r:'тутхта',      e:'👂',   ru:'слушать'},
+  {w:'쇼핑하다',r:'шопинхата',   e:'🛍️',   ru:'ходить за покупками'},
+  {w:'이야기하다',r:'иытагиата', e:'💬',   ru:'говорить'},
+  {w:'산책하다',r:'санччохата',  e:'🚶',   ru:'гулять (прогуливаться)'},
+  {w:'공부하다',r:'конбуата',    e:'🧠',   ru:'учиться'},
+  {w:'운동하다',r:'ундонгата',   e:'🏃',   ru:'заниматься спортом'},
+  {w:'일하다',  r:'ильята',      e:'💼',   ru:'работать'},
+  {w:'청소하다',r:'чонсоата',    e:'🧹',   ru:'убираться'},
+  {w:'놀다',    r:'нольда',      e:'🎮',   ru:'играть'},
+  {w:'열다',    r:'йольда',      e:'🔓',   ru:'открывать'},
+  {w:'만들다',  r:'мандыльда',   e:'🛠️',   ru:'делать (создавать)'},
+  {w:'팔다',    r:'пальда',      e:'🏷️',   ru:'продавать'},
+  // Урок 04 — числа (0–9)
+  {w:'영',      r:'ён',          e:'0️⃣', ru:'ноль'},
+  {w:'일',      r:'иль',         e:'1️⃣', ru:'один'},
+  {w:'이',      r:'и',           e:'2️⃣', ru:'два'},
+  {w:'삼',      r:'сам',         e:'3️⃣', ru:'три'},
+  {w:'사',      r:'са',          e:'4️⃣', ru:'четыре'},
+  {w:'오',      r:'о',           e:'5️⃣', ru:'пять'},
+  {w:'육',      r:'юк',          e:'6️⃣', ru:'шесть'},
+  {w:'칠',      r:'чил',         e:'7️⃣', ru:'семь'},
+  {w:'팔',      r:'паль',        e:'8️⃣', ru:'восемь'},
+  {w:'구',      r:'ку',          e:'9️⃣', ru:'девять'},
+  // Урок 05 — прилагательные
+  {w:'크다',    r:'кыта',        e:'🐘',   ru:'большой'},
+  {w:'작다',    r:'джахта',      e:'🐜',   ru:'маленький'},
+  {w:'비싸다',  r:'писата',      e:'💰',   ru:'дорогой'},
+  {w:'싸다',    r:'сста',        e:'🪙',   ru:'дешёвый'},
+  {w:'예쁘다',  r:'эппуда',      e:'🌸',   ru:'красивый'},
+  {w:'재미있다',r:'джемилита',   e:'😄',   ru:'интересный, весёлый'},
+  {w:'멋있다',  r:'мостита',     e:'😎',   ru:'красивый (стильный)'},
+  // Урок 07 — семья
+  {w:'할아버지',r:'харабоджи',   e:'👴',   ru:'дедушка (со стороны папы)'},
+  {w:'할머니',  r:'харомони',    e:'👵',   ru:'бабушка (со стороны папы)'},
+  {w:'아버지',  r:'аподжи',      e:'👨',   ru:'папа'},
+  {w:'어머니',  r:'омони',       e:'👩',   ru:'мама'},
+  {w:'형(오빠)',r:'хён (оппа)',  e:'👦',   ru:'старший брат'},
+  {w:'누나(언니)',r:'нунэ (онни)',e:'👧',  ru:'старшая сестра'},
+  {w:'남동생',  r:'намдонсэн',   e:'👶',   ru:'младший брат'},
+  {w:'여동생',  r:'ёдунсэн',     e:'🧒',   ru:'младшая сестра'}
+];
+
+const $ = id => document.getElementById(id);
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function randInt(n){return Math.floor(Math.random()*n)}
+
+/* ---------- звук: записи из папки звук/, резерв — голос браузера ---------- */
+let audioOk=null,audioCache={},seqTimer=null;
+function stopAudio(){
+  if(seqTimer){clearTimeout(seqTimer);seqTimer=null;}
+  if(currentAudio){try{currentAudio.pause();}catch(e){} currentAudio=null;}
+  speechSynthesis.cancel();
+}
+function nextAudio(idx){
+  const fn=String(idx+1).padStart(3,'0')+'.mp3';
+  if(!audioCache[fn])audioCache[fn]=new Audio('звук/'+fn);
+  return audioCache[fn];
+}
+let currentAudio=null;
+function ttsWord(idx){
+  const w=WORDS[idx];
+  const u=new SpeechSynthesisUtterance();
+  if(koVoice){u.text=w.w;u.voice=koVoice;u.lang='ko-KR';}
+  else{u.text=w.r;u.voice=enVoice||undefined;u.lang=enVoice?enVoice.lang:'en-US';}
+  u.rate=0.9;
+  speechSynthesis.speak(u);
+}
+function ttsWords(idxs){
+  const ws=idxs.map(i=>WORDS[i]);
+  const u=new SpeechSynthesisUtterance();
+  if(koVoice){u.text=ws.map(w=>w.w).join(', ');u.voice=koVoice;u.lang='ko-KR';}
+  else{u.text=ws.map(w=>w.r).join(', ');u.voice=enVoice||undefined;u.lang=enVoice?enVoice.lang:'en-US';}
+  u.rate=0.85;
+  speechSynthesis.speak(u);
+}
+function playWord(idx){
+  stopAudio();
+  const a=nextAudio(idx);
+  a.currentTime=0;
+  currentAudio=a;
+  const p=a.play();
+  if(p&&p.catch)p.catch(()=>{audioOk=false;updateVoiceNote();ttsWord(idx);});
+}
+function playSeq(idxs){
+  stopAudio();
+  let i=0;
+  const step=()=>{
+    if(i>=idxs.length){currentAudio=null;return;}
+    const a=nextAudio(idxs[i]);
+    a.currentTime=0;
+    let fired=false;
+    const go=()=>{
+      if(fired)return;fired=true;
+      const wasLast=(i===idxs.length-1);
+      i++;
+      if(i<idxs.length)seqTimer=setTimeout(step,300);
+      if(wasLast)currentAudio=null;
+    };
+    a.onended=go;
+    a.onerror=()=>{audioOk=false;updateVoiceNote();if(i===0){ttsWords(idxs);}else{ttsWord(idxs[i]);go();}};
+    const p=a.play();
+    if(p&&p.catch)p.catch(()=>{
+      if(fired)return;
+      audioOk=false;updateVoiceNote();
+      if(i===0)ttsWords(idxs);else ttsWord(idxs[i]);
+      go();
+    });
+  };
+  step();
+}
+/* голос браузера (резерв) */
+let koVoice=null,enVoice=null;
+function loadVoices(){
+  const vs=speechSynthesis.getVoices();
+  koVoice=vs.find(v=>v.lang&&v.lang.toLowerCase().startsWith('ko'))||null;
+  enVoice=vs.find(v=>/en[-_]?US/i.test(v.lang))||vs.find(v=>v.lang&&v.lang.startsWith('en'))||null;
+  if(audioOk===false)updateVoiceNote();
+}
+speechSynthesis.onvoiceschanged=loadVoices;
+loadVoices();
+function updateVoiceNote(){
+  const note=$('voice-note');
+  if(!note)return;
+  if(audioOk===true)note.textContent='🔊 Звук: корейские записи (голос SunHi) — папка звук/';
+  else if(audioOk===false)note.textContent='🔊 Записей не нашлось — использую голос браузера'+(koVoice?' (корейский)':' (романизация)');
+}
+(function checkAudio(){
+  const a=new Audio('звук/001.mp3');
+  a.oncanplaythrough=()=>{audioOk=true;updateVoiceNote();};
+  a.onerror=()=>{audioOk=false;updateVoiceNote();};
+})();
+
+/* ---------- общее ---------- */
+let mode='teams',names=['Команда 1','Команда 2'],scores=[0,0],current=0,roundNo=1,pendingGame='g1';
+const GAME_TITLES={g1:'1️⃣ Картинка и звук',g2:'2️⃣ Пропущенное слово',g3:'3️⃣ Не та картинка'};
+
+function show(name){
+  stopAudio();
+  document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
+  $('s-'+name).classList.add('active');
+}
+function toMenu(){show('menu')}
+function setMode(m){
+  mode=m;
+  const t=m==='teams';
+  $('name1label').textContent=t?'Название 1-й команды':'Имя 1-го игрока';
+  $('name2label').textContent=t?'Название 2-й команды':'Имя 2-го игрока';
+  $('name1').value=t?'Команда 1':'Игрок 1';
+  $('name2').value=t?'Команда 2':'Игрок 2';
+}
+function showSetup(game){
+  pendingGame=game;
+  $('setup-title').textContent=GAME_TITLES[game];
+  show('setup');
+}
+function startGame(g){
+  names[0]=$('name1').value.trim()||names[0];
+  names[1]=$('name2').value.trim()||names[1];
+  scores=[0,0];current=0;roundNo=1;
+  if(g==='g1')startG1();else if(g==='g2')startG2();else startG3();
+}
+function paintScores(p){
+  $(p+'-t1').textContent=names[0]+': '+scores[0];
+  $(p+'-t2').textContent=names[1]+': '+scores[1];
+  $(p+'-turn').textContent='Ход: '+names[current];
+  $(p+'-t1').classList.toggle('active-turn',current===0);
+  $(p+'-t2').classList.toggle('active-turn',current===1);
+  $(p+'-round').textContent='Раунд '+roundNo;
+}
+function nextTurn(p,fn){current=1-current;roundNo++;paintScores(p);fn();}
+const wName=i=>{const w=WORDS[i];return '«'+w.w+'» ('+w.r+', '+w.ru+')';};
+
+/* ---------- ИГРА 1: картинка и звук ---------- */
+let g1=null;
+function startG1(){show('g1');paintScores('g1');g1Round();}
+function g1Round(){
+  const picIdx=randInt(WORDS.length);
+  const match=Math.random()<0.5;
+  let wordIdx=picIdx;
+  if(!match){do{wordIdx=randInt(WORDS.length);}while(wordIdx===picIdx);}
+  g1={picIdx,wordIdx,match,answered:false};
+  $('g1-pic').textContent=WORDS[picIdx].e;
+  $('g1-hint').textContent='Слушайте слово и решите, совпадает ли оно с картинкой';
+  $('g1-fb').className='feedback';$('g1-fb').innerHTML='';
+  $('g1-next').style.display='none';
+  $('g1-yes').disabled=false;$('g1-no').disabled=false;$('g1-replay').disabled=false;
+  setTimeout(()=>playWord(wordIdx),350);
+}
+function g1Replay(){if(g1&&!g1.answered)playWord(g1.wordIdx);}
+function g1Answer(yes){
+  if(!g1||g1.answered)return;
+  g1.answered=true;
+  const ok=yes===g1.match;
+  if(ok){scores[current]++;paintScores('g1');}
+  const fb=$('g1-fb');
+  fb.className='feedback show '+(ok?'good':'bad');
+  fb.innerHTML=(ok?'✅ <b>Верно!</b><br>':'❌ <b>Неверно.</b><br>')+
+    'Картинка: '+WORDS[g1.picIdx].e+' '+wName(g1.picIdx)+'<br>'+
+    'Слово: '+wName(g1.wordIdx)+'<br>'+
+    (g1.match?'Слово совпадает с картинкой.':'Слово НЕ совпадает с картинкой.');
+  $('g1-yes').disabled=true;$('g1-no').disabled=true;$('g1-replay').disabled=true;
+  $('g1-next').style.display='inline-block';
+}
+function g1Next(){nextTurn('g1',g1Round);}
+
+/* ---------- ИГРА 2: пропущенное слово ---------- */
+let g2=null;
+function startG2(){show('g2');paintScores('g2');g2Round();}
+function g2Round(){
+  const pics=shuffle(WORDS.map((_,i)=>i)).slice(0,4);
+  g2={pics,silent:randInt(4),answered:false};
+  const c=$('g2-cards');c.innerHTML='';
+  pics.forEach((idx,i)=>{
+    const b=document.createElement('button');
+    b.className='pick';b.textContent=WORDS[idx].e;
+    b.onclick=()=>g2Pick(i);
+    c.appendChild(b);
+  });
+  $('g2-fb').className='feedback';$('g2-fb').innerHTML='';
+  $('g2-next').style.display='none';
+  $('g2-replay').disabled=false;
+  setTimeout(()=>playSeq(g2Spoken()),350);
+}
+function g2Spoken(){return shuffle([0,1,2,3].filter(i=>i!==g2.silent)).map(i=>g2.pics[i]);}
+function g2Replay(){if(g2&&!g2.answered)playSeq(g2Spoken());}
+function g2Pick(i){
+  if(!g2||g2.answered)return;
+  g2.answered=true;
+  const ok=i===g2.silent;
+  if(ok){scores[current]++;paintScores('g2');}
+  document.querySelectorAll('#g2-cards .pick').forEach((el,j)=>{
+    el.disabled=true;
+    if(j===g2.silent)el.classList.add('correct');
+    else if(j===i)el.classList.add('wrong');
+    else el.classList.add('dim');
+  });
+  const spoken=[0,1,2,3].filter(j=>j!==g2.silent).map(j=>wName(g2.pics[j]));
+  const fb=$('g2-fb');
+  fb.className='feedback show '+(ok?'good':'bad');
+  fb.innerHTML=(ok?'✅ <b>Верно!</b><br>':'❌ <b>Неверно.</b><br>')+
+    'Сказали: '+spoken.join(', ')+'<br>'+
+    'Не назвали: '+WORDS[g2.pics[g2.silent]].e+' '+wName(g2.pics[g2.silent]);
+  $('g2-replay').disabled=true;
+  $('g2-next').style.display='inline-block';
+}
+function g2Next(){nextTurn('g2',g2Round);}
+
+/* ---------- ИГРА 3: не та картинка ---------- */
+let g3=null;
+function startG3(){show('g3');paintScores('g3');g3Round();}
+function g3Round(){
+  const pics=shuffle(WORDS.map((_,i)=>i)).slice(0,3);
+  const m=randInt(3);
+  let wrong=randInt(WORDS.length);
+  let guard=0;
+  while(pics.indexOf(wrong)!==-1&&guard++<100)wrong=randInt(WORDS.length);
+  const words=pics.slice();words[m]=wrong;
+  g3={pics,m,words,answered:false};
+  const c=$('g3-cards');c.innerHTML='';
+  pics.forEach((idx,i)=>{
+    const b=document.createElement('button');
+    b.className='pick';
+    b.innerHTML='<span class="num">№ '+(i+1)+'</span>'+WORDS[idx].e;
+    b.onclick=()=>g3Pick(i);
+    c.appendChild(b);
+  });
+  $('g3-fb').className='feedback';$('g3-fb').innerHTML='';
+  $('g3-next').style.display='none';
+  $('g3-replay').disabled=false;
+  setTimeout(()=>playSeq(words),350);
+}
+function g3Replay(){if(g3&&!g3.answered)playSeq(g3.words);}
+function g3Pick(i){
+  if(!g3||g3.answered)return;
+  g3.answered=true;
+  const ok=i===g3.m;
+  if(ok){scores[current]++;paintScores('g3');}
+  document.querySelectorAll('#g3-cards .pick').forEach((el,j)=>{
+    el.disabled=true;
+    if(j===g3.m)el.classList.add('correct');
+    else if(j===i)el.classList.add('wrong');
+    else el.classList.add('dim');
+  });
+  const fb=$('g3-fb');
+  fb.className='feedback show '+(ok?'good':'bad');
+  fb.innerHTML=(ok?'✅ <b>Верно!</b><br>':'❌ <b>Неверно.</b><br>')+
+    'Слова по порядку: '+g3.words.map(wName).join(', ')+'<br>'+
+    'Картинка №'+(g3.m+1)+': '+WORDS[g3.pics[g3.m]].e+' '+WORDS[g3.pics[g3.m]].ru+', а слово было '+wName(g3.words[g3.m])+' — вот это не совпадает.';
+  $('g3-replay').disabled=true;
+  $('g3-next').style.display='inline-block';
+}
+function g3Next(){nextTurn('g3',g3Round);}
+</script>
+</body>
+</html>
