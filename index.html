@@ -6,36 +6,41 @@
 <title>🎧 Аудио-игры: корейский язык</title>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
-body{font-family:'Segoe UI',system-ui,-apple-system,sans-serif;background:linear-gradient(135deg,#1e3a5f 0%,#2d1e5f 100%);min-height:100vh;color:#fff}
+body{font-family:'Segoe UI',system-ui,-apple-system,sans-serif;background:linear-gradient(135deg,#2a1a5e 0%,#5b2a86 28%,#1e3a8a 58%,#0e7490 85%,#134e4a 100%);background-size:300% 300%;animation:bgShift 20s ease-in-out infinite;min-height:100vh;color:#fff}
+@keyframes bgShift{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}
 #app{max-width:900px;margin:0 auto;padding:16px}
-h1{text-align:center;margin:24px 0 8px;font-size:2rem}
-.subtitle{text-align:center;opacity:.75;margin-bottom:8px}
+h1{text-align:center;margin:18px 0 10px;font-size:2.4rem;background:linear-gradient(90deg,#ffd54f,#ff9f43,#ff6b9d,#ffd54f);background-size:200% auto;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent;animation:titleShine 7s linear infinite}
+@keyframes titleShine{to{background-position:200% center}}
 .voiicenote{text-align:center;opacity:.6;font-size:.85rem;margin-bottom:20px}
 .screen{display:none}
 .screen.active{display:block}
-.card{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.15);border-radius:16px;padding:28px;margin-bottom:16px}
-.menu-btn{display:block;width:100%;margin:12px 0;padding:18px;font-size:1.1rem;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.2);color:#fff;border-radius:14px;cursor:pointer;text-align:left;transition:.2s;font-family:inherit}
-.menu-btn:hover{background:rgba(255,255,255,.22)}
+.card{background:linear-gradient(145deg,rgba(255,255,255,.13),rgba(255,255,255,.05));border:1px solid rgba(255,255,255,.22);border-radius:18px;padding:28px;margin-bottom:16px;box-shadow:0 8px 28px rgba(0,0,0,.3)}
+.menu-btn{--ac:84,160,255;display:block;width:100%;margin:12px 0;padding:18px;font-size:1.1rem;background:linear-gradient(135deg,rgba(var(--ac),.3),rgba(255,255,255,.06));border:2px solid rgba(var(--ac),.8);color:#fff;border-radius:14px;cursor:pointer;text-align:left;transition:.2s;font-family:inherit;box-shadow:0 4px 14px rgba(0,0,0,.25)}
+.menu-btn:hover{background:linear-gradient(135deg,rgba(var(--ac),.55),rgba(var(--ac),.18));transform:translateY(-2px);box-shadow:0 8px 20px rgba(var(--ac),.4)}
 .menu-btn small{opacity:.7;display:block;margin-top:4px;font-weight:400}
 button{cursor:pointer;font-family:inherit}
 .btn{border:none;border-radius:12px;padding:16px 26px;font-size:1.1rem;font-weight:600;transition:.15s}
 .btn:active{transform:scale(.97)}
-.btn-green{background:#2ecc71;color:#08341c}
-.btn-red{background:#e74c3c;color:#fff}
-.btn-blue{background:#3498db;color:#fff}
+.btn-green{background:linear-gradient(135deg,#2ecc71,#10ac84);color:#06301b;box-shadow:0 4px 14px rgba(46,204,113,.4)}
+.btn-red{background:linear-gradient(135deg,#ff6b6b,#e74c3c);color:#fff;box-shadow:0 4px 14px rgba(231,76,60,.4)}
+.btn-blue{background:linear-gradient(135deg,#54a0ff,#2e86de);color:#fff;box-shadow:0 4px 14px rgba(52,152,219,.4)}
 .btn-gray{background:rgba(255,255,255,.18);color:#fff}
 .btn:disabled{opacity:.4;cursor:not-allowed}
 .row{display:flex;gap:12px;flex-wrap:wrap;justify-content:center}
-.scorebar{display:flex;justify-content:space-between;align-items:center;background:rgba(0,0,0,.25);border-radius:14px;padding:12px 18px;margin-bottom:16px;gap:8px}
-.team{font-size:1.05rem;font-weight:700}
-.team.active-turn{color:#ffd54f}
-.turn{font-size:.85rem;opacity:.85;text-align:center}
+.scorebar{display:flex;justify-content:space-between;align-items:stretch;background:rgba(0,0,0,.28);border-radius:16px;padding:12px;margin-bottom:16px;gap:10px}
+.team{flex:1;min-width:0;font-size:1rem;font-weight:700;background:rgba(255,255,255,.07);border:2px solid rgba(255,255,255,.18);border-radius:14px;padding:8px 10px;text-align:center;transition:.25s;display:flex;flex-direction:column;justify-content:center;gap:3px}
+.team .pts{font-size:1.7rem;font-weight:800;color:#ffd54f;line-height:1;text-shadow:0 0 12px rgba(255,213,79,.5)}
+.team .turn-tag{display:none;font-size:.75rem;font-weight:800;letter-spacing:1px;text-transform:uppercase;color:#241a05;background:linear-gradient(135deg,#ffd54f,#ffb142);border-radius:8px;padding:2px 10px;width:max-content;margin:0 auto;box-shadow:0 0 10px rgba(255,213,79,.6)}
+.team.active-turn{border-color:#ffd54f;background:linear-gradient(145deg,rgba(255,213,79,.34),rgba(255,159,67,.14));animation:activeGlow 1.3s ease-in-out infinite alternate}
+.team.active-turn .turn-tag{display:block}
+@keyframes activeGlow{from{box-shadow:0 0 10px rgba(255,213,79,.3)}to{box-shadow:0 0 28px rgba(255,213,79,.8)}}
+.target{flex:0 0 auto;min-width:128px;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:1.35rem;font-weight:800;color:#ffd54f;background:rgba(255,213,79,.12);border:2px solid rgba(255,213,79,.55);border-radius:14px;padding:8px 16px;text-shadow:0 0 14px rgba(255,213,79,.6)}
 .pic{text-align:center;margin:18px 0;line-height:1.2}
 .pic img{width:150px;height:150px}
 .cards{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
 .pick{background:rgba(255,255,255,.1);border:2px solid rgba(255,255,255,.25);border-radius:16px;padding:16px;font-size:72px;line-height:1.1;cursor:pointer;transition:.15s;color:#fff;min-width:110px}
 .pick img{width:88px;height:88px;display:block;margin:0 auto}
-.pick:hover{background:rgba(255,255,255,.25);transform:scale(1.05)}
+.pick:hover{background:rgba(255,213,79,.28);border-color:#ffd54f;transform:scale(1.05)}
 .pick:disabled{cursor:default;transform:none}
 .pick.correct{border-color:#2ecc71;background:rgba(46,204,113,.3)}
 .pick.wrong{border-color:#e74c3c;background:rgba(231,76,60,.3)}
@@ -47,7 +52,7 @@ button{cursor:pointer;font-family:inherit}
 .memcard .inner{position:relative;display:block;width:100%;height:100%;transform-style:preserve-3d;transition:transform .45s}
 .memcard.open .inner,.memcard.found .inner{transform:rotateY(180deg)}
 .memcard .face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:12px;display:flex;align-items:center;justify-content:center}
-.memcard .backface{background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.3);font-size:1.5rem;font-weight:700;color:rgba(255,255,255,.85)}
+.memcard .backface{background:linear-gradient(145deg,#6c3bd4,#341f97);border:1px solid rgba(255,255,255,.35);font-size:1.5rem;font-weight:700;color:rgba(255,255,255,.9)}
 .memcard .front{transform:rotateY(180deg);background:#f7f4ec;color:#26221c;border:1px solid rgba(0,0,0,.15);overflow:hidden;padding:6px}
 .memcard .front img{width:72%;height:72%;object-fit:contain}
 .memcard .front .word{font-size:1.2rem;font-weight:700;text-align:center;line-height:1.25;padding:2px}
@@ -66,8 +71,8 @@ button{cursor:pointer;font-family:inherit}
 .win-sub{font-size:1.2rem;opacity:.92;line-height:1.6}
 .feedback{margin-top:16px;padding:18px;border-radius:12px;font-size:1.15rem;display:none;line-height:1.5}
 .feedback.show{display:block}
-.feedback.good{background:rgba(46,204,113,.2);border:1px solid #2ecc71}
-.feedback.bad{background:rgba(231,76,60,.2);border:1px solid #e74c3c}
+.feedback.good{background:linear-gradient(135deg,rgba(46,204,113,.32),rgba(16,172,132,.18));border:1px solid #2ecc71}
+.feedback.bad{background:linear-gradient(135deg,rgba(231,76,60,.32),rgba(192,57,43,.18));border:1px solid #e74c3c}
 .feedback b{font-size:1.15rem}
 .fbimg{width:26px;height:26px;vertical-align:-6px;margin:0 3px}
 .question{font-size:1.4rem;text-align:center;font-weight:700;margin-bottom:8px}
@@ -80,6 +85,15 @@ label{display:block;margin:12px 0 6px;font-size:.95rem;opacity:.9}
 .big-listen{font-size:1.15rem;padding:16px 30px}
 .round-info{text-align:center;opacity:.75;font-weight:600}
 #setup-title{font-size:1.4rem;font-weight:700;text-align:center;margin-bottom:14px}
+.cat{width:175px;max-width:45vw;display:block;margin:0 auto 0}
+.cat .cat-tail{transform-box:fill-box;transform-origin:12% 92%;animation:catTail 2.6s ease-in-out infinite}
+@keyframes catTail{0%,100%{transform:rotate(0)}50%{transform:rotate(18deg)}}
+.cat .cat-body{transform-box:fill-box;transform-origin:50% 100%;animation:catBreathe 3.4s ease-in-out infinite}
+@keyframes catBreathe{0%,100%{transform:scale(1,1)}50%{transform:scale(1.012,1.03)}}
+.cat .cat-eye{transform-box:fill-box;transform-origin:center;animation:catBlink 4.8s infinite}
+@keyframes catBlink{0%,90%,100%{transform:scaleY(1)}94%{transform:scaleY(.08)}}
+.cat .cat-shadow{transform-box:fill-box;transform-origin:center;animation:catShadow 3.4s ease-in-out infinite}
+@keyframes catShadow{0%,100%{transform:scale(1)}50%{transform:scale(1.05)}}
 </style>
 </head>
 <body>
@@ -87,16 +101,56 @@ label{display:block;margin:12px 0 6px;font-size:.95rem;opacity:.9}
 
   <!-- МЕНЮ -->
   <section id="s-menu" class="screen active">
+    <svg class="cat" viewBox="0 0 220 210" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <defs>
+        <linearGradient id="fur" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#ffb454"/><stop offset="1" stop-color="#ff8c42"/>
+        </linearGradient>
+      </defs>
+      <ellipse class="cat-shadow" cx="105" cy="198" rx="58" ry="9" fill="rgba(0,0,0,.3)"/>
+      <g class="cat-body">
+        <g class="cat-tail">
+          <path d="M152 152 Q192 142 184 104" stroke="url(#fur)" stroke-width="17" fill="none" stroke-linecap="round"/>
+          <circle cx="184" cy="104" r="8.5" fill="#e07b39"/>
+        </g>
+        <ellipse cx="105" cy="146" rx="50" ry="47" fill="url(#fur)"/>
+        <path d="M63 128 q12 8 0 16" stroke="#e07b39" stroke-width="5" fill="none" stroke-linecap="round"/>
+        <path d="M70 152 q12 8 0 16" stroke="#e07b39" stroke-width="5" fill="none" stroke-linecap="round"/>
+        <path d="M147 128 q-12 8 0 16" stroke="#e07b39" stroke-width="5" fill="none" stroke-linecap="round"/>
+        <ellipse cx="105" cy="162" rx="27" ry="27" fill="#ffe8cc"/>
+        <ellipse cx="84" cy="186" rx="15" ry="10" fill="#ffcf9e"/>
+        <ellipse cx="126" cy="186" rx="15" ry="10" fill="#ffcf9e"/>
+        <path d="M79 184 v7 M87 186 v7 M122 186 v7 M131 184 v7" stroke="#e0a878" stroke-width="2" stroke-linecap="round"/>
+        <circle cx="105" cy="88" r="44" fill="url(#fur)"/>
+        <path d="M68 66 L58 20 L100 46 Z" fill="url(#fur)"/>
+        <path d="M142 66 L152 20 L110 46 Z" fill="url(#fur)"/>
+        <path d="M70 57 L66 33 L88 46 Z" fill="#ff9eb5"/>
+        <path d="M140 57 L144 33 L122 46 Z" fill="#ff9eb5"/>
+        <path d="M94 48 q4 9 0 16" stroke="#e07b39" stroke-width="4" fill="none" stroke-linecap="round"/>
+        <path d="M105 45 q4 10 0 18" stroke="#e07b39" stroke-width="4" fill="none" stroke-linecap="round"/>
+        <path d="M116 48 q4 9 0 16" stroke="#e07b39" stroke-width="4" fill="none" stroke-linecap="round"/>
+        <g class="cat-eye">
+          <ellipse cx="87" cy="84" rx="7" ry="10" fill="#3a2a1a"/>
+          <circle cx="89.5" cy="80" r="2.6" fill="#fff"/>
+        </g>
+        <g class="cat-eye">
+          <ellipse cx="123" cy="84" rx="7" ry="10" fill="#3a2a1a"/>
+          <circle cx="125.5" cy="80" r="2.6" fill="#fff"/>
+        </g>
+        <path d="M100 98 L110 98 L105 104 Z" fill="#ff7d9c"/>
+        <path d="M105 104 q-5 8 -13 4 M105 104 q5 8 13 4" stroke="#3a2a1a" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+        <path d="M56 94 L34 90 M56 102 L34 104 M154 94 L176 90 M154 102 L176 104" stroke="#fff" stroke-width="2.2" stroke-linecap="round" opacity=".85"/>
+      </g>
+    </svg>
     <h1>🎧 Аудио-игры</h1>
-    <p class="subtitle">Корейский язык — базовые слова из уроков 01–07 учебника</p>
     <p class="voiicenote" id="voice-note">🔊 Проверяю звук…</p>
-    <button class="menu-btn" onclick="showSetup('g1')">1️⃣ Картинка и звук <small>Совпадает ли услышанное корейское слово с картинкой? Кнопки «Да / Нет», «Снова прослушать», после ответа — объяснение. Кто первым наберёт 10 очков — победит!</small></button>
-    <button class="menu-btn" onclick="showSetup('g2')">2️⃣ Пропущенное слово <small>Говорят 3 слова, на экране 4 картинки — найди картинку, которую НЕ назвали. Кто первым наберёт 10 очков — победит!</small></button>
-    <button class="menu-btn" onclick="showSetup('g3')">3️⃣ Не та картинка <small>3 картинки, по записи называют 3 слова — одно не совпадает со своей картинкой. Угадай какое. Кто первым наберёт 10 очков — победит!</small></button>
-    <button class="menu-btn" onclick="showSetup('g4')">4️⃣ Найди пару <small>Памятка: 12 закрытых карточек — слова и картинки. Сбери все 6 пар: пара найдена — ходишь снова, промах — ход переходит сопернику</small></button>
-    <button class="menu-btn" onclick="showSetup('g5')">5️⃣ Настоящее или прошедшее <small>Предложение с пропуском: -아/어요 или -았/었-? Временное слово подскажет. Кто первым наберёт 7 очков — победил</small></button>
-    <button class="menu-btn" onclick="showSetup('g6')">6️⃣ Подлежащее или дополнение <small>Какая частица: 이/가 (кто/что есть) или 을/를 (что едим, читаем…)? Кто первым наберёт 7 очков — победил</small></button>
-    <button class="menu-btn" onclick="showSetup('g7')">7️⃣ -이에요/예요 или -아/어요 <small>К существительному одно окончание, к глаголу/прилагательному — другое. Кто первым наберёт 7 очков — победил</small></button>
+    <button class="menu-btn" style="--ac:255,107,107" onclick="showSetup('g1')">1️⃣ Картинка и звук <small>Совпадает ли услышанное корейское слово с картинкой? Кнопки «Да / Нет», «Снова прослушать», после ответа — объяснение. Кто первым наберёт 10 очков — победит!</small></button>
+    <button class="menu-btn" style="--ac:255,159,67" onclick="showSetup('g2')">2️⃣ Пропущенное слово <small>Говорят 3 слова, на экране 4 картинки — найди картинку, которую НЕ назвали. Кто первым наберёт 10 очков — победит!</small></button>
+    <button class="menu-btn" style="--ac:46,204,113" onclick="showSetup('g3')">3️⃣ Не та картинка <small>3 картинки, по записи называют 3 слова — одно не совпадает со своей картинкой. Угадай какое. Кто первым наберёт 10 очков — победит!</small></button>
+    <button class="menu-btn" style="--ac:0,206,209" onclick="showSetup('g4')">4️⃣ Найди пару <small>Памятка: 12 закрытых карточек — слова и картинки. Сбери все 6 пар: пара найдена — ходишь снова, промах — ход переходит сопернику</small></button>
+    <button class="menu-btn" style="--ac:122,132,255" onclick="showSetup('g5')">5️⃣ Настоящее или прошедшее <small>Предложение с пропуском: -아/어요 или -았/었-? Временное слово подскажет. Кто первым наберёт 7 очков — победил</small></button>
+    <button class="menu-btn" style="--ac:255,107,185" onclick="showSetup('g6')">6️⃣ Подлежащее или дополнение <small>Какая частица: 이/가 (кто/что есть) или 을/를 (что едим, читаем…)? Кто первым наберёт 7 очков — победил</small></button>
+    <button class="menu-btn" style="--ac:255,213,79" onclick="showSetup('g7')">7️⃣ -이에요/예요 или -아/어요 <small>К существительному одно окончание, к глаголу/прилагательному — другое. Кто первым наберёт 7 очков — победил</small></button>
   </section>
 
   <!-- НАСТРОЙКА -->
@@ -127,7 +181,7 @@ label{display:block;margin:12px 0 6px;font-size:.95rem;opacity:.9}
     </div>
     <div class="scorebar">
       <div class="team" id="g1-t1"></div>
-      <div class="turn" id="g1-turn"></div>
+      <div class="target" id="g1-target">Цель — 10</div>
       <div class="team" id="g1-t2"></div>
     </div>
     <div class="card">
@@ -140,7 +194,7 @@ label{display:block;margin:12px 0 6px;font-size:.95rem;opacity:.9}
         <button class="btn btn-red" id="g1-no" onclick="g1Answer(false)">✖ Нет</button>
         <button class="btn btn-green" id="g1-yes" onclick="g1Answer(true)">✔ Да</button>
       </div>
-      <div class="hint" id="g1-hint">Слушайте слово и решите, совпадает ли оно с картинкой. Цель — 10 очков.</div>
+      <div class="hint" id="g1-hint">Слушайте слово и решите, совпадает ли оно с картинкой.</div>
       <div class="feedback" id="g1-fb"></div>
       <div class="row" style="margin-top:14px">
         <button class="btn btn-gray" id="g1-next" style="display:none" onclick="g1Next()">Дальше ➜</button>
@@ -156,7 +210,7 @@ label{display:block;margin:12px 0 6px;font-size:.95rem;opacity:.9}
     </div>
     <div class="scorebar">
       <div class="team" id="g2-t1"></div>
-      <div class="turn" id="g2-turn"></div>
+      <div class="target" id="g2-target">Цель — 10</div>
       <div class="team" id="g2-t2"></div>
     </div>
     <div class="card">
@@ -165,7 +219,7 @@ label{display:block;margin:12px 0 6px;font-size:.95rem;opacity:.9}
       <div class="row">
         <button class="btn btn-blue big-listen" id="g2-replay" onclick="g2Replay()">🔊 Снова прослушать</button>
       </div>
-      <div class="hint">Прослушай запись: назовут 3 слова из 4 картинок. Нажми на картинку, которую не назвали. Цель — 10 очков.</div>
+      <div class="hint">Прослушай запись: назовут 3 слова из 4 картинок. Нажми на картинку, которую не назвали.</div>
       <div class="feedback" id="g2-fb"></div>
       <div class="row" style="margin-top:14px">
         <button class="btn btn-gray" id="g2-next" style="display:none" onclick="g2Next()">Дальше ➜</button>
@@ -181,7 +235,7 @@ label{display:block;margin:12px 0 6px;font-size:.95rem;opacity:.9}
     </div>
     <div class="scorebar">
       <div class="team" id="g3-t1"></div>
-      <div class="turn" id="g3-turn"></div>
+      <div class="target" id="g3-target">Цель — 10</div>
       <div class="team" id="g3-t2"></div>
     </div>
     <div class="card">
@@ -190,7 +244,7 @@ label{display:block;margin:12px 0 6px;font-size:.95rem;opacity:.9}
       <div class="row">
         <button class="btn btn-blue big-listen" id="g3-replay" onclick="g3Replay()">🔊 Снова прослушать</button>
       </div>
-      <div class="hint">На экране 3 картинки, по записи называют 3 слова по порядку (№1, №2, №3). Одно слово не подходит к своей картинке — нажми на неё. Цель — 10 очков.</div>
+      <div class="hint">На экране 3 картинки, по записи называют 3 слова по порядку (№1, №2, №3). Одно слово не подходит к своей картинке — нажми на неё.</div>
       <div class="feedback" id="g3-fb"></div>
       <div class="row" style="margin-top:14px">
         <button class="btn btn-gray" id="g3-next" style="display:none" onclick="g3Next()">Дальше ➜</button>
@@ -206,7 +260,7 @@ label{display:block;margin:12px 0 6px;font-size:.95rem;opacity:.9}
     </div>
     <div class="scorebar">
       <div class="team" id="g4-t1"></div>
-      <div class="turn" id="g4-turn"></div>
+      <div class="target" id="g4-target">Пары: 0/6</div>
       <div class="team" id="g4-t2"></div>
     </div>
     <div class="card">
@@ -228,7 +282,7 @@ label{display:block;margin:12px 0 6px;font-size:.95rem;opacity:.9}
     </div>
     <div class="scorebar">
       <div class="team" id="g5-t1"></div>
-      <div class="turn" id="g5-turn"></div>
+      <div class="target" id="g5-target">Цель — 7</div>
       <div class="team" id="g5-t2"></div>
     </div>
     <div class="card">
@@ -238,7 +292,7 @@ label{display:block;margin:12px 0 6px;font-size:.95rem;opacity:.9}
         <button class="btn btn-gray gq-opt" id="g5-o0" onclick="gqAnswer(0)">Настоящее<br><small>-아/어요</small></button>
         <button class="btn btn-gray gq-opt" id="g5-o1" onclick="gqAnswer(1)">Прошедшее<br><small>-았/었-</small></button>
       </div>
-      <div class="hint">Временное слово подскажет: 오늘, 지금, 매일 — настоящее; 어제, 지난주, 방금 — прошедшее. Цель — 7 очков.</div>
+      <div class="hint">Временное слово подскажет: 오늘, 지금, 매일 — настоящее; 어제, 지난주, 방금 — прошедшее.</div>
       <div class="feedback" id="g5-fb"></div>
       <div class="row" style="margin-top:14px">
         <button class="btn btn-gray" id="g5-next" style="display:none" onclick="gqNext()">Дальше ➜</button>
@@ -254,7 +308,7 @@ label{display:block;margin:12px 0 6px;font-size:.95rem;opacity:.9}
     </div>
     <div class="scorebar">
       <div class="team" id="g6-t1"></div>
-      <div class="turn" id="g6-turn"></div>
+      <div class="target" id="g6-target">Цель — 7</div>
       <div class="team" id="g6-t2"></div>
     </div>
     <div class="card">
@@ -264,7 +318,7 @@ label{display:block;margin:12px 0 6px;font-size:.95rem;opacity:.9}
         <button class="btn btn-gray gq-opt" id="g6-o0" onclick="gqAnswer(0)">이/가<br><small>подлежащее</small></button>
         <button class="btn btn-gray gq-opt" id="g6-o1" onclick="gqAnswer(1)">을/를<br><small>дополнение</small></button>
       </div>
-      <div class="hint">Слово — подлежащее (кто/что есть) → 이/가. Слово — дополнение (что едим, что читаем) → 을/를. Цель — 7 очков.</div>
+      <div class="hint">Слово — подлежащее (кто/что есть) → 이/가. Слово — дополнение (что едим, что читаем) → 을/를.</div>
       <div class="feedback" id="g6-fb"></div>
       <div class="row" style="margin-top:14px">
         <button class="btn btn-gray" id="g6-next" style="display:none" onclick="gqNext()">Дальше ➜</button>
@@ -280,7 +334,7 @@ label{display:block;margin:12px 0 6px;font-size:.95rem;opacity:.9}
     </div>
     <div class="scorebar">
       <div class="team" id="g7-t1"></div>
-      <div class="turn" id="g7-turn"></div>
+      <div class="target" id="g7-target">Цель — 7</div>
       <div class="team" id="g7-t2"></div>
     </div>
     <div class="card">
@@ -290,7 +344,7 @@ label{display:block;margin:12px 0 6px;font-size:.95rem;opacity:.9}
         <button class="btn btn-gray gq-opt" id="g7-o0" onclick="gqAnswer(0)">-이에요/예요<br><small>существительное</small></button>
         <button class="btn btn-gray gq-opt" id="g7-o1" onclick="gqAnswer(1)">-아/어요<br><small>глагол, прилаг.</small></button>
       </div>
-      <div class="hint">Существительное → -이에요/예요. Глагол или прилагательное → -아/어요. Цель — 7 очков.</div>
+      <div class="hint">Существительное → -이에요/예요. Глагол или прилагательное → -아/어요.</div>
       <div class="feedback" id="g7-fb"></div>
       <div class="row" style="margin-top:14px">
         <button class="btn btn-gray" id="g7-next" style="display:none" onclick="gqNext()">Дальше ➜</button>
@@ -535,12 +589,13 @@ function startGame(g){
   scores=[0,0];current=0;roundNo=1;
   if(g==='g1')startG1();else if(g==='g2')startG2();else if(g==='g3')startG3();else if(g==='g4')startG4();else gqStart(g);
 }
+const escHtml=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
 function paintScores(p){
-  $(p+'-t1').textContent=names[0]+': '+scores[0];
-  $(p+'-t2').textContent=names[1]+': '+scores[1];
-  $(p+'-turn').textContent='Ход: '+names[current];
-  $(p+'-t1').classList.toggle('active-turn',current===0);
-  $(p+'-t2').classList.toggle('active-turn',current===1);
+  const t1=$(p+'-t1'),t2=$(p+'-t2');
+  t1.innerHTML='<span class="turn-tag">👈 ходит</span><span>'+escHtml(names[0])+'</span><span class="pts">'+scores[0]+'</span>';
+  t2.innerHTML='<span class="turn-tag">ходит 👉</span><span>'+escHtml(names[1])+'</span><span class="pts">'+scores[1]+'</span>';
+  t1.classList.toggle('active-turn',current===0);
+  t2.classList.toggle('active-turn',current===1);
   $(p+'-round').textContent='Раунд '+roundNo;
 }
 function nextTurn(p,fn){current=1-current;roundNo++;paintScores(p);fn();}
@@ -558,7 +613,7 @@ function g1Round(){
   if(!match){do{wordIdx=randInt(WORDS.length);}while(wordIdx===picIdx);}
   g1={picIdx,wordIdx,match,answered:false};
   $('g1-pic').innerHTML='<img src="'+imgSrc(picIdx)+'" alt="">';
-  $('g1-hint').textContent='Слушайте слово и решите, совпадает ли оно с картинкой. Цель — 10 очков.';
+  $('g1-hint').textContent='Слушайте слово и решите, совпадает ли оно с картинкой';
   $('g1-fb').className='feedback';$('g1-fb').innerHTML='';
   $('g1-next').style.display='none';
   $('g1-yes').disabled=false;$('g1-no').disabled=false;$('g1-replay').disabled=false;
@@ -703,7 +758,7 @@ function g4NewBoard(resetScores){
   $('g4-next').style.display='none';
   g4PaintRound();
 }
-function g4PaintRound(){$('g4-round').textContent='Пары: '+g4.found+'/'+G4_PAIRS;}
+function g4PaintRound(){$('g4-target').textContent='Пары: '+g4.found+'/'+G4_PAIRS;$('g4-round').textContent='Раунд '+roundNo;}
 function g4SetOpen(i,open,found){
   const el=$('g4-c'+i);
   el.classList.toggle('open',open);
