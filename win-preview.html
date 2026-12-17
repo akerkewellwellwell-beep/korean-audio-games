@@ -1,0 +1,1308 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>한국어 마스터 — корейский язык</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Segoe UI',system-ui,-apple-system,sans-serif;background:linear-gradient(135deg,#2a1a5e 0%,#5b2a86 28%,#1e3a8a 58%,#0e7490 85%,#134e4a 100%);background-size:300% 300%;animation:bgShift 20s ease-in-out infinite;min-height:100vh;color:#fff}
+@keyframes bgShift{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}
+#app{max-width:900px;margin:0 auto;padding:100px 16px 16px}
+h1{text-align:center;margin:6px 0 4px;font-size:2.6rem;line-height:1.15;background:linear-gradient(90deg,#ffd54f,#ff9f43,#ff6b9d,#ffd54f);background-size:200% auto;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent;animation:titleShine 7s linear infinite}
+.game-tag{text-align:center;font-size:.95rem;opacity:.8;letter-spacing:.5px;margin-bottom:14px}
+@keyframes titleShine{to{background-position:200% center}}
+.screen{display:none}
+.screen.active{display:block}
+.card{background:linear-gradient(145deg,rgba(255,255,255,.13),rgba(255,255,255,.05));border:1px solid rgba(255,255,255,.22);border-radius:18px;padding:28px;margin-bottom:16px;box-shadow:0 8px 28px rgba(0,0,0,.3)}
+.menu-btn{--ac:84,160,255;display:block;width:100%;margin:12px 0;padding:18px;font-size:1.1rem;background:linear-gradient(135deg,rgba(var(--ac),.3),rgba(255,255,255,.06));border:2px solid rgba(var(--ac),.8);color:#fff;border-radius:14px;cursor:pointer;text-align:left;transition:.2s;font-family:inherit;box-shadow:0 4px 14px rgba(0,0,0,.25)}
+.menu-btn:hover{background:linear-gradient(135deg,rgba(var(--ac),.55),rgba(var(--ac),.18));transform:translateY(-2px);box-shadow:0 8px 20px rgba(var(--ac),.4)}
+.menu-btn small{opacity:.7;display:block;margin-top:4px;font-weight:400}
+button{cursor:pointer;font-family:inherit}
+.btn{border:none;border-radius:12px;padding:16px 26px;font-size:1.1rem;font-weight:600;transition:.15s}
+.btn:active{transform:scale(.97)}
+.btn-green{background:linear-gradient(135deg,#2ecc71,#10ac84);color:#06301b;box-shadow:0 4px 14px rgba(46,204,113,.4)}
+.btn-red{background:linear-gradient(135deg,#ff6b6b,#e74c3c);color:#fff;box-shadow:0 4px 14px rgba(231,76,60,.4)}
+.btn-blue{background:linear-gradient(135deg,#54a0ff,#2e86de);color:#fff;box-shadow:0 4px 14px rgba(52,152,219,.4)}
+.btn-gray{background:rgba(255,255,255,.18);color:#fff}
+.btn:disabled{opacity:.4;cursor:not-allowed}
+.row{display:flex;gap:12px;flex-wrap:wrap;justify-content:center}
+.scorebar{display:flex;justify-content:space-between;align-items:stretch;background:rgba(0,0,0,.28);border-radius:16px;padding:12px;margin-bottom:16px;gap:10px}
+.team{flex:1;min-width:0;font-size:1rem;font-weight:700;background:rgba(255,255,255,.07);border:2px solid rgba(255,255,255,.18);border-radius:14px;padding:8px 10px;text-align:center;transition:.25s;display:flex;flex-direction:column;justify-content:center;gap:3px}
+.team .pts{font-size:1.7rem;font-weight:800;color:#ffd54f;line-height:1;text-shadow:0 0 12px rgba(255,213,79,.5)}
+.team .turn-tag{display:none;font-size:.75rem;font-weight:800;letter-spacing:1px;text-transform:uppercase;color:#241a05;background:linear-gradient(135deg,#ffd54f,#ffb142);border-radius:8px;padding:2px 10px;width:max-content;margin:0 auto;box-shadow:0 0 10px rgba(255,213,79,.6)}
+.team.active-turn{border-color:#ffd54f;background:linear-gradient(145deg,rgba(255,213,79,.34),rgba(255,159,67,.14));animation:activeGlow 1.3s ease-in-out infinite alternate}
+.team.active-turn .turn-tag{display:block}
+@keyframes activeGlow{from{box-shadow:0 0 10px rgba(255,213,79,.3)}to{box-shadow:0 0 28px rgba(255,213,79,.8)}}
+.target{flex:0 0 auto;min-width:128px;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:1.35rem;font-weight:800;color:#ffd54f;background:rgba(255,213,79,.12);border:2px solid rgba(255,213,79,.55);border-radius:14px;padding:8px 16px;text-shadow:0 0 14px rgba(255,213,79,.6)}
+.pic{text-align:center;margin:18px 0;line-height:1.2}
+.pic img{width:150px;height:150px}
+.cards{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+.pick{background:rgba(255,255,255,.1);border:2px solid rgba(255,255,255,.25);border-radius:16px;padding:16px;font-size:72px;line-height:1.1;cursor:pointer;transition:.15s;color:#fff;min-width:110px}
+.pick img{width:88px;height:88px;display:block;margin:0 auto}
+.pick:hover{background:rgba(255,213,79,.28);border-color:#ffd54f;transform:scale(1.05)}
+.pick:disabled{cursor:default;transform:none}
+.pick.correct{border-color:#2ecc71;background:rgba(46,204,113,.3)}
+.pick.wrong{border-color:#e74c3c;background:rgba(231,76,60,.3)}
+.pick.dim{opacity:.45}
+.pick .num{display:block;font-size:14px;opacity:.75;margin-bottom:6px}
+.memgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;max-width:520px;margin:16px auto}
+.memcard{aspect-ratio:3/4;background:none;border:none;padding:0;perspective:600px;cursor:pointer}
+.memcard:disabled{cursor:default}
+.memcard .inner{position:relative;display:block;width:100%;height:100%;transform-style:preserve-3d;transition:transform .45s}
+.memcard.open .inner,.memcard.found .inner{transform:rotateY(180deg)}
+.memcard .face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:12px;display:flex;align-items:center;justify-content:center}
+.memcard .backface{background:linear-gradient(145deg,#6c3bd4,#341f97);border:1px solid rgba(255,255,255,.35);font-size:1.5rem;font-weight:700;color:rgba(255,255,255,.9)}
+.memcard .front{transform:rotateY(180deg);background:#f7f4ec;color:#26221c;border:1px solid rgba(0,0,0,.15);overflow:hidden;padding:6px}
+.memcard .front img{width:72%;height:72%;object-fit:contain}
+.memcard .front .word{font-size:1.2rem;font-weight:700;text-align:center;line-height:1.25;padding:2px}
+.memcard.found .front{border:2px solid #2ecc71;box-shadow:0 0 12px rgba(46,204,113,.45)}
+@media(max-width:480px){.memgrid{grid-template-columns:repeat(3,1fr);max-width:340px}}
+.gq-sent{font-size:1.75rem;text-align:center;font-weight:600;margin:18px 0;line-height:1.6;word-break:keep-all}
+.gq-sent .blank{display:inline-block;min-width:80px;border-bottom:3px solid #ffd54f;color:#ffd54f;font-weight:700;text-align:center}
+.gq-opt{flex:1;min-width:150px;font-size:1.15rem;line-height:1.3}
+.gq-opt small{font-size:.85rem;opacity:.85}
+.opt-right{background:#2ecc71!important;color:#08341c!important}
+.opt-wrong{background:#e74c3c!important;color:#fff!important}
+.win-overlay{position:fixed;inset:0;background:rgba(10,15,30,.82);backdrop-filter:blur(4px);z-index:9998;align-items:center;justify-content:center}
+.win-card{background:linear-gradient(145deg,#2d1e5f,#1e3a5f);border:2px solid #ffd54f;border-radius:24px;padding:44px 52px;text-align:center;max-width:90%;box-shadow:0 0 70px rgba(255,213,79,.4)}
+.win-emoji{font-size:80px}
+.win-name{font-size:2.2rem;font-weight:800;margin:12px 0 8px;color:#ffd54f;word-break:break-word}
+.win-sub{font-size:1.2rem;opacity:.92;line-height:1.6}
+.win-jk{display:block;width:280px;max-width:75%;height:auto;border-radius:18px;margin:18px auto 10px;box-shadow:0 8px 28px rgba(0,0,0,.5)}
+.win-jk-cap{font-size:1.1rem;color:#ffd54f;font-weight:600;margin-bottom:4px}
+.feedback{margin-top:16px;padding:18px;border-radius:12px;font-size:1.15rem;display:none;line-height:1.5}
+.feedback.show{display:block}
+.feedback.good{background:linear-gradient(135deg,rgba(46,204,113,.32),rgba(16,172,132,.18));border:1px solid #2ecc71}
+.feedback.bad{background:linear-gradient(135deg,rgba(231,76,60,.32),rgba(192,57,43,.18));border:1px solid #e74c3c}
+.feedback b{font-size:1.15rem}
+.fbimg{width:26px;height:26px;vertical-align:-6px;margin:0 3px}
+.question{font-size:1.4rem;text-align:center;font-weight:700;margin-bottom:8px}
+.hint{text-align:center;opacity:.7;font-size:.95rem;margin-bottom:6px}
+.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;gap:10px}
+input[type=text]{background:rgba(0,0,0,.3);border:1px solid rgba(255,255,255,.3);border-radius:10px;padding:10px 14px;color:#fff;font-size:1rem;width:100%;font-family:inherit}
+label{display:block;margin:12px 0 6px;font-size:.95rem;opacity:.9}
+.radio-row{display:flex;gap:10px;flex-wrap:wrap}
+.radio-row label{display:flex;align-items:center;gap:6px;background:rgba(255,255,255,.1);padding:10px 14px;border-radius:10px;cursor:pointer;margin:0;font-weight:400}
+.big-listen{font-size:1.15rem;padding:16px 30px}
+.round-info{text-align:center;opacity:.75;font-weight:600}
+#setup-title{font-size:1.4rem;font-weight:700;text-align:center;margin-bottom:14px}
+.cat{width:175px;max-width:45vw;display:block;margin:0 auto 0}
+.cat .cat-tail{transform-box:fill-box;transform-origin:12% 92%;animation:catTail 2.6s ease-in-out infinite}
+@keyframes catTail{0%,100%{transform:rotate(0)}50%{transform:rotate(18deg)}}
+.cat .cat-body{transform-box:fill-box;transform-origin:50% 100%;animation:catBreathe 3.4s ease-in-out infinite}
+@keyframes catBreathe{0%,100%{transform:scale(1,1)}50%{transform:scale(1.012,1.03)}}
+.cat .cat-eye{transform-box:fill-box;transform-origin:center;animation:catBlink 4.8s infinite}
+@keyframes catBlink{0%,90%,100%{transform:scaleY(1)}94%{transform:scaleY(.08)}}
+.cat .cat-shadow{transform-box:fill-box;transform-origin:center;animation:catShadow 3.4s ease-in-out infinite}
+@keyframes catShadow{0%,100%{transform:scale(1)}50%{transform:scale(1.05)}}
+
+/* ---------- ДЕКОРАТИВНЫЕ КОШКИ на широких экранах ---------- */
+.dc{display:none}
+#app{position:relative;z-index:1}
+@media(min-width:1100px){
+.dc{display:block;position:fixed;z-index:0;pointer-events:none;overflow:visible;filter:drop-shadow(0 8px 12px rgba(0,0,0,.35))}
+.dc .cat-body{transform-box:fill-box;transform-origin:50% 100%;animation:catBreathe 3.4s ease-in-out infinite}
+.dc .cat-tail{transform-box:fill-box;transform-origin:12% 92%;animation:catTail 2.6s ease-in-out infinite}
+.dc .cat-eye{transform-box:fill-box;transform-origin:center;animation:catBlink 4.8s infinite}
+.dc .cat-shadow{transform-box:fill-box;transform-origin:center;animation:catShadow 3.4s ease-in-out infinite}
+.dc .zz{opacity:0;animation:zzFloat 3.6s linear infinite}
+.dc .zz2{animation-delay:1.2s}
+.dc .zz3{animation-delay:2.4s}
+@keyframes zzFloat{0%{opacity:0;transform:translate(0,0)}25%{opacity:.95}100%{opacity:0;transform:translate(10px,-26px)}}
+.dc1{left:max(10px,calc((100vw - 900px)/4 - 55px));top:12%;width:min(125px,calc(50vw - 470px));animation:dcBounce 2.8s ease-in-out infinite}
+.dc2{left:max(10px,calc((100vw - 900px)/4 - 55px));top:45%;width:min(115px,calc(50vw - 470px))}
+.dc2 .cat-tail{animation-duration:1.3s}
+.dc3{left:max(10px,calc((100vw - 900px)/4 - 55px));top:76%;width:min(130px,calc(50vw - 470px))}
+.dc3 .cat-body{animation-duration:5s}
+.dc3 .cat-tail{animation:none;transform:rotate(10deg)}
+.dc4{right:max(10px,calc((100vw - 900px)/4 - 55px));top:15%;width:min(120px,calc(50vw - 470px));animation:dcSway 4.2s ease-in-out infinite}
+.dc5{right:max(10px,calc((100vw - 900px)/4 - 55px));top:48%;width:min(115px,calc(50vw - 470px));animation:dcBounce 1.9s ease-in-out infinite}
+.dc5 .cat-tail{animation-duration:1.6s}
+.dc5 .cat-eye{animation-duration:3.2s}
+.dc6{right:max(10px,calc((100vw - 900px)/4 - 55px));top:79%;width:min(130px,calc(50vw - 470px))}
+.dc6 .cat-body{animation-duration:5.5s}
+.dc6 .cat-tail{animation:none;transform:rotate(-8deg)}
+.dc6 .zz1{animation-delay:.6s}
+.dc6 .zz2{animation-delay:1.8s}
+.dc6 .zz3{animation-delay:3s}
+@keyframes dcBounce{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}
+@keyframes dcSway{0%,100%{transform:rotate(-4deg)}50%{transform:rotate(4deg)}}
+}
+@media(min-width:1600px){
+.dc1,.dc2,.dc3{left:max(10px,calc((100vw - 900px)/4 + 30px))}
+.dc4,.dc5,.dc6{right:max(10px,calc((100vw - 900px)/4 + 30px))}
+}
+
+/* ---------- ФИРМЕННАЯ ГИРЛЯНДА на самом верху ---------- */
+.garland{position:fixed;top:0;left:0;right:0;height:88px;z-index:6;pointer-events:none;overflow:hidden}
+.garland::before{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(255,213,79,.10),rgba(255,107,157,.05) 45%,transparent 80%)}
+.garland-svg{width:100%;height:100%;display:block}
+.garland .bulb{animation:bulbTw 2.4s ease-in-out infinite}
+@keyframes bulbTw{0%,100%{opacity:1}50%{opacity:.38}}
+.tw{position:fixed;z-index:6;pointer-events:none;color:#ffd54f;text-shadow:0 0 10px rgba(255,213,79,.9);animation:phSpark 2.8s ease-in-out infinite}
+.garland .tw.g2{color:#ff9fcb;text-shadow:0 0 10px rgba(255,159,203,.9);animation-delay:1s}
+.garland .tw.g3{color:#8be9fd;text-shadow:0 0 10px rgba(139,233,253,.9);animation-delay:1.8s}
+
+/* ---------- ФОТО-РАМКИ ПО БОКАМ ---------- */
+.ph-wall{display:none;position:fixed;inset:0;z-index:0;pointer-events:none}
+@media(min-width:1600px){.ph-wall{display:block}}
+.ph{position:fixed;background:linear-gradient(160deg,#fffdf8 0%,#ffe9ee 100%);padding:9px 9px 7px;border-radius:16px;box-shadow:0 18px 34px rgba(0,0,0,.5),0 0 0 2px rgba(255,255,255,.55),0 0 26px rgba(255,182,213,.30);animation:phFloat 6s ease-in-out infinite}
+.ph img{display:block;width:100%;border-radius:10px}
+.ph figcaption{text-align:center;font-size:11px;color:#8a5a6e;padding:5px 0 2px;font-weight:800;letter-spacing:2px}
+.ph::after{content:'♥';position:absolute;top:-12px;right:-10px;font-size:16px;color:#ff6b9d;filter:drop-shadow(0 2px 3px rgba(0,0,0,.45));transform:rotate(12deg)}
+.ph-exo{left:16px;top:96px;width:186px;transform:rotate(-3deg)}
+.ph-jk{left:30px;top:326px;width:146px;transform:rotate(2.4deg);animation-delay:1.2s}
+.ph-kai{right:20px;top:384px;width:162px;transform:rotate(-2deg);animation-delay:2.1s}
+@keyframes phFloat{0%,100%{margin-top:0}50%{margin-top:-9px}}
+.ph-spark{position:fixed;font-style:normal;color:#ffd54f;text-shadow:0 0 8px rgba(255,213,79,.85);animation:phSpark 2.6s ease-in-out infinite}
+.ph-spark.s1{left:198px;top:150px;font-size:14px}
+.ph-spark.s2{left:176px;top:560px;font-size:11px;color:#ff9fcb;text-shadow:0 0 8px rgba(255,159,203,.85);animation-delay:.8s}
+.ph-spark.s3{right:196px;top:330px;font-size:13px;animation-delay:1.4s}
+.ph-spark.s4{right:150px;top:700px;font-size:10px;color:#8be9fd;text-shadow:0 0 8px rgba(139,233,253,.85);animation-delay:.4s}
+@keyframes phSpark{0%,100%{opacity:.15;transform:scale(.7)}50%{opacity:1;transform:scale(1.15)}}
+</style>
+</head>
+<body>
+<div class="ph-wall" aria-hidden="true">
+<figure class="ph ph-exo"><img src="decor/exo.jpg" alt="EXO"><figcaption>EXO</figcaption></figure>
+<figure class="ph ph-jk"><img src="decor/jungkook.jpg" alt="Jungkook"><figcaption>JUNGKOOK</figcaption></figure>
+<figure class="ph ph-kai"><img src="decor/kai.jpg" alt="Kai"><figcaption>KAI</figcaption></figure>
+<span class="ph-spark s1">✦</span><span class="ph-spark s2">✦</span><span class="ph-spark s3">✦</span><span class="ph-spark s4">✦</span>
+</div>
+<span class="tw g1" style="left:11%;top:26px;font-size:15px">✦</span>
+<span class="tw g2" style="left:34%;top:58px;font-size:11px">✦</span>
+<span class="tw g3" style="left:58%;top:20px;font-size:13px">✦</span>
+<span class="tw g1" style="left:78%;top:54px;font-size:10px">✦</span>
+<span class="tw g2" style="left:93%;top:30px;font-size:14px">✦</span>
+<svg class="dc dc1" viewBox="0 0 220 210" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <defs><linearGradient id="fur1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c3cede"/><stop offset="1" stop-color="#93a5bc"/></linearGradient></defs>
+  <ellipse class="cat-shadow" cx="105" cy="198" rx="58" ry="9" fill="rgba(0,0,0,.3)"/>
+  <g class="cat-body">
+    <g class="cat-tail"><path d="M152 152 Q192 142 184 104" stroke="url(#fur1)" stroke-width="17" fill="none" stroke-linecap="round"/><circle cx="184" cy="104" r="8.5" fill="#7b90ab"/></g>
+    <ellipse cx="105" cy="146" rx="50" ry="47" fill="url(#fur1)"/>
+    <path d="M63 128 q12 8 0 16" stroke="#7b90ab" stroke-width="5" fill="none" stroke-linecap="round"/>
+    <path d="M70 152 q12 8 0 16" stroke="#7b90ab" stroke-width="5" fill="none" stroke-linecap="round"/>
+    <path d="M147 128 q-12 8 0 16" stroke="#7b90ab" stroke-width="5" fill="none" stroke-linecap="round"/>
+    <ellipse cx="105" cy="162" rx="27" ry="27" fill="#eef3f9"/>
+    <ellipse cx="84" cy="186" rx="15" ry="10" fill="#d6e0ec"/>
+    <ellipse cx="126" cy="186" rx="15" ry="10" fill="#d6e0ec"/>
+    <circle cx="105" cy="88" r="44" fill="url(#fur1)"/>
+    <path d="M68 66 L58 20 L100 46 Z" fill="url(#fur1)"/>
+    <path d="M142 66 L152 20 L110 46 Z" fill="url(#fur1)"/>
+    <path d="M70 57 L66 33 L88 46 Z" fill="#ff9eb5"/>
+    <path d="M140 57 L144 33 L122 46 Z" fill="#ff9eb5"/>
+    <path d="M94 48 q4 9 0 16" stroke="#7b90ab" stroke-width="4" fill="none" stroke-linecap="round"/>
+    <path d="M105 45 q4 10 0 18" stroke="#7b90ab" stroke-width="4" fill="none" stroke-linecap="round"/>
+    <path d="M116 48 q4 9 0 16" stroke="#7b90ab" stroke-width="4" fill="none" stroke-linecap="round"/>
+    <g class="cat-eye"><ellipse cx="87" cy="84" rx="7" ry="10" fill="#3a2a1a"/><circle cx="89.5" cy="80" r="2.6" fill="#fff"/></g><g class="cat-eye"><ellipse cx="123" cy="84" rx="7" ry="10" fill="#3a2a1a"/><circle cx="125.5" cy="80" r="2.6" fill="#fff"/></g>
+    <path d="M100 98 L110 98 L105 104 Z" fill="#ff7d9c"/>
+    <path d="M105 104 q-5 8 -13 4 M105 104 q5 8 13 4" stroke="#3a2a1a" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+    <path d="M56 94 L34 90 M56 102 L34 104 M154 94 L176 90 M154 102 L176 104" stroke="#fff" stroke-width="2.2" stroke-linecap="round" opacity=".85"/>
+  </g>
+  
+</svg>
+<svg class="dc dc2" viewBox="0 0 220 210" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <defs><linearGradient id="fur2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6a7186"/><stop offset="1" stop-color="#3d4257"/></linearGradient></defs>
+  <ellipse class="cat-shadow" cx="105" cy="198" rx="58" ry="9" fill="rgba(0,0,0,.3)"/>
+  <g class="cat-body">
+    <g class="cat-tail"><path d="M152 152 Q192 142 184 104" stroke="url(#fur2)" stroke-width="17" fill="none" stroke-linecap="round"/><circle cx="184" cy="104" r="8.5" fill="#2c3045"/></g>
+    <ellipse cx="105" cy="146" rx="50" ry="47" fill="url(#fur2)"/>
+    <path d="M63 128 q12 8 0 16" stroke="#2c3045" stroke-width="5" fill="none" stroke-linecap="round"/>
+    <path d="M70 152 q12 8 0 16" stroke="#2c3045" stroke-width="5" fill="none" stroke-linecap="round"/>
+    <path d="M147 128 q-12 8 0 16" stroke="#2c3045" stroke-width="5" fill="none" stroke-linecap="round"/>
+    <ellipse cx="105" cy="162" rx="27" ry="27" fill="#d9dbe6"/>
+    <ellipse cx="84" cy="186" rx="15" ry="10" fill="#b9bdd0"/>
+    <ellipse cx="126" cy="186" rx="15" ry="10" fill="#b9bdd0"/>
+    <circle cx="105" cy="88" r="44" fill="url(#fur2)"/>
+    <path d="M68 66 L58 20 L100 46 Z" fill="url(#fur2)"/>
+    <path d="M142 66 L152 20 L110 46 Z" fill="url(#fur2)"/>
+    <path d="M70 57 L66 33 L88 46 Z" fill="#ff9eb5"/>
+    <path d="M140 57 L144 33 L122 46 Z" fill="#ff9eb5"/>
+    <path d="M94 48 q4 9 0 16" stroke="#2c3045" stroke-width="4" fill="none" stroke-linecap="round"/>
+    <path d="M105 45 q4 10 0 18" stroke="#2c3045" stroke-width="4" fill="none" stroke-linecap="round"/>
+    <path d="M116 48 q4 9 0 16" stroke="#2c3045" stroke-width="4" fill="none" stroke-linecap="round"/>
+    <g class="cat-eye"><ellipse cx="87" cy="84" rx="7" ry="10" fill="#3a2a1a"/><circle cx="89.5" cy="80" r="2.6" fill="#fff"/></g><g class="cat-eye"><ellipse cx="123" cy="84" rx="7" ry="10" fill="#3a2a1a"/><circle cx="125.5" cy="80" r="2.6" fill="#fff"/></g>
+    <path d="M100 98 L110 98 L105 104 Z" fill="#ff7d9c"/>
+    <path d="M105 104 q-5 8 -13 4 M105 104 q5 8 13 4" stroke="#3a2a1a" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+    <path d="M56 94 L34 90 M56 102 L34 104 M154 94 L176 90 M154 102 L176 104" stroke="#fff" stroke-width="2.2" stroke-linecap="round" opacity=".85"/>
+  </g>
+  
+</svg>
+<svg class="dc dc3" viewBox="0 0 220 210" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <defs><linearGradient id="fur3" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e6defa"/><stop offset="1" stop-color="#c3b2ec"/></linearGradient></defs>
+  <ellipse class="cat-shadow" cx="105" cy="198" rx="58" ry="9" fill="rgba(0,0,0,.3)"/>
+  <g class="cat-body">
+    <g class="cat-tail"><path d="M152 152 Q192 142 184 104" stroke="url(#fur3)" stroke-width="17" fill="none" stroke-linecap="round"/><circle cx="184" cy="104" r="8.5" fill="#a58fd6"/></g>
+    <ellipse cx="105" cy="146" rx="50" ry="47" fill="url(#fur3)"/>
+    <path d="M63 128 q12 8 0 16" stroke="#a58fd6" stroke-width="5" fill="none" stroke-linecap="round"/>
+    <path d="M70 152 q12 8 0 16" stroke="#a58fd6" stroke-width="5" fill="none" stroke-linecap="round"/>
+    <path d="M147 128 q-12 8 0 16" stroke="#a58fd6" stroke-width="5" fill="none" stroke-linecap="round"/>
+    <ellipse cx="105" cy="162" rx="27" ry="27" fill="#f6f2ff"/>
+    <ellipse cx="84" cy="186" rx="15" ry="10" fill="#d9ccf2"/>
+    <ellipse cx="126" cy="186" rx="15" ry="10" fill="#d9ccf2"/>
+    <circle cx="105" cy="88" r="44" fill="url(#fur3)"/>
+    <path d="M68 66 L58 20 L100 46 Z" fill="url(#fur3)"/>
+    <path d="M142 66 L152 20 L110 46 Z" fill="url(#fur3)"/>
+    <path d="M70 57 L66 33 L88 46 Z" fill="#ff9eb5"/>
+    <path d="M140 57 L144 33 L122 46 Z" fill="#ff9eb5"/>
+    <path d="M94 48 q4 9 0 16" stroke="#a58fd6" stroke-width="4" fill="none" stroke-linecap="round"/>
+    <path d="M105 45 q4 10 0 18" stroke="#a58fd6" stroke-width="4" fill="none" stroke-linecap="round"/>
+    <path d="M116 48 q4 9 0 16" stroke="#a58fd6" stroke-width="4" fill="none" stroke-linecap="round"/>
+    <path d="M79 86 q8 7 16 0" stroke="#3a2a1a" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M115 86 q8 7 16 0" stroke="#3a2a1a" stroke-width="3" fill="none" stroke-linecap="round"/>
+    <path d="M100 98 L110 98 L105 104 Z" fill="#ff7d9c"/>
+    <path d="M105 104 q-5 8 -13 4 M105 104 q5 8 13 4" stroke="#3a2a1a" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+    <path d="M56 94 L34 90 M56 102 L34 104 M154 94 L176 90 M154 102 L176 104" stroke="#fff" stroke-width="2.2" stroke-linecap="round" opacity=".85"/>
+  </g>
+  <text class="zz zz1" x="146" y="46" font-size="16" font-weight="700" fill="#cfd8ff">z</text><text class="zz zz2" x="162" y="30" font-size="22" font-weight="700" fill="#cfd8ff">z</text><text class="zz zz3" x="180" y="12" font-size="30" font-weight="700" fill="#cfd8ff">Z</text>
+</svg>
+<svg class="dc dc4" viewBox="0 0 220 210" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <defs><linearGradient id="fur4" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9fd8ef"/><stop offset="1" stop-color="#5fb1d6"/></linearGradient></defs>
+  <ellipse class="cat-shadow" cx="105" cy="198" rx="58" ry="9" fill="rgba(0,0,0,.3)"/>
+  <g class="cat-body">
+    <g class="cat-tail"><path d="M152 152 Q192 142 184 104" stroke="url(#fur4)" stroke-width="17" fill="none" stroke-linecap="round"/><circle cx="184" cy="104" r="8.5" fill="#4a94ba"/></g>
+    <ellipse cx="105" cy="146" rx="50" ry="47" fill="url(#fur4)"/>
+    <path d="M63 128 q12 8 0 16" stroke="#4a94ba" stroke-width="5" fill="none" stroke-linecap="round"/>
+    <path d="M70 152 q12 8 0 16" stroke="#4a94ba" stroke-width="5" fill="none" stroke-linecap="round"/>
+    <path d="M147 128 q-12 8 0 16" stroke="#4a94ba" stroke-width="5" fill="none" stroke-linecap="round"/>
+    <ellipse cx="105" cy="162" rx="27" ry="27" fill="#eaf7ff"/>
+    <ellipse cx="84" cy="186" rx="15" ry="10" fill="#b8e0f2"/>
+    <ellipse cx="126" cy="186" rx="15" ry="10" fill="#b8e0f2"/>
+    <circle cx="105" cy="88" r="44" fill="url(#fur4)"/>
+    <path d="M68 66 L58 20 L100 46 Z" fill="url(#fur4)"/>
+    <path d="M142 66 L152 20 L110 46 Z" fill="url(#fur4)"/>
+    <path d="M70 57 L66 33 L88 46 Z" fill="#ff9eb5"/>
+    <path d="M140 57 L144 33 L122 46 Z" fill="#ff9eb5"/>
+    <path d="M94 48 q4 9 0 16" stroke="#4a94ba" stroke-width="4" fill="none" stroke-linecap="round"/>
+    <path d="M105 45 q4 10 0 18" stroke="#4a94ba" stroke-width="4" fill="none" stroke-linecap="round"/>
+    <path d="M116 48 q4 9 0 16" stroke="#4a94ba" stroke-width="4" fill="none" stroke-linecap="round"/>
+    <g class="cat-eye"><ellipse cx="87" cy="84" rx="7" ry="10" fill="#3a2a1a"/><circle cx="89.5" cy="80" r="2.6" fill="#fff"/></g><g class="cat-eye"><ellipse cx="123" cy="84" rx="7" ry="10" fill="#3a2a1a"/><circle cx="125.5" cy="80" r="2.6" fill="#fff"/></g>
+    <path d="M100 98 L110 98 L105 104 Z" fill="#ff7d9c"/>
+    <path d="M105 104 q-5 8 -13 4 M105 104 q5 8 13 4" stroke="#3a2a1a" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+    <path d="M56 94 L34 90 M56 102 L34 104 M154 94 L176 90 M154 102 L176 104" stroke="#fff" stroke-width="2.2" stroke-linecap="round" opacity=".85"/>
+  </g>
+  
+</svg>
+<svg class="dc dc5" viewBox="0 0 220 210" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <defs><linearGradient id="fur5" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b4e8b0"/><stop offset="1" stop-color="#7fcb84"/></linearGradient></defs>
+  <ellipse class="cat-shadow" cx="105" cy="198" rx="58" ry="9" fill="rgba(0,0,0,.3)"/>
+  <g class="cat-body">
+    <g class="cat-tail"><path d="M152 152 Q192 142 184 104" stroke="url(#fur5)" stroke-width="17" fill="none" stroke-linecap="round"/><circle cx="184" cy="104" r="8.5" fill="#63ab68"/></g>
+    <ellipse cx="105" cy="146" rx="50" ry="47" fill="url(#fur5)"/>
+    <path d="M63 128 q12 8 0 16" stroke="#63ab68" stroke-width="5" fill="none" stroke-linecap="round"/>
+    <path d="M70 152 q12 8 0 16" stroke="#63ab68" stroke-width="5" fill="none" stroke-linecap="round"/>
+    <path d="M147 128 q-12 8 0 16" stroke="#63ab68" stroke-width="5" fill="none" stroke-linecap="round"/>
+    <ellipse cx="105" cy="162" rx="27" ry="27" fill="#f0fbee"/>
+    <ellipse cx="84" cy="186" rx="15" ry="10" fill="#c8ebc5"/>
+    <ellipse cx="126" cy="186" rx="15" ry="10" fill="#c8ebc5"/>
+    <circle cx="105" cy="88" r="44" fill="url(#fur5)"/>
+    <path d="M68 66 L58 20 L100 46 Z" fill="url(#fur5)"/>
+    <path d="M142 66 L152 20 L110 46 Z" fill="url(#fur5)"/>
+    <path d="M70 57 L66 33 L88 46 Z" fill="#ff9eb5"/>
+    <path d="M140 57 L144 33 L122 46 Z" fill="#ff9eb5"/>
+    <path d="M94 48 q4 9 0 16" stroke="#63ab68" stroke-width="4" fill="none" stroke-linecap="round"/>
+    <path d="M105 45 q4 10 0 18" stroke="#63ab68" stroke-width="4" fill="none" stroke-linecap="round"/>
+    <path d="M116 48 q4 9 0 16" stroke="#63ab68" stroke-width="4" fill="none" stroke-linecap="round"/>
+    <g class="cat-eye"><ellipse cx="87" cy="84" rx="7" ry="10" fill="#3a2a1a"/><circle cx="89.5" cy="80" r="2.6" fill="#fff"/></g><g class="cat-eye"><ellipse cx="123" cy="84" rx="7" ry="10" fill="#3a2a1a"/><circle cx="125.5" cy="80" r="2.6" fill="#fff"/></g>
+    <path d="M100 98 L110 98 L105 104 Z" fill="#ff7d9c"/>
+    <path d="M105 104 q-5 8 -13 4 M105 104 q5 8 13 4" stroke="#3a2a1a" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+    <path d="M56 94 L34 90 M56 102 L34 104 M154 94 L176 90 M154 102 L176 104" stroke="#fff" stroke-width="2.2" stroke-linecap="round" opacity=".85"/>
+  </g>
+  
+</svg>
+<svg class="dc dc6" viewBox="0 0 220 210" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <defs><linearGradient id="fur6" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffd0de"/><stop offset="1" stop-color="#ff9fb9"/></linearGradient></defs>
+  <ellipse class="cat-shadow" cx="105" cy="198" rx="58" ry="9" fill="rgba(0,0,0,.3)"/>
+  <g class="cat-body">
+    <g class="cat-tail"><path d="M152 152 Q192 142 184 104" stroke="url(#fur6)" stroke-width="17" fill="none" stroke-linecap="round"/><circle cx="184" cy="104" r="8.5" fill="#ef7f9d"/></g>
+    <ellipse cx="105" cy="146" rx="50" ry="47" fill="url(#fur6)"/>
+    <path d="M63 128 q12 8 0 16" stroke="#ef7f9d" stroke-width="5" fill="none" stroke-linecap="round"/>
+    <path d="M70 152 q12 8 0 16" stroke="#ef7f9d" stroke-width="5" fill="none" stroke-linecap="round"/>
+    <path d="M147 128 q-12 8 0 16" stroke="#ef7f9d" stroke-width="5" fill="none" stroke-linecap="round"/>
+    <ellipse cx="105" cy="162" rx="27" ry="27" fill="#fff0f4"/>
+    <ellipse cx="84" cy="186" rx="15" ry="10" fill="#ffdbe6"/>
+    <ellipse cx="126" cy="186" rx="15" ry="10" fill="#ffdbe6"/>
+    <circle cx="105" cy="88" r="44" fill="url(#fur6)"/>
+    <path d="M68 66 L58 20 L100 46 Z" fill="url(#fur6)"/>
+    <path d="M142 66 L152 20 L110 46 Z" fill="url(#fur6)"/>
+    <path d="M70 57 L66 33 L88 46 Z" fill="#ff9eb5"/>
+    <path d="M140 57 L144 33 L122 46 Z" fill="#ff9eb5"/>
+    <path d="M94 48 q4 9 0 16" stroke="#ef7f9d" stroke-width="4" fill="none" stroke-linecap="round"/>
+    <path d="M105 45 q4 10 0 18" stroke="#ef7f9d" stroke-width="4" fill="none" stroke-linecap="round"/>
+    <path d="M116 48 q4 9 0 16" stroke="#ef7f9d" stroke-width="4" fill="none" stroke-linecap="round"/>
+    <path d="M79 86 q8 7 16 0" stroke="#3a2a1a" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M115 86 q8 7 16 0" stroke="#3a2a1a" stroke-width="3" fill="none" stroke-linecap="round"/>
+    <path d="M100 98 L110 98 L105 104 Z" fill="#ff7d9c"/>
+    <path d="M105 104 q-5 8 -13 4 M105 104 q5 8 13 4" stroke="#3a2a1a" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+    <path d="M56 94 L34 90 M56 102 L34 104 M154 94 L176 90 M154 102 L176 104" stroke="#fff" stroke-width="2.2" stroke-linecap="round" opacity=".85"/>
+  </g>
+  <text class="zz zz1" x="146" y="46" font-size="16" font-weight="700" fill="#cfd8ff">z</text><text class="zz zz2" x="162" y="30" font-size="22" font-weight="700" fill="#cfd8ff">z</text><text class="zz zz3" x="180" y="12" font-size="30" font-weight="700" fill="#cfd8ff">Z</text>
+</svg>
+<div id="app">
+
+  <!-- МЕНЮ -->
+  <section id="s-menu" class="screen active">
+    <svg class="cat" viewBox="0 0 220 210" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <defs>
+        <linearGradient id="fur" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#ffb454"/><stop offset="1" stop-color="#ff8c42"/>
+        </linearGradient>
+      </defs>
+      <ellipse class="cat-shadow" cx="105" cy="198" rx="58" ry="9" fill="rgba(0,0,0,.3)"/>
+      <g class="cat-body">
+        <g class="cat-tail">
+          <path d="M152 152 Q192 142 184 104" stroke="url(#fur)" stroke-width="17" fill="none" stroke-linecap="round"/>
+          <circle cx="184" cy="104" r="8.5" fill="#e07b39"/>
+        </g>
+        <ellipse cx="105" cy="146" rx="50" ry="47" fill="url(#fur)"/>
+        <path d="M63 128 q12 8 0 16" stroke="#e07b39" stroke-width="5" fill="none" stroke-linecap="round"/>
+        <path d="M70 152 q12 8 0 16" stroke="#e07b39" stroke-width="5" fill="none" stroke-linecap="round"/>
+        <path d="M147 128 q-12 8 0 16" stroke="#e07b39" stroke-width="5" fill="none" stroke-linecap="round"/>
+        <ellipse cx="105" cy="162" rx="27" ry="27" fill="#ffe8cc"/>
+        <ellipse cx="84" cy="186" rx="15" ry="10" fill="#ffcf9e"/>
+        <ellipse cx="126" cy="186" rx="15" ry="10" fill="#ffcf9e"/>
+        <path d="M79 184 v7 M87 186 v7 M122 186 v7 M131 184 v7" stroke="#e0a878" stroke-width="2" stroke-linecap="round"/>
+        <circle cx="105" cy="88" r="44" fill="url(#fur)"/>
+        <path d="M68 66 L58 20 L100 46 Z" fill="url(#fur)"/>
+        <path d="M142 66 L152 20 L110 46 Z" fill="url(#fur)"/>
+        <path d="M70 57 L66 33 L88 46 Z" fill="#ff9eb5"/>
+        <path d="M140 57 L144 33 L122 46 Z" fill="#ff9eb5"/>
+        <path d="M94 48 q4 9 0 16" stroke="#e07b39" stroke-width="4" fill="none" stroke-linecap="round"/>
+        <path d="M105 45 q4 10 0 18" stroke="#e07b39" stroke-width="4" fill="none" stroke-linecap="round"/>
+        <path d="M116 48 q4 9 0 16" stroke="#e07b39" stroke-width="4" fill="none" stroke-linecap="round"/>
+        <g class="cat-eye">
+          <ellipse cx="87" cy="84" rx="7" ry="10" fill="#3a2a1a"/>
+          <circle cx="89.5" cy="80" r="2.6" fill="#fff"/>
+        </g>
+        <g class="cat-eye">
+          <ellipse cx="123" cy="84" rx="7" ry="10" fill="#3a2a1a"/>
+          <circle cx="125.5" cy="80" r="2.6" fill="#fff"/>
+        </g>
+        <path d="M100 98 L110 98 L105 104 Z" fill="#ff7d9c"/>
+        <path d="M105 104 q-5 8 -13 4 M105 104 q5 8 13 4" stroke="#3a2a1a" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+        <path d="M56 94 L34 90 M56 102 L34 104 M154 94 L176 90 M154 102 L176 104" stroke="#fff" stroke-width="2.2" stroke-linecap="round" opacity=".85"/>
+      </g>
+    </svg>
+    <h1>한국어 마스터</h1>
+    <div class="game-tag">🎧 играем и учим корейский</div>
+    <button class="menu-btn" style="--ac:255,107,107" onclick="showSetup('g1')">1️⃣ Картинка и звук <small>Совпадает ли услышанное корейское слово с картинкой? Кнопки «Да / Нет», «Снова прослушать», после ответа — объяснение. Кто первым наберёт 10 очков — победит!</small></button>
+    <button class="menu-btn" style="--ac:255,159,67" onclick="showSetup('g2')">2️⃣ Пропущенное слово <small>Говорят 3 слова, на экране 4 картинки — найди картинку, которую НЕ назвали. Кто первым наберёт 10 очков — победит!</small></button>
+    <button class="menu-btn" style="--ac:46,204,113" onclick="showSetup('g3')">3️⃣ Не та картинка <small>3 картинки, по записи называют 3 слова — одно не совпадает со своей картинкой. Угадай какое. Кто первым наберёт 10 очков — победит!</small></button>
+    <button class="menu-btn" style="--ac:0,206,209" onclick="showSetup('g4')">4️⃣ Найди пару <small>Памятка: 12 закрытых карточек — слова и картинки. Сбери все 6 пар: пара найдена — ходишь снова, промах — ход переходит сопернику</small></button>
+    <button class="menu-btn" style="--ac:122,132,255" onclick="showSetup('g5')">5️⃣ Настоящее или прошедшее <small>Предложение с пропуском: -아/어요 или -았/었-? Временное слово подскажет. Кто первым наберёт 7 очков — победил</small></button>
+    <button class="menu-btn" style="--ac:255,107,185" onclick="showSetup('g6')">6️⃣ Подлежащее или дополнение <small>Какая частица: 이/가 (кто/что есть) или 을/를 (что едим, читаем…)? Кто первым наберёт 7 очков — победил</small></button>
+    <button class="menu-btn" style="--ac:255,213,79" onclick="showSetup('g7')">7️⃣ -이에요/예요 или -아/어요 <small>К существительному одно окончание, к глаголу/прилагательному — другое. Кто первым наберёт 7 очков — победил</small></button>
+  </section>
+
+  <!-- НАСТРОЙКА -->
+  <section id="s-setup" class="screen">
+    <div class="card">
+      <div id="setup-title">Игра</div>
+      <label>Кто играет?</label>
+      <div class="radio-row">
+        <label><input type="radio" name="mode" value="teams" checked onchange="setMode('teams')"> 2 команды</label>
+        <label><input type="radio" name="mode" value="players" onchange="setMode('players')"> 2 человека</label>
+      </div>
+      <label id="name1label">Название 1-й команды</label>
+      <input type="text" id="name1" value="Команда 1">
+      <label id="name2label">Название 2-й команды</label>
+      <input type="text" id="name2" value="Команда 2">
+      <div class="row" style="margin-top:18px">
+        <button class="btn btn-gray" onclick="toMenu()">← Назад</button>
+        <button class="btn btn-green" onclick="startGame(pendingGame)">Играть ➜</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ИГРА 1 -->
+  <section id="s-g1" class="screen">
+    <div class="top">
+      <button class="btn btn-gray" onclick="toMenu()">🏠 Меню</button>
+      <div class="round-info" id="g1-round"></div>
+    </div>
+    <div class="scorebar">
+      <div class="team" id="g1-t1"></div>
+      <div class="target" id="g1-target">Цель — 10</div>
+      <div class="team" id="g1-t2"></div>
+    </div>
+    <div class="card">
+      <div class="question">Соответствует ли картина звуку?</div>
+      <div class="pic" id="g1-pic"></div>
+      <div class="row">
+        <button class="btn btn-blue big-listen" id="g1-replay" onclick="g1Replay()">🔊 Снова прослушать</button>
+      </div>
+      <div class="row" style="margin-top:12px">
+        <button class="btn btn-red" id="g1-no" onclick="g1Answer(false)">✖ Нет</button>
+        <button class="btn btn-green" id="g1-yes" onclick="g1Answer(true)">✔ Да</button>
+      </div>
+      <div class="hint" id="g1-hint">Слушайте слово и решите, совпадает ли оно с картинкой.</div>
+      <div class="feedback" id="g1-fb"></div>
+      <div class="row" style="margin-top:14px">
+        <button class="btn btn-gray" id="g1-next" style="display:none" onclick="g1Next()">Дальше ➜</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ИГРА 2 -->
+  <section id="s-g2" class="screen">
+    <div class="top">
+      <button class="btn btn-gray" onclick="toMenu()">🏠 Меню</button>
+      <div class="round-info" id="g2-round"></div>
+    </div>
+    <div class="scorebar">
+      <div class="team" id="g2-t1"></div>
+      <div class="target" id="g2-target">Цель — 10</div>
+      <div class="team" id="g2-t2"></div>
+    </div>
+    <div class="card">
+      <div class="question">Найди слово, которое НЕ сказали</div>
+      <div class="cards" id="g2-cards" style="margin:16px 0"></div>
+      <div class="row">
+        <button class="btn btn-blue big-listen" id="g2-replay" onclick="g2Replay()">🔊 Снова прослушать</button>
+      </div>
+      <div class="hint">Прослушай запись: назовут 3 слова из 4 картинок. Нажми на картинку, которую не назвали.</div>
+      <div class="feedback" id="g2-fb"></div>
+      <div class="row" style="margin-top:14px">
+        <button class="btn btn-gray" id="g2-next" style="display:none" onclick="g2Next()">Дальше ➜</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ИГРА 3 -->
+  <section id="s-g3" class="screen">
+    <div class="top">
+      <button class="btn btn-gray" onclick="toMenu()">🏠 Меню</button>
+      <div class="round-info" id="g3-round"></div>
+    </div>
+    <div class="scorebar">
+      <div class="team" id="g3-t1"></div>
+      <div class="target" id="g3-target">Цель — 10</div>
+      <div class="team" id="g3-t2"></div>
+    </div>
+    <div class="card">
+      <div class="question">Какое слово не совпадает с картинкой?</div>
+      <div class="cards" id="g3-cards" style="margin:16px 0"></div>
+      <div class="row">
+        <button class="btn btn-blue big-listen" id="g3-replay" onclick="g3Replay()">🔊 Снова прослушать</button>
+      </div>
+      <div class="hint">На экране 3 картинки, по записи называют 3 слова по порядку (№1, №2, №3). Одно слово не подходит к своей картинке — нажми на неё.</div>
+      <div class="feedback" id="g3-fb"></div>
+      <div class="row" style="margin-top:14px">
+        <button class="btn btn-gray" id="g3-next" style="display:none" onclick="g3Next()">Дальше ➜</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ИГРА 4 -->
+  <section id="s-g4" class="screen">
+    <div class="top">
+      <button class="btn btn-gray" onclick="toMenu()">🏠 Меню</button>
+      <div class="round-info" id="g4-round"></div>
+    </div>
+    <div class="scorebar">
+      <div class="team" id="g4-t1"></div>
+      <div class="target" id="g4-target">Пары: 0/6</div>
+      <div class="team" id="g4-t2"></div>
+    </div>
+    <div class="card">
+      <div class="question">Найди пары: слово + картинка</div>
+      <div class="memgrid" id="g4-cards"></div>
+      <div class="hint">Открывай по две карточки. Если слово и картинка совпадают — пара остаётся открытой, и ваша команда ходит снова. Если нет — карточки закроются, и ход переходит сопернику. Кто соберёт больше пар — победит.</div>
+      <div class="feedback" id="g4-fb"></div>
+      <div class="row" style="margin-top:14px">
+        <button class="btn btn-gray" id="g4-next" style="display:none" onclick="g4Next()">Новая игра ➜</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ИГРА 5 -->
+  <section id="s-g5" class="screen">
+    <div class="top">
+      <button class="btn btn-gray" onclick="toMenu()">🏠 Меню</button>
+      <div class="round-info" id="g5-round"></div>
+    </div>
+    <div class="scorebar">
+      <div class="team" id="g5-t1"></div>
+      <div class="target" id="g5-target">Цель — 7</div>
+      <div class="team" id="g5-t2"></div>
+    </div>
+    <div class="card">
+      <div class="question">Настоящее или прошедшее?</div>
+      <div class="gq-sent" id="g5-sent"></div>
+      <div class="row" style="margin-top:14px">
+        <button class="btn btn-gray gq-opt" id="g5-o0" onclick="gqAnswer(0)">Настоящее<br><small>-아/어요</small></button>
+        <button class="btn btn-gray gq-opt" id="g5-o1" onclick="gqAnswer(1)">Прошедшее<br><small>-았/었-</small></button>
+      </div>
+      <div class="hint">Временное слово подскажет: 오늘, 지금, 매일 — настоящее; 어제, 지난주, 방금 — прошедшее.</div>
+      <div class="feedback" id="g5-fb"></div>
+      <div class="row" style="margin-top:14px">
+        <button class="btn btn-gray" id="g5-next" style="display:none" onclick="gqNext()">Дальше ➜</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ИГРА 6 -->
+  <section id="s-g6" class="screen">
+    <div class="top">
+      <button class="btn btn-gray" onclick="toMenu()">🏠 Меню</button>
+      <div class="round-info" id="g6-round"></div>
+    </div>
+    <div class="scorebar">
+      <div class="team" id="g6-t1"></div>
+      <div class="target" id="g6-target">Цель — 7</div>
+      <div class="team" id="g6-t2"></div>
+    </div>
+    <div class="card">
+      <div class="question">Какая частица сюда?</div>
+      <div class="gq-sent" id="g6-sent"></div>
+      <div class="row" style="margin-top:14px">
+        <button class="btn btn-gray gq-opt" id="g6-o0" onclick="gqAnswer(0)">이/가<br><small>подлежащее</small></button>
+        <button class="btn btn-gray gq-opt" id="g6-o1" onclick="gqAnswer(1)">을/를<br><small>дополнение</small></button>
+      </div>
+      <div class="hint">Слово — подлежащее (кто/что есть) → 이/가. Слово — дополнение (что едим, что читаем) → 을/를.</div>
+      <div class="feedback" id="g6-fb"></div>
+      <div class="row" style="margin-top:14px">
+        <button class="btn btn-gray" id="g6-next" style="display:none" onclick="gqNext()">Дальше ➜</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ИГРА 7 -->
+  <section id="s-g7" class="screen">
+    <div class="top">
+      <button class="btn btn-gray" onclick="toMenu()">🏠 Меню</button>
+      <div class="round-info" id="g7-round"></div>
+    </div>
+    <div class="scorebar">
+      <div class="team" id="g7-t1"></div>
+      <div class="target" id="g7-target">Цель — 7</div>
+      <div class="team" id="g7-t2"></div>
+    </div>
+    <div class="card">
+      <div class="question">Какое окончание?</div>
+      <div class="gq-sent" id="g7-sent"></div>
+      <div class="row" style="margin-top:14px">
+        <button class="btn btn-gray gq-opt" id="g7-o0" onclick="gqAnswer(0)">-이에요/예요<br><small>существительное</small></button>
+        <button class="btn btn-gray gq-opt" id="g7-o1" onclick="gqAnswer(1)">-아/어요<br><small>глагол, прилаг.</small></button>
+      </div>
+      <div class="hint">Существительное → -이에요/예요. Глагол или прилагательное → -아/어요.</div>
+      <div class="feedback" id="g7-fb"></div>
+      <div class="row" style="margin-top:14px">
+        <button class="btn btn-gray" id="g7-next" style="display:none" onclick="gqNext()">Дальше ➜</button>
+      </div>
+    </div>
+  </section>
+
+</div>
+
+<!-- ЭКРАН ПОБЕДЫ -->
+<div id="win-overlay" class="win-overlay" style="display:none">
+  <div class="win-card">
+    <div class="win-emoji">🏆</div>
+    <div class="win-name" id="win-name"></div>
+    <img id="win-jk" class="win-jk" src="jungkook.png" alt="Чонгук с букетом">
+    <div class="win-jk-cap" id="win-jk-cap">Чонгук дарит вам букет!</div>
+    <div class="win-sub" id="win-sub"></div>
+    <div class="row" style="margin-top:24px">
+      <button class="btn btn-gray" onclick="winToMenu()">🏠 В меню</button>
+      <button class="btn btn-green" onclick="winAgain()">🔁 Играть ещё ➜</button>
+    </div>
+  </div>
+</div>
+
+<script>
+/* ================= СЛОВАРЬ (уроки 01–07 учебника) =================
+   w — корейское слово (хангыль), r — транскрипция, e — эмодзи-картинка, ru — перевод.
+   Аудио: папка звук/, файл NNN.mp3, где NNN — номер слова в этом списке (с 001). */
+const WORDS = [
+  // Урок 01 — профессии
+  {w:'학생',    r:'саехак',      e:'🧑‍🎓', ru:'студент'},
+  {w:'선생님',  r:'сонсэнним',   e:'🧑‍🏫', ru:'учитель'},
+  {w:'회사원',  r:'хосаон',      e:'👔',   ru:'офисный работник'},
+  {w:'의사',    r:'иса',         e:'👨‍⚕️', ru:'врач'},
+  {w:'가수',    r:'гасу',        e:'🎤',   ru:'певец'},
+  {w:'경찰',    r:'кепхоль',     e:'👮',   ru:'полицейский'},
+  {w:'은행원',  r:'унхэнгвон',   e:'🏦',   ru:'банкир'},
+  {w:'변호사',  r:'пёнхоса',     e:'⚖️',   ru:'юрист'},
+  {w:'기자',    r:'гиджа',       e:'📰',   ru:'журналист'},
+  {w:'요리사',  r:'йориса',      e:'🧑‍🍳', ru:'повар'},
+  // Урок 01 — страны
+  {w:'한국',    r:'хангук',      e:'🇰🇷', ru:'Корея'},
+  {w:'카자흐스탄',r:'казахстан',  e:'🇰🇿', ru:'Казахстан'},
+  {w:'중국',    r:'чунгук',      e:'🇨🇳', ru:'Китай'},
+  {w:'일본',    r:'ильбон',      e:'🇯🇵', ru:'Япония'},
+  {w:'독일',    r:'тугиль',      e:'🇩🇪', ru:'Германия'},
+  {w:'프랑스',  r:'пёрансе',     e:'🇫🇷', ru:'Франция'},
+  {w:'미국',    r:'мигук',       e:'🇺🇸', ru:'США'},
+  {w:'몽골',    r:'мёнголь',     e:'🇲🇳', ru:'Монголия'},
+  {w:'러시아',  r:'росия',       e:'🇷🇺', ru:'Россия'},
+  {w:'영국',    r:'ёнгук',       e:'🇬🇧', ru:'Великобритания'},
+  // Урок 02 — места
+  {w:'학교',    r:'хагьо',       e:'🏫',   ru:'школа'},
+  {w:'도서관',  r:'тосирагон',   e:'📚',   ru:'библиотека'},
+  {w:'식당',    r:'сиктан',      e:'🍚',   ru:'столовая'},
+  {w:'병원',    r:'пёнван',      e:'🏥',   ru:'больница'},
+  {w:'은행',    r:'унхэнг',      e:'🏧',   ru:'банк'},
+  {w:'우체국',  r:'учегук',      e:'📮',   ru:'почта'},
+  {w:'백화점',  r:'пэхваджом',   e:'🏬',   ru:'торговый центр'},
+  {w:'화장실',  r:'хванджансиль',e:'🚻',   ru:'туалет'},
+  // Урок 03 — места
+  {w:'집',      r:'джип',        e:'🏠',   ru:'дом'},
+  {w:'극장',    r:'кюльджан',    e:'🎭',   ru:'театр'},
+  {w:'서점',    r:'соджом',      e:'📗',   ru:'книжный магазин'},
+  {w:'커피숍',  r:'копихоп',     e:'☕',   ru:'кофейня'},
+  // Урок 02 — предметы в классе
+  {w:'컴퓨터',  r:'компьюто',    e:'🖥️',   ru:'компьютер'},
+  {w:'책',      r:'чэ',          e:'📖',   ru:'книга'},
+  {w:'의자',    r:'иджа',        e:'🪑',   ru:'стул'},
+  {w:'시계',    r:'сихе',        e:'⏰',   ru:'часы'},
+  {w:'연필',    r:'ёнпиль',      e:'✏️',   ru:'карандаш'},
+  {w:'공책',    r:'кончэ',       e:'📓',   ru:'тетрадь'},
+  {w:'사전',    r:'сачон',       e:'📕',   ru:'словарь'},
+  {w:'가방',    r:'гачан',       e:'🎒',   ru:'рюкзак'},
+  {w:'문',      r:'мун',         e:'🚪',   ru:'дверь'},
+  {w:'창문',    r:'чангмун',     e:'🪟',   ru:'окно'},
+  // Урок 03 — глаголы
+  {w:'먹다',    r:'мокта',       e:'🍽️',   ru:'есть (кушать)'},
+  {w:'보다',    r:'пота',        e:'👀',   ru:'смотреть'},
+  {w:'자다',    r:'джата',       e:'😴',   ru:'спать'},
+  {w:'사다',    r:'сата',        e:'🛒',   ru:'покупать'},
+  {w:'마시다',  r:'масида',      e:'🥤',   ru:'пить'},
+  {w:'만나다',  r:'манната',     e:'🤝',   ru:'встречаться'},
+  {w:'읽다',    r:'илькта',      e:'📄',   ru:'читать'},
+  {w:'쉬다',    r:'суда',        e:'🛋️',   ru:'отдыхать'},
+  {w:'듣다',    r:'тутхта',      e:'👂',   ru:'слушать'},
+  {w:'쇼핑하다',r:'шопинхата',   e:'🛍️',   ru:'ходить за покупками'},
+  {w:'이야기하다',r:'иытагиата', e:'💬',   ru:'говорить'},
+  {w:'산책하다',r:'санччохата',  e:'🚶',   ru:'гулять (прогуливаться)'},
+  {w:'공부하다',r:'конбуата',    e:'🧠',   ru:'учиться'},
+  {w:'운동하다',r:'ундонгата',   e:'🏃',   ru:'заниматься спортом'},
+  {w:'일하다',  r:'ильята',      e:'💼',   ru:'работать'},
+  {w:'청소하다',r:'чонсоата',    e:'🧹',   ru:'убираться'},
+  {w:'놀다',    r:'нольда',      e:'🎮',   ru:'играть'},
+  {w:'열다',    r:'йольда',      e:'🔓',   ru:'открывать'},
+  {w:'만들다',  r:'мандыльда',   e:'🛠️',   ru:'делать (создавать)'},
+  {w:'팔다',    r:'пальда',      e:'🏷️',   ru:'продавать'},
+  // Урок 04 — числа (0–9)
+  {w:'영',      r:'ён',          e:'0️⃣', ru:'ноль'},
+  {w:'일',      r:'иль',         e:'1️⃣', ru:'один'},
+  {w:'이',      r:'и',           e:'2️⃣', ru:'два'},
+  {w:'삼',      r:'сам',         e:'3️⃣', ru:'три'},
+  {w:'사',      r:'са',          e:'4️⃣', ru:'четыре'},
+  {w:'오',      r:'о',           e:'5️⃣', ru:'пять'},
+  {w:'육',      r:'юк',          e:'6️⃣', ru:'шесть'},
+  {w:'칠',      r:'чил',         e:'7️⃣', ru:'семь'},
+  {w:'팔',      r:'паль',        e:'8️⃣', ru:'восемь'},
+  {w:'구',      r:'ку',          e:'9️⃣', ru:'девять'},
+  // Урок 05 — прилагательные
+  {w:'크다',    r:'кыта',        e:'🐘',   ru:'большой'},
+  {w:'작다',    r:'джахта',      e:'🐜',   ru:'маленький'},
+  {w:'비싸다',  r:'писата',      e:'💰',   ru:'дорогой'},
+  {w:'싸다',    r:'сста',        e:'🪙',   ru:'дешёвый'},
+  {w:'예쁘다',  r:'эппуда',      e:'🌸',   ru:'красивый'},
+  {w:'재미있다',r:'джемилита',   e:'😄',   ru:'интересный, весёлый'},
+  {w:'멋있다',  r:'мостита',     e:'😎',   ru:'красивый (стильный)'},
+  // Урок 07 — семья
+  {w:'할아버지',r:'харабоджи',   e:'👴',   ru:'дедушка (со стороны папы)'},
+  {w:'할머니',  r:'харомони',    e:'👵',   ru:'бабушка (со стороны папы)'},
+  {w:'아버지',  r:'аподжи',      e:'👨',   ru:'папа'},
+  {w:'어머니',  r:'омони',       e:'👩',   ru:'мама'},
+  {w:'형(오빠)',r:'хён (оппа)',  e:'👦',   ru:'старший брат'},
+  {w:'누나(언니)',r:'нунэ (онни)',e:'👧',  ru:'старшая сестра'},
+  {w:'남동생',  r:'намдонсэн',   e:'👶',   ru:'младший брат'},
+  {w:'여동생',  r:'ёдунсэн',     e:'🧒',   ru:'младшая сестра'}
+];
+
+const $ = id => document.getElementById(id);
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function randInt(n){return Math.floor(Math.random()*n)}
+
+/* ---------- звук: записи из папки звук/, резерв — голос браузера ---------- */
+let audioOk=null,seqTimer=null,currentAudio=null;
+function stopAudio(){
+  if(seqTimer){clearTimeout(seqTimer);seqTimer=null;}
+  if(currentAudio){
+    try{currentAudio.onended=null;currentAudio.onerror=null;currentAudio.pause();currentAudio.removeAttribute('src');currentAudio.load();}catch(e){}
+    currentAudio=null;
+  }
+  speechSynthesis.cancel();
+}
+function freshAudio(idx){
+  const fn=String(idx+1).padStart(3,'0')+'.mp3';
+  return new Audio('звук/'+fn);
+}
+function ttsWord(idx){
+  const w=WORDS[idx];
+  const u=new SpeechSynthesisUtterance();
+  if(koVoice){u.text=w.w;u.voice=koVoice;u.lang='ko-KR';}
+  else{u.text=w.r;u.voice=enVoice||undefined;u.lang=enVoice?enVoice.lang:'en-US';}
+  u.rate=0.9;
+  speechSynthesis.speak(u);
+}
+function ttsWords(idxs){
+  const ws=idxs.map(i=>WORDS[i]);
+  const u=new SpeechSynthesisUtterance();
+  if(koVoice){u.text=ws.map(w=>w.w).join(', ');u.voice=koVoice;u.lang='ko-KR';}
+  else{u.text=ws.map(w=>w.r).join(', ');u.voice=enVoice||undefined;u.lang=enVoice?enVoice.lang:'en-US';}
+  u.rate=0.85;
+  speechSynthesis.speak(u);
+}
+function playWord(idx){
+  stopAudio();
+  const a=freshAudio(idx);
+  currentAudio=a;
+  const p=a.play();
+  if(p&&p.catch)p.catch(()=>{audioOk=false;updateVoiceNote();ttsWord(idx);});
+}
+function playSeq(idxs){
+  stopAudio();
+  let i=0;
+  const step=()=>{
+    if(i>=idxs.length){currentAudio=null;return;}
+    const a=freshAudio(idxs[i]);
+    currentAudio=a;
+    let fired=false;
+    const go=()=>{
+      if(fired)return;fired=true;
+      const wasLast=(i===idxs.length-1);
+      i++;
+      if(i<idxs.length)seqTimer=setTimeout(step,300);
+      if(wasLast)currentAudio=null;
+    };
+    a.onended=go;
+    a.onerror=()=>{audioOk=false;updateVoiceNote();if(i===0){ttsWords(idxs);}else{ttsWord(idxs[i]);go();}};
+    const p=a.play();
+    if(p&&p.catch)p.catch(()=>{
+      if(fired)return;
+      audioOk=false;updateVoiceNote();
+      if(i===0)ttsWords(idxs);else ttsWord(idxs[i]);
+      go();
+    });
+  };
+  step();
+}
+/* голос браузера (резерв) */
+let koVoice=null,enVoice=null;
+function loadVoices(){
+  const vs=speechSynthesis.getVoices();
+  koVoice=vs.find(v=>v.lang&&v.lang.toLowerCase().startsWith('ko'))||null;
+  enVoice=vs.find(v=>/en[-_]?US/i.test(v.lang))||vs.find(v=>v.lang&&v.lang.startsWith('en'))||null;
+  if(audioOk===false)updateVoiceNote();
+}
+speechSynthesis.onvoiceschanged=loadVoices;
+loadVoices();
+function updateVoiceNote(){
+  const note=$('voice-note');
+  if(!note)return;
+  if(audioOk===true)note.textContent='🔊 Звук: корейские записи (голос SunHi) — папка звук/';
+  else if(audioOk===false)note.textContent='🔊 Записей не нашлось — использую голос браузера'+(koVoice?' (корейский)':' (романизация)');
+}
+(function checkAudio(){
+  const a=new Audio('звук/001.mp3');
+  a.oncanplaythrough=()=>{audioOk=true;updateVoiceNote();};
+  a.onerror=()=>{audioOk=false;updateVoiceNote();};
+})();
+
+/* ---------- общее ---------- */
+let mode='teams',names=['Команда 1','Команда 2'],scores=[0,0],current=0,roundNo=1,pendingGame='g1';
+const GAME_TITLES={g1:'1️⃣ Картинка и звук',g2:'2️⃣ Пропущенное слово',g3:'3️⃣ Не та картинка',g4:'4️⃣ Найди пару',g5:'5️⃣ Настоящее или прошедшее',g6:'6️⃣ Подлежащее или дополнение',g7:'7️⃣ -이에요/예요 или -아/어요'};
+
+function show(name){
+  stopAudio();
+  document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
+  $('s-'+name).classList.add('active');
+}
+function toMenu(){show('menu')}
+function setMode(m){
+  mode=m;
+  const t=m==='teams';
+  $('name1label').textContent=t?'Название 1-й команды':'Имя 1-го игрока';
+  $('name2label').textContent=t?'Название 2-й команды':'Имя 2-го игрока';
+  $('name1').value=t?'Команда 1':'Игрок 1';
+  $('name2').value=t?'Команда 2':'Игрок 2';
+}
+function showSetup(game){
+  pendingGame=game;
+  $('setup-title').textContent=GAME_TITLES[game];
+  show('setup');
+}
+function startGame(g){
+  names[0]=$('name1').value.trim()||names[0];
+  names[1]=$('name2').value.trim()||names[1];
+  scores=[0,0];current=0;roundNo=1;
+  if(g==='g1')startG1();else if(g==='g2')startG2();else if(g==='g3')startG3();else if(g==='g4')startG4();else gqStart(g);
+}
+const escHtml=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+function paintScores(p){
+  const t1=$(p+'-t1'),t2=$(p+'-t2');
+  t1.innerHTML='<span class="turn-tag">👈 ходит</span><span>'+escHtml(names[0])+'</span><span class="pts">'+scores[0]+'</span>';
+  t2.innerHTML='<span class="turn-tag">ходит 👉</span><span>'+escHtml(names[1])+'</span><span class="pts">'+scores[1]+'</span>';
+  t1.classList.toggle('active-turn',current===0);
+  t2.classList.toggle('active-turn',current===1);
+  $(p+'-round').textContent='Раунд '+roundNo;
+}
+function nextTurn(p,fn){current=1-current;roundNo++;paintScores(p);fn();}
+const wName=i=>{const w=WORDS[i];return '«'+w.w+'» ('+w.r+', '+w.ru+')';};
+const imgSrc=i=>'картинки/'+String(i+1).padStart(3,'0')+'.png';
+const imgTag=i=>'<img class="fbimg" src="'+imgSrc(i)+'" alt="">';
+
+/* ---------- ИГРА 1: картинка и звук ---------- */
+let g1=null;
+function startG1(){show('g1');paintScores('g1');g1Round();}
+function g1Round(){
+  const picIdx=randInt(WORDS.length);
+  const match=Math.random()<0.5;
+  let wordIdx=picIdx;
+  if(!match){do{wordIdx=randInt(WORDS.length);}while(wordIdx===picIdx);}
+  g1={picIdx,wordIdx,match,answered:false};
+  $('g1-pic').innerHTML='<img src="'+imgSrc(picIdx)+'" alt="">';
+  $('g1-hint').textContent='Слушайте слово и решите, совпадает ли оно с картинкой';
+  $('g1-fb').className='feedback';$('g1-fb').innerHTML='';
+  $('g1-next').style.display='none';
+  $('g1-yes').disabled=false;$('g1-no').disabled=false;$('g1-replay').disabled=false;
+  setTimeout(()=>playWord(wordIdx),350);
+}
+function g1Replay(){if(g1&&!g1.answered)playWord(g1.wordIdx);}
+function g1Answer(yes){
+  if(!g1||g1.answered)return;
+  g1.answered=true;
+  const ok=yes===g1.match;
+  if(ok){scores[current]++;paintScores('g1');}
+  const fb=$('g1-fb');
+  fb.className='feedback show '+(ok?'good':'bad');
+  fb.innerHTML=(ok?'✅ <b>Верно!</b><br>':'❌ <b>Неверно.</b><br>')+
+    'Картинка: '+imgTag(g1.picIdx)+wName(g1.picIdx)+'<br>'+
+    'Слово: '+imgTag(g1.wordIdx)+wName(g1.wordIdx)+'<br>'+
+    (g1.match?'Слово совпадает с картинкой.':'Слово НЕ совпадает с картинкой.');
+  $('g1-yes').disabled=true;$('g1-no').disabled=true;$('g1-replay').disabled=true;
+  if(ok&&scores[current]>=WIN13){
+    showWin(names[current],'Первым набрал(а) '+WIN13+' очков!<br>'+names[0]+': '+scores[0]+' • '+names[1]+': '+scores[1],'g1');
+    return;
+  }
+  $('g1-next').style.display='inline-block';
+}
+function g1Next(){nextTurn('g1',g1Round);}
+
+/* ---------- ИГРА 2: пропущенное слово ---------- */
+let g2=null;
+function startG2(){show('g2');paintScores('g2');g2Round();}
+function g2Round(){
+  const pics=shuffle(WORDS.map((_,i)=>i)).slice(0,4);
+  g2={pics,silent:randInt(4),answered:false};
+  const c=$('g2-cards');c.innerHTML='';
+  pics.forEach((idx,i)=>{
+    const b=document.createElement('button');
+    b.className='pick';b.innerHTML='<img src="'+imgSrc(idx)+'" alt="">';
+    b.onclick=()=>g2Pick(i);
+    c.appendChild(b);
+  });
+  $('g2-fb').className='feedback';$('g2-fb').innerHTML='';
+  $('g2-next').style.display='none';
+  $('g2-replay').disabled=false;
+  setTimeout(()=>playSeq(g2Spoken()),350);
+}
+function g2Spoken(){return shuffle([0,1,2,3].filter(i=>i!==g2.silent)).map(i=>g2.pics[i]);}
+function g2Replay(){if(g2&&!g2.answered)playSeq(g2Spoken());}
+function g2Pick(i){
+  if(!g2||g2.answered)return;
+  g2.answered=true;
+  const ok=i===g2.silent;
+  if(ok){scores[current]++;paintScores('g2');}
+  document.querySelectorAll('#g2-cards .pick').forEach((el,j)=>{
+    el.disabled=true;
+    if(j===g2.silent)el.classList.add('correct');
+    else if(j===i)el.classList.add('wrong');
+    else el.classList.add('dim');
+  });
+  const spoken=[0,1,2,3].filter(j=>j!==g2.silent).map(j=>wName(g2.pics[j]));
+  const fb=$('g2-fb');
+  fb.className='feedback show '+(ok?'good':'bad');
+  fb.innerHTML=(ok?'✅ <b>Верно!</b><br>':'❌ <b>Неверно.</b><br>')+
+    'Сказали: '+spoken.join(', ')+'<br>'+
+    'Не назвали: '+imgTag(g2.pics[g2.silent])+wName(g2.pics[g2.silent]);
+  $('g2-replay').disabled=true;
+  if(ok&&scores[current]>=WIN13){
+    showWin(names[current],'Первым набрал(а) '+WIN13+' очков!<br>'+names[0]+': '+scores[0]+' • '+names[1]+': '+scores[1],'g2');
+    return;
+  }
+  $('g2-next').style.display='inline-block';
+}
+function g2Next(){nextTurn('g2',g2Round);}
+
+/* ---------- ИГРА 3: не та картинка ---------- */
+let g3=null;
+function startG3(){show('g3');paintScores('g3');g3Round();}
+function g3Round(){
+  const pics=shuffle(WORDS.map((_,i)=>i)).slice(0,3);
+  const m=randInt(3);
+  let wrong=randInt(WORDS.length);
+  let guard=0;
+  while(pics.indexOf(wrong)!==-1&&guard++<100)wrong=randInt(WORDS.length);
+  const words=pics.slice();words[m]=wrong;
+  g3={pics,m,words,answered:false};
+  const c=$('g3-cards');c.innerHTML='';
+  pics.forEach((idx,i)=>{
+    const b=document.createElement('button');
+    b.className='pick';
+    b.innerHTML='<span class="num">№ '+(i+1)+'</span><img src="'+imgSrc(idx)+'" alt="">';
+    b.onclick=()=>g3Pick(i);
+    c.appendChild(b);
+  });
+  $('g3-fb').className='feedback';$('g3-fb').innerHTML='';
+  $('g3-next').style.display='none';
+  $('g3-replay').disabled=false;
+  setTimeout(()=>playSeq(words),350);
+}
+function g3Replay(){if(g3&&!g3.answered)playSeq(g3.words);}
+function g3Pick(i){
+  if(!g3||g3.answered)return;
+  g3.answered=true;
+  const ok=i===g3.m;
+  if(ok){scores[current]++;paintScores('g3');}
+  document.querySelectorAll('#g3-cards .pick').forEach((el,j)=>{
+    el.disabled=true;
+    if(j===g3.m)el.classList.add('correct');
+    else if(j===i)el.classList.add('wrong');
+    else el.classList.add('dim');
+  });
+  const fb=$('g3-fb');
+  fb.className='feedback show '+(ok?'good':'bad');
+  fb.innerHTML=(ok?'✅ <b>Верно!</b><br>':'❌ <b>Неверно.</b><br>')+
+    'Слова по порядку: '+g3.words.map(wName).join(', ')+'<br>'+
+    'Картинка №'+(g3.m+1)+': '+imgTag(g3.pics[g3.m])+WORDS[g3.pics[g3.m]].ru+', а слово было '+imgTag(g3.words[g3.m])+wName(g3.words[g3.m])+' — вот это не совпадает.';
+  $('g3-replay').disabled=true;
+  if(ok&&scores[current]>=WIN13){
+    showWin(names[current],'Первым набрал(а) '+WIN13+' очков!<br>'+names[0]+': '+scores[0]+' • '+names[1]+': '+scores[1],'g3');
+    return;
+  }
+  $('g3-next').style.display='inline-block';
+}
+function g3Next(){nextTurn('g3',g3Round);}
+
+/* ---------- ИГРА 4: памятка — найди пары ---------- */
+const G4_PAIRS=6;
+let g4=null;
+function startG4(){show('g4');paintScores('g4');g4NewBoard(false);}
+function g4NewBoard(resetScores){
+  if(resetScores){scores=[0,0];current=1-current;roundNo=1;paintScores('g4');}
+  const idxs=shuffle(WORDS.map((_,i)=>i)).slice(0,G4_PAIRS);
+  const cards=[];
+  idxs.forEach(idx=>{cards.push({kind:'w',idx,found:false});cards.push({kind:'i',idx,found:false});});
+  g4={cards:shuffle(cards),first:null,lock:false,found:0};
+  const c=$('g4-cards');c.innerHTML='';
+  g4.cards.forEach((cd,i)=>{
+    const b=document.createElement('button');
+    b.className='memcard';b.id='g4-c'+i;
+    b.innerHTML='<span class="inner"><span class="face backface">한</span><span class="face front">'+(cd.kind==='w'?'<span class="word">'+WORDS[cd.idx].w+'</span>':'<img src="'+imgSrc(cd.idx)+'" alt="">')+'</span></span>';
+    b.onclick=()=>g4Click(i);
+    c.appendChild(b);
+  });
+  $('g4-fb').className='feedback';$('g4-fb').innerHTML='';
+  $('g4-next').style.display='none';
+  g4PaintRound();
+}
+function g4PaintRound(){$('g4-target').textContent='Пары: '+g4.found+'/'+G4_PAIRS;$('g4-round').textContent='Раунд '+roundNo;}
+function g4SetOpen(i,open,found){
+  const el=$('g4-c'+i);
+  el.classList.toggle('open',open);
+  if(found){el.classList.add('found');el.disabled=true;}
+}
+function g4Click(i){
+  if(!g4||g4.lock)return;
+  const cd=g4.cards[i];
+  if(cd.found||i===g4.first)return;
+  g4SetOpen(i,true,false);
+  if(g4.first===null){g4.first=i;return;}
+  const j=g4.first;g4.first=null;
+  const a=g4.cards[j];
+  if(a.kind!==cd.kind&&a.idx===cd.idx){
+    a.found=cd.found=true;
+    g4.found++;
+    scores[current]++;
+    paintScores('g4');g4PaintRound();
+    g4SetOpen(j,true,true);g4SetOpen(i,true,true);
+    if(g4.found===G4_PAIRS)g4End();
+  }else{
+    g4.lock=true;
+    setTimeout(()=>{
+      g4SetOpen(j,false,false);g4SetOpen(i,false,false);
+      g4.lock=false;
+      nextTurn('g4',g4PaintRound);
+    },1000);
+  }
+}
+function g4End(){
+  g4.lock=true;
+  const sub='Все 6 пар найдены!<br>Пары: '+names[0]+' — '+scores[0]+', '+names[1]+' — '+scores[1];
+  if(scores[0]===scores[1])showWin('Ничья!',sub,'g4');
+  else showWin(scores[0]>scores[1]?names[0]:names[1],(scores[0]>scores[1]?names[0]:names[1])+' собирает больше пар!<br>'+sub,'g4');
+}
+function g4Next(){g4NewBoard(true);}
+
+/* ---------- ИГРЫ 5–7: грамматика (первые 7 очков побеждают) ---------- */
+const GQ_TARGET=7;
+const GQ={
+  g5:{
+    opts:[{k:'present',label:'Настоящее'},{k:'past',label:'Прошедшее'}],
+    items:[
+      {s:'지금 한국어를 공부___',a:'present',exp:'지금 (сейчас) → настоящее: 공부해요 (-아/어요)'},
+      {s:'오늘 저녁에 친구를 만나___',a:'present',exp:'오늘 (сегодня) → настоящее: 만나요'},
+      {s:'매일 아침에 밥을 먹___',a:'present',exp:'매일 (каждый день) → настоящее: 먹어요'},
+      {s:'오늘 도서관에 가___',a:'present',exp:'오늘 (сегодня) → настоящее: 가요'},
+      {s:'주말에 영화를 보___',a:'present',exp:'здесь речь о планах на выходные → настоящее: 봐요'},
+      {s:'지금 날씨가 덥___',a:'present',exp:'지금 (сейчас) → настоящее: 덥어요'},
+      {s:'어제 한국어를 공부___',a:'past',exp:'어제 (вчера) → прошедшее: 공부했어요 (-았/었- + 요)'},
+      {s:'어저께 친구를 만나___',a:'past',exp:'어저께 (позавчера) → прошедшее: 만났어요'},
+      {s:'지난주에 운동을 하___',a:'past',exp:'지난주 (на прошлой неделе) → прошедшее: 했어요 (하다 → 했-)'},
+      {s:'방금 커피를 마시___',a:'past',exp:'방금 (только что) → прошедшее: 마셨어요'},
+      {s:'어제 아침에 책을 읽___',a:'past',exp:'어제 (вчера) → прошедшее: 읽었어요'},
+      {s:'어제 저녁에 텔레비전을 보___',a:'past',exp:'어제 (вчера) → прошедшее: 봤어요'}
+    ]
+  },
+  g6:{
+    opts:[{k:'joga',label:'이/가'},{k:'eulreul',label:'을/를'}],
+    items:[
+      {s:'책상___ 있어요',a:'joga',exp:'책상 — подлежащее (что «есть») → 이/가: 책상이 있어요'},
+      {s:'교실에 컴퓨터___ 있어요',a:'joga',exp:'компьютер — подлежащее → 컴퓨터가 있어요'},
+      {s:'사전___ 있어요?',a:'joga',exp:'словарь — подлежащее в вопросе → 사전이 있어요?'},
+      {s:'학생___ 많이 있어요',a:'joga',exp:'студент — подлежащее → 학생이 많이 있어요'},
+      {s:'시계___ 없어요',a:'joga',exp:'часы — подлежащее (их «нет») → 시계가 없어요'},
+      {s:'밥___ 먹어요',a:'eulreul',exp:'рис — то, что «едим» → дополнение → 을: 밥을 먹어요'},
+      {s:'주스___ 마셔요',a:'eulreul',exp:'сок — то, что «пьём» → 주스를 마셔요'},
+      {s:'친구___ 만나요',a:'eulreul',exp:'друг — с кем «встречаемся» → 친구를 만나요'},
+      {s:'한국어___ 공부해요',a:'eulreul',exp:'корейский — то, что «изучаем» → 한국어를 공부해요'},
+      {s:'커피___ 마셔요',a:'eulreul',exp:'кофе — то, что «пьём» → 커피를 마셔요'},
+      {s:'책___ 읽어요',a:'eulreul',exp:'книга — то, что «читаем» → 책을 읽어요'},
+      {s:'음악___ 들어요',a:'eulreul',exp:'музыка — то, что «слушаем» → 음악을 들어요'}
+    ]
+  },
+  g7:{
+    opts:[{k:'ieyo',label:'-이에요/예요'},{k:'aayo',label:'-아/어요'}],
+    items:[
+      {s:'저는 학생___',a:'ieyo',exp:'студент — существительное → -이에요 (оканчивается на согласную): 학생이에요'},
+      {s:'저는 한국 사람___',a:'ieyo',exp:'корейский человек — существительное → -이에요: 한국 사람이에요'},
+      {s:'이것은 책___',a:'ieyo',exp:'книга — существительное → -이에요: 책이에요'},
+      {s:'오늘 월요일___',a:'ieyo',exp:'понедельник — существительное → -이에요: 월요일이에요'},
+      {s:'이것은 창문___',a:'ieyo',exp:'окно — существительное → -예요 (оканчивается на гласную): 창문예요'},
+      {s:'그것은 사전___',a:'ieyo',exp:'словарь — существительное → -이에요: 사전이에요'},
+      {s:'저는 쉬___',a:'aayo',exp:'쉬다 — глагол → -아/어요: 쉬어요'},
+      {s:'마지나 씨는 자___',a:'aayo',exp:'자다 — глагол → -아/어요: 자요'},
+      {s:'저는 텔레비전을 보___',a:'aayo',exp:'보다 — глагол → -아/어요: 봐요'},
+      {s:'집이 크___',a:'aayo',exp:'большой (크다) — прилагательное → -아/어요: 커요'},
+      {s:'꽃이 예쁘___',a:'aayo',exp:'красивый (예쁘다) — прилагательное → -아/어요: 예뻐요'},
+      {s:'물맛이 좋___',a:'aayo',exp:'вкусный (좋다) — прилагательное → -아/어요: 좋아요'}
+    ]
+  }
+};
+let gq=null;
+function gqStart(key){
+  show(key);
+  paintScores(key);
+  gq={key,items:shuffle(GQ[key].items),pos:0,answered:false,won:false,lastOk:false};
+  gqRound();
+}
+function gqRound(){
+  const it=gq.items[gq.pos];
+  $(gq.key+'-sent').innerHTML=it.s.replace('___','<span class="blank">___</span>');
+  GQ[gq.key].opts.forEach((o,i)=>{
+    const b=$(gq.key+'-o'+i);
+    b.disabled=false;
+    b.classList.remove('opt-right','opt-wrong');
+  });
+  $(gq.key+'-fb').className='feedback';$(gq.key+'-fb').innerHTML='';
+  const nb=$(gq.key+'-next');
+  nb.style.display='none';
+  nb.textContent='Дальше ➜';
+  gq.answered=false;
+}
+function gqAnswer(i){
+  if(!gq||gq.answered)return;
+  const key=gq.key,cfg=GQ[key],it=gq.items[gq.pos];
+  const ok=cfg.opts[i].k===it.a;
+  gq.answered=true;gq.lastOk=ok;
+  cfg.opts.forEach((o,j)=>{
+    const b=$(key+'-o'+j);
+    b.disabled=true;
+    if(o.k===it.a)b.classList.add('opt-right');
+    else if(j===i&&!ok)b.classList.add('opt-wrong');
+  });
+  const fb=$(key+'-fb');
+  if(ok){
+    scores[current]++;
+    fb.className='feedback show good';
+    fb.innerHTML='✅ <b>Верно!</b><br>'+it.exp;
+  }else{
+    fb.className='feedback show bad';
+    const right=cfg.opts.find(o=>o.k===it.a).label;
+    fb.innerHTML='❌ <b>Неверно.</b><br>Правильно: '+right+'<br>'+it.exp;
+  }
+  paintScores(key);
+  if(ok&&scores[current]>=GQ_TARGET){
+    gq.won=true;
+    showWin(names[current],'Первым набрал(а) '+GQ_TARGET+' очков!<br>'+names[0]+': '+scores[0]+' • '+names[1]+': '+scores[1],key);
+  }else{
+    $(key+'-next').textContent='Дальше ➜';
+    $(key+'-next').style.display='inline-block';
+  }
+}
+function gqNext(){
+  if(!gq)return;
+  if(gq.won){
+    scores=[0,0];current=1-current;roundNo=1;
+    paintScores(gq.key);
+    gq.items=shuffle(GQ[gq.key].items);gq.pos=0;gq.won=false;gq.lastOk=false;
+    gqRound();
+    return;
+  }
+  if(!gq.lastOk){current=1-current;}
+  roundNo++;
+  gq.pos=(gq.pos+1)%gq.items.length;
+  paintScores(gq.key);
+  gqRound();
+}
+
+/* ---------- ПОБЕДА: экран, фанфары, конфетти ---------- */
+const WIN13=10;
+let winGame=null;
+function showWin(name,sub,gameKey){
+  winGame=gameKey;
+  const isDraw=(name==='Ничья!');
+  $('win-name').textContent=isDraw?'Ничья!':'Вы победили! Победила команда '+name;
+  $('win-jk').style.display=isDraw?'none':'block';
+  $('win-jk-cap').style.display=isDraw?'none':'block';
+  $('win-sub').innerHTML=sub;
+  document.getElementById('win-overlay').style.display='flex';
+  playFanfare();
+  startConfetti();
+}
+function hideWin(){
+  stopConfetti();
+  document.getElementById('win-overlay').style.display='none';
+}
+function winAgain(){
+  hideWin();
+  const g=winGame;winGame=null;
+  if(g&&FRESH[g])FRESH[g]();
+}
+function winToMenu(){
+  hideWin();
+  winGame=null;
+  toMenu();
+}
+function gqFresh(key){
+  show(key);
+  scores=[0,0];current=1-current;roundNo=1;
+  paintScores(key);
+  gq={key,items:shuffle(GQ[key].items),pos:0,answered:false,won:false,lastOk:false};
+  gqRound();
+}
+const FRESH={
+  g1:()=>{show('g1');scores=[0,0];current=1-current;roundNo=1;paintScores('g1');g1Round();},
+  g2:()=>{show('g2');scores=[0,0];current=1-current;roundNo=1;paintScores('g2');g2Round();},
+  g3:()=>{show('g3');scores=[0,0];current=1-current;roundNo=1;paintScores('g3');g3Round();},
+  g4:()=>{show('g4');scores=[0,0];current=1-current;roundNo=1;paintScores('g4');g4NewBoard(false);},
+  g5:()=>gqFresh('g5'),
+  g6:()=>gqFresh('g6'),
+  g7:()=>gqFresh('g7')
+};
+let audioCtx=null;
+function playFanfare(){
+  try{
+    const AC=window.AudioContext||window.webkitAudioContext;
+    if(!AC)return;
+    audioCtx=audioCtx||new AC();
+    if(audioCtx.state==='suspended')audioCtx.resume();
+    const t0=audioCtx.currentTime+0.05;
+    const notes=[523.25,659.25,783.99,1046.5,783.99,1046.5,1318.5];
+    notes.forEach((f,i)=>{
+      const o=audioCtx.createOscillator(),g=audioCtx.createGain();
+      o.type='triangle';o.frequency.value=f;
+      const t=t0+i*0.13;
+      g.gain.setValueAtTime(0.0001,t);
+      g.gain.exponentialRampToValueAtTime(0.25,t+0.03);
+      g.gain.exponentialRampToValueAtTime(0.0001,t+0.32);
+      o.connect(g);g.connect(audioCtx.destination);
+      o.start(t);o.stop(t+0.35);
+    });
+  }catch(e){}
+}
+let confettiCanvas=null,confettiRAF=null;
+function startConfetti(){
+  stopConfetti();
+  confettiCanvas=document.createElement('canvas');
+  confettiCanvas.style.cssText='position:fixed;left:0;top:0;width:100vw;height:100vh;pointer-events:none;z-index:10000';
+  document.body.appendChild(confettiCanvas);
+  confettiCanvas.width=window.innerWidth;confettiCanvas.height=window.innerHeight;
+  const ctx=confettiCanvas.getContext('2d');
+  const colors=['#ffd54f','#ff6b6b','#4ecdc4','#a78bfa','#f9f871','#ff9f43','#54a0ff','#2ecc71'];
+  const parts=[];
+  const newPart=init=>({x:Math.random()*confettiCanvas.width,y:init?Math.random()*-confettiCanvas.height:-20,vx:(Math.random()-0.5)*2.5,vy:2+Math.random()*3,w:6+Math.random()*8,h:8+Math.random()*10,rot:Math.random()*Math.PI,vr:(Math.random()-0.5)*0.25,color:colors[randInt(colors.length)],round:Math.random()<0.3});
+  for(let i=0;i<160;i++)parts.push(newPart(true));
+  (function tick(){
+    ctx.clearRect(0,0,confettiCanvas.width,confettiCanvas.height);
+    parts.forEach(p=>{
+      p.x+=p.vx;p.y+=p.vy;p.rot+=p.vr;
+      if(p.y>confettiCanvas.height+20)Object.assign(p,newPart(false));
+      ctx.save();ctx.translate(p.x,p.y);ctx.rotate(p.rot);ctx.fillStyle=p.color;
+      if(p.round){ctx.beginPath();ctx.arc(0,0,p.w/2,0,7);ctx.fill();}
+      else ctx.fillRect(-p.w/2,-p.h/2,p.w,p.h);
+      ctx.restore();
+    });
+    confettiRAF=requestAnimationFrame(tick);
+  })();
+}
+function stopConfetti(){
+  if(confettiRAF){cancelAnimationFrame(confettiRAF);confettiRAF=null;}
+  if(confettiCanvas){confettiCanvas.remove();confettiCanvas=null;}
+}
+/* ---------- ГИРЛЯНДА: строится по ширине окна ---------- */
+(function(){
+  const NS='http://www.w3.org/2000/svg';
+  const COLORS=['#ff5e6c','#ffd54f','#4ecdc4','#ff9f43','#54a0ff','#b57bee','#2ecc71'];
+  const wrap=document.createElement('div');wrap.className='garland';wrap.setAttribute('aria-hidden','true');
+  const svg=document.createElementNS(NS,'svg');svg.setAttribute('class','garland-svg');wrap.appendChild(svg);
+  document.body.insertBefore(wrap,document.body.firstChild);
+  const el=(n,at)=>{const e=document.createElementNS(NS,n);for(const k in at)e.setAttribute(k,at[k]);return e;};
+  const defs=el('defs',{});
+  COLORS.forEach((c,i)=>{
+    const g=el('radialGradient',{id:'glow'+i});
+    g.appendChild(el('stop',{offset:'0','stop-color':c,'stop-opacity':'.95'}));
+    g.appendChild(el('stop',{offset:'1','stop-color':c,'stop-opacity':'0'}));
+    defs.appendChild(g);
+  });
+  function row(y0,sag,period,r,seed){
+    const w=window.innerWidth;
+    const n=Math.max(2,Math.ceil(w/period)+1);
+    let d='M0 '+y0;
+    for(let i=0;i<n;i++)d+=' Q'+(i*period+period/2)+' '+(y0+sag)+' '+((i+1)*period)+' '+y0;
+    svg.appendChild(el('path',{d:d,fill:'none',stroke:'#3a2d28','stroke-width':'2.4',opacity:'.9','stroke-linecap':'round'}));
+    for(let i=0;i<n;i++)for(const t of [0.25,0.5,0.75]){
+      const x=i*period+period*t;
+      if(x>w-6)continue;
+      const y=(1-t)*(1-t)*y0+2*t*(1-t)*(y0+sag)+t*t*y0;
+      const ci=(i*3+(t===0.5?1:0)+seed)%COLORS.length;
+      const g=el('g',{'class':'bulb',transform:'translate('+x+' '+y+')'});
+      g.style.animationDuration=(2+((i*7+(t===0.5?1:0)*13)%20)/10).toFixed(2)+'s';
+      g.style.animationDelay=((i*0.37+t*1.1+seed*0.5)%2).toFixed(2)+'s';
+      g.appendChild(el('circle',{r:(r*4.6).toFixed(1),fill:'url(#glow'+ci+')'}));
+      g.appendChild(el('rect',{x:(-r*0.75).toFixed(1),y:'0',width:(r*1.5).toFixed(1),height:(r*0.8).toFixed(1),rx:(r*0.3).toFixed(1),fill:'#9b8d7c'}));
+      g.appendChild(el('circle',{cy:(r*1.15).toFixed(1),r:r,fill:COLORS[ci]}));
+      g.appendChild(el('circle',{cx:(-r*0.32).toFixed(1),cy:(r*0.85).toFixed(1),r:(r*0.3).toFixed(1),fill:'rgba(255,255,255,.8)'}));
+      svg.appendChild(g);
+    }
+  }
+  function draw(){
+    while(svg.firstChild)svg.removeChild(svg.firstChild);
+    svg.appendChild(defs);
+    const w=window.innerWidth;
+    row(8,34,Math.max(190,Math.round(w/8)),7,0);
+    row(42,22,Math.max(120,Math.round(w/13)),4.5,3);
+  }
+  draw();
+  let rt;window.addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(draw,150);});
+})();
+</script>
+<script>
+window.addEventListener('load',()=>{showWin('Команда 1','Первым набрал(а) 10 очков!<br>Команда 1: 10 • Команда 2: 7','g1');});
+</script>
+</body>
+</html>

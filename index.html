@@ -8,7 +8,7 @@
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:'Segoe UI',system-ui,-apple-system,sans-serif;background:linear-gradient(135deg,#2a1a5e 0%,#5b2a86 28%,#1e3a8a 58%,#0e7490 85%,#134e4a 100%);background-size:300% 300%;animation:bgShift 20s ease-in-out infinite;min-height:100vh;color:#fff}
 @keyframes bgShift{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}
-#app{max-width:900px;margin:0 auto;padding:16px}
+#app{max-width:900px;margin:0 auto;padding:100px 16px 16px}
 h1{text-align:center;margin:6px 0 4px;font-size:2.6rem;line-height:1.15;background:linear-gradient(90deg,#ffd54f,#ff9f43,#ff6b9d,#ffd54f);background-size:200% auto;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent;animation:titleShine 7s linear infinite}
 .game-tag{text-align:center;font-size:.95rem;opacity:.8;letter-spacing:.5px;margin-bottom:14px}
 @keyframes titleShine{to{background-position:200% center}}
@@ -69,6 +69,8 @@ button{cursor:pointer;font-family:inherit}
 .win-emoji{font-size:80px}
 .win-name{font-size:2.2rem;font-weight:800;margin:12px 0 8px;color:#ffd54f;word-break:break-word}
 .win-sub{font-size:1.2rem;opacity:.92;line-height:1.6}
+.win-jk{display:block;width:280px;max-width:75%;height:auto;border-radius:18px;margin:18px auto 10px;box-shadow:0 8px 28px rgba(0,0,0,.5)}
+.win-jk-cap{font-size:1.1rem;color:#ffd54f;font-weight:600;margin-bottom:4px}
 .feedback{margin-top:16px;padding:18px;border-radius:12px;font-size:1.15rem;display:none;line-height:1.5}
 .feedback.show{display:block}
 .feedback.good{background:linear-gradient(135deg,rgba(46,204,113,.32),rgba(16,172,132,.18));border:1px solid #2ecc71}
@@ -94,9 +96,247 @@ label{display:block;margin:12px 0 6px;font-size:.95rem;opacity:.9}
 @keyframes catBlink{0%,90%,100%{transform:scaleY(1)}94%{transform:scaleY(.08)}}
 .cat .cat-shadow{transform-box:fill-box;transform-origin:center;animation:catShadow 3.4s ease-in-out infinite}
 @keyframes catShadow{0%,100%{transform:scale(1)}50%{transform:scale(1.05)}}
+
+/* ---------- ДЕКОРАТИВНЫЕ КОШКИ на широких экранах ---------- */
+.dc{display:none}
+#app{position:relative;z-index:1}
+@media(min-width:1100px){
+.dc{display:block;position:fixed;z-index:0;pointer-events:none;overflow:visible;filter:drop-shadow(0 8px 12px rgba(0,0,0,.35))}
+.dc .cat-body{transform-box:fill-box;transform-origin:50% 100%;animation:catBreathe 3.4s ease-in-out infinite}
+.dc .cat-tail{transform-box:fill-box;transform-origin:12% 92%;animation:catTail 2.6s ease-in-out infinite}
+.dc .cat-eye{transform-box:fill-box;transform-origin:center;animation:catBlink 4.8s infinite}
+.dc .cat-shadow{transform-box:fill-box;transform-origin:center;animation:catShadow 3.4s ease-in-out infinite}
+.dc .zz{opacity:0;animation:zzFloat 3.6s linear infinite}
+.dc .zz2{animation-delay:1.2s}
+.dc .zz3{animation-delay:2.4s}
+@keyframes zzFloat{0%{opacity:0;transform:translate(0,0)}25%{opacity:.95}100%{opacity:0;transform:translate(10px,-26px)}}
+.dc1{left:max(10px,calc((100vw - 900px)/4 - 55px));top:12%;width:min(125px,calc(50vw - 470px));animation:dcBounce 2.8s ease-in-out infinite}
+.dc2{left:max(10px,calc((100vw - 900px)/4 - 55px));top:45%;width:min(115px,calc(50vw - 470px))}
+.dc2 .cat-tail{animation-duration:1.3s}
+.dc3{left:max(10px,calc((100vw - 900px)/4 - 55px));top:76%;width:min(130px,calc(50vw - 470px))}
+.dc3 .cat-body{animation-duration:5s}
+.dc3 .cat-tail{animation:none;transform:rotate(10deg)}
+.dc4{right:max(10px,calc((100vw - 900px)/4 - 55px));top:15%;width:min(120px,calc(50vw - 470px));animation:dcSway 4.2s ease-in-out infinite}
+.dc5{right:max(10px,calc((100vw - 900px)/4 - 55px));top:48%;width:min(115px,calc(50vw - 470px));animation:dcBounce 1.9s ease-in-out infinite}
+.dc5 .cat-tail{animation-duration:1.6s}
+.dc5 .cat-eye{animation-duration:3.2s}
+.dc6{right:max(10px,calc((100vw - 900px)/4 - 55px));top:79%;width:min(130px,calc(50vw - 470px))}
+.dc6 .cat-body{animation-duration:5.5s}
+.dc6 .cat-tail{animation:none;transform:rotate(-8deg)}
+.dc6 .zz1{animation-delay:.6s}
+.dc6 .zz2{animation-delay:1.8s}
+.dc6 .zz3{animation-delay:3s}
+@keyframes dcBounce{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}
+@keyframes dcSway{0%,100%{transform:rotate(-4deg)}50%{transform:rotate(4deg)}}
+}
+@media(min-width:1600px){
+.dc1,.dc2,.dc3{left:max(10px,calc((100vw - 900px)/4 + 30px))}
+.dc4,.dc5,.dc6{right:max(10px,calc((100vw - 900px)/4 + 30px))}
+}
+
+/* ---------- ФИРМЕННАЯ ГИРЛЯНДА на самом верху ---------- */
+.garland{position:fixed;top:0;left:0;right:0;height:88px;z-index:6;pointer-events:none;overflow:hidden}
+.garland::before{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(255,213,79,.10),rgba(255,107,157,.05) 45%,transparent 80%)}
+.garland-svg{width:100%;height:100%;display:block}
+.garland .bulb{animation:bulbTw 2.4s ease-in-out infinite}
+@keyframes bulbTw{0%,100%{opacity:1}50%{opacity:.38}}
+.tw{position:fixed;z-index:6;pointer-events:none;color:#ffd54f;text-shadow:0 0 10px rgba(255,213,79,.9);animation:phSpark 2.8s ease-in-out infinite}
+.garland .tw.g2{color:#ff9fcb;text-shadow:0 0 10px rgba(255,159,203,.9);animation-delay:1s}
+.garland .tw.g3{color:#8be9fd;text-shadow:0 0 10px rgba(139,233,253,.9);animation-delay:1.8s}
+
+/* ---------- ФОТО-РАМКИ ПО БОКАМ ---------- */
+.ph-wall{display:none;position:fixed;inset:0;z-index:0;pointer-events:none}
+@media(min-width:1600px){.ph-wall{display:block}}
+.ph{position:fixed;background:linear-gradient(160deg,#fffdf8 0%,#ffe9ee 100%);padding:9px 9px 7px;border-radius:16px;box-shadow:0 18px 34px rgba(0,0,0,.5),0 0 0 2px rgba(255,255,255,.55),0 0 26px rgba(255,182,213,.30);animation:phFloat 6s ease-in-out infinite}
+.ph img{display:block;width:100%;border-radius:10px}
+.ph figcaption{text-align:center;font-size:11px;color:#8a5a6e;padding:5px 0 2px;font-weight:800;letter-spacing:2px}
+.ph::after{content:'♥';position:absolute;top:-12px;right:-10px;font-size:16px;color:#ff6b9d;filter:drop-shadow(0 2px 3px rgba(0,0,0,.45));transform:rotate(12deg)}
+.ph-exo{left:16px;top:96px;width:186px;transform:rotate(-3deg)}
+.ph-jk{left:30px;top:326px;width:146px;transform:rotate(2.4deg);animation-delay:1.2s}
+.ph-kai{right:20px;top:384px;width:162px;transform:rotate(-2deg);animation-delay:2.1s}
+@keyframes phFloat{0%,100%{margin-top:0}50%{margin-top:-9px}}
+.ph-spark{position:fixed;font-style:normal;color:#ffd54f;text-shadow:0 0 8px rgba(255,213,79,.85);animation:phSpark 2.6s ease-in-out infinite}
+.ph-spark.s1{left:198px;top:150px;font-size:14px}
+.ph-spark.s2{left:176px;top:560px;font-size:11px;color:#ff9fcb;text-shadow:0 0 8px rgba(255,159,203,.85);animation-delay:.8s}
+.ph-spark.s3{right:196px;top:330px;font-size:13px;animation-delay:1.4s}
+.ph-spark.s4{right:150px;top:700px;font-size:10px;color:#8be9fd;text-shadow:0 0 8px rgba(139,233,253,.85);animation-delay:.4s}
+@keyframes phSpark{0%,100%{opacity:.15;transform:scale(.7)}50%{opacity:1;transform:scale(1.15)}}
 </style>
 </head>
 <body>
+<div class="ph-wall" aria-hidden="true">
+<figure class="ph ph-exo"><img src="decor/exo.jpg" alt="EXO"><figcaption>EXO</figcaption></figure>
+<figure class="ph ph-jk"><img src="decor/jungkook.jpg" alt="Jungkook"><figcaption>JUNGKOOK</figcaption></figure>
+<figure class="ph ph-kai"><img src="decor/kai.jpg" alt="Kai"><figcaption>KAI</figcaption></figure>
+<span class="ph-spark s1">✦</span><span class="ph-spark s2">✦</span><span class="ph-spark s3">✦</span><span class="ph-spark s4">✦</span>
+</div>
+<span class="tw g1" style="left:11%;top:26px;font-size:15px">✦</span>
+<span class="tw g2" style="left:34%;top:58px;font-size:11px">✦</span>
+<span class="tw g3" style="left:58%;top:20px;font-size:13px">✦</span>
+<span class="tw g1" style="left:78%;top:54px;font-size:10px">✦</span>
+<span class="tw g2" style="left:93%;top:30px;font-size:14px">✦</span>
+<svg class="dc dc1" viewBox="0 0 220 210" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <defs><linearGradient id="fur1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c3cede"/><stop offset="1" stop-color="#93a5bc"/></linearGradient></defs>
+  <ellipse class="cat-shadow" cx="105" cy="198" rx="58" ry="9" fill="rgba(0,0,0,.3)"/>
+  <g class="cat-body">
+    <g class="cat-tail"><path d="M152 152 Q192 142 184 104" stroke="url(#fur1)" stroke-width="17" fill="none" stroke-linecap="round"/><circle cx="184" cy="104" r="8.5" fill="#7b90ab"/></g>
+    <ellipse cx="105" cy="146" rx="50" ry="47" fill="url(#fur1)"/>
+    <path d="M63 128 q12 8 0 16" stroke="#7b90ab" stroke-width="5" fill="none" stroke-linecap="round"/>
+    <path d="M70 152 q12 8 0 16" stroke="#7b90ab" stroke-width="5" fill="none" stroke-linecap="round"/>
+    <path d="M147 128 q-12 8 0 16" stroke="#7b90ab" stroke-width="5" fill="none" stroke-linecap="round"/>
+    <ellipse cx="105" cy="162" rx="27" ry="27" fill="#eef3f9"/>
+    <ellipse cx="84" cy="186" rx="15" ry="10" fill="#d6e0ec"/>
+    <ellipse cx="126" cy="186" rx="15" ry="10" fill="#d6e0ec"/>
+    <circle cx="105" cy="88" r="44" fill="url(#fur1)"/>
+    <path d="M68 66 L58 20 L100 46 Z" fill="url(#fur1)"/>
+    <path d="M142 66 L152 20 L110 46 Z" fill="url(#fur1)"/>
+    <path d="M70 57 L66 33 L88 46 Z" fill="#ff9eb5"/>
+    <path d="M140 57 L144 33 L122 46 Z" fill="#ff9eb5"/>
+    <path d="M94 48 q4 9 0 16" stroke="#7b90ab" stroke-width="4" fill="none" stroke-linecap="round"/>
+    <path d="M105 45 q4 10 0 18" stroke="#7b90ab" stroke-width="4" fill="none" stroke-linecap="round"/>
+    <path d="M116 48 q4 9 0 16" stroke="#7b90ab" stroke-width="4" fill="none" stroke-linecap="round"/>
+    <g class="cat-eye"><ellipse cx="87" cy="84" rx="7" ry="10" fill="#3a2a1a"/><circle cx="89.5" cy="80" r="2.6" fill="#fff"/></g><g class="cat-eye"><ellipse cx="123" cy="84" rx="7" ry="10" fill="#3a2a1a"/><circle cx="125.5" cy="80" r="2.6" fill="#fff"/></g>
+    <path d="M100 98 L110 98 L105 104 Z" fill="#ff7d9c"/>
+    <path d="M105 104 q-5 8 -13 4 M105 104 q5 8 13 4" stroke="#3a2a1a" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+    <path d="M56 94 L34 90 M56 102 L34 104 M154 94 L176 90 M154 102 L176 104" stroke="#fff" stroke-width="2.2" stroke-linecap="round" opacity=".85"/>
+  </g>
+  
+</svg>
+<svg class="dc dc2" viewBox="0 0 220 210" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <defs><linearGradient id="fur2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6a7186"/><stop offset="1" stop-color="#3d4257"/></linearGradient></defs>
+  <ellipse class="cat-shadow" cx="105" cy="198" rx="58" ry="9" fill="rgba(0,0,0,.3)"/>
+  <g class="cat-body">
+    <g class="cat-tail"><path d="M152 152 Q192 142 184 104" stroke="url(#fur2)" stroke-width="17" fill="none" stroke-linecap="round"/><circle cx="184" cy="104" r="8.5" fill="#2c3045"/></g>
+    <ellipse cx="105" cy="146" rx="50" ry="47" fill="url(#fur2)"/>
+    <path d="M63 128 q12 8 0 16" stroke="#2c3045" stroke-width="5" fill="none" stroke-linecap="round"/>
+    <path d="M70 152 q12 8 0 16" stroke="#2c3045" stroke-width="5" fill="none" stroke-linecap="round"/>
+    <path d="M147 128 q-12 8 0 16" stroke="#2c3045" stroke-width="5" fill="none" stroke-linecap="round"/>
+    <ellipse cx="105" cy="162" rx="27" ry="27" fill="#d9dbe6"/>
+    <ellipse cx="84" cy="186" rx="15" ry="10" fill="#b9bdd0"/>
+    <ellipse cx="126" cy="186" rx="15" ry="10" fill="#b9bdd0"/>
+    <circle cx="105" cy="88" r="44" fill="url(#fur2)"/>
+    <path d="M68 66 L58 20 L100 46 Z" fill="url(#fur2)"/>
+    <path d="M142 66 L152 20 L110 46 Z" fill="url(#fur2)"/>
+    <path d="M70 57 L66 33 L88 46 Z" fill="#ff9eb5"/>
+    <path d="M140 57 L144 33 L122 46 Z" fill="#ff9eb5"/>
+    <path d="M94 48 q4 9 0 16" stroke="#2c3045" stroke-width="4" fill="none" stroke-linecap="round"/>
+    <path d="M105 45 q4 10 0 18" stroke="#2c3045" stroke-width="4" fill="none" stroke-linecap="round"/>
+    <path d="M116 48 q4 9 0 16" stroke="#2c3045" stroke-width="4" fill="none" stroke-linecap="round"/>
+    <g class="cat-eye"><ellipse cx="87" cy="84" rx="7" ry="10" fill="#3a2a1a"/><circle cx="89.5" cy="80" r="2.6" fill="#fff"/></g><g class="cat-eye"><ellipse cx="123" cy="84" rx="7" ry="10" fill="#3a2a1a"/><circle cx="125.5" cy="80" r="2.6" fill="#fff"/></g>
+    <path d="M100 98 L110 98 L105 104 Z" fill="#ff7d9c"/>
+    <path d="M105 104 q-5 8 -13 4 M105 104 q5 8 13 4" stroke="#3a2a1a" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+    <path d="M56 94 L34 90 M56 102 L34 104 M154 94 L176 90 M154 102 L176 104" stroke="#fff" stroke-width="2.2" stroke-linecap="round" opacity=".85"/>
+  </g>
+  
+</svg>
+<svg class="dc dc3" viewBox="0 0 220 210" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <defs><linearGradient id="fur3" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e6defa"/><stop offset="1" stop-color="#c3b2ec"/></linearGradient></defs>
+  <ellipse class="cat-shadow" cx="105" cy="198" rx="58" ry="9" fill="rgba(0,0,0,.3)"/>
+  <g class="cat-body">
+    <g class="cat-tail"><path d="M152 152 Q192 142 184 104" stroke="url(#fur3)" stroke-width="17" fill="none" stroke-linecap="round"/><circle cx="184" cy="104" r="8.5" fill="#a58fd6"/></g>
+    <ellipse cx="105" cy="146" rx="50" ry="47" fill="url(#fur3)"/>
+    <path d="M63 128 q12 8 0 16" stroke="#a58fd6" stroke-width="5" fill="none" stroke-linecap="round"/>
+    <path d="M70 152 q12 8 0 16" stroke="#a58fd6" stroke-width="5" fill="none" stroke-linecap="round"/>
+    <path d="M147 128 q-12 8 0 16" stroke="#a58fd6" stroke-width="5" fill="none" stroke-linecap="round"/>
+    <ellipse cx="105" cy="162" rx="27" ry="27" fill="#f6f2ff"/>
+    <ellipse cx="84" cy="186" rx="15" ry="10" fill="#d9ccf2"/>
+    <ellipse cx="126" cy="186" rx="15" ry="10" fill="#d9ccf2"/>
+    <circle cx="105" cy="88" r="44" fill="url(#fur3)"/>
+    <path d="M68 66 L58 20 L100 46 Z" fill="url(#fur3)"/>
+    <path d="M142 66 L152 20 L110 46 Z" fill="url(#fur3)"/>
+    <path d="M70 57 L66 33 L88 46 Z" fill="#ff9eb5"/>
+    <path d="M140 57 L144 33 L122 46 Z" fill="#ff9eb5"/>
+    <path d="M94 48 q4 9 0 16" stroke="#a58fd6" stroke-width="4" fill="none" stroke-linecap="round"/>
+    <path d="M105 45 q4 10 0 18" stroke="#a58fd6" stroke-width="4" fill="none" stroke-linecap="round"/>
+    <path d="M116 48 q4 9 0 16" stroke="#a58fd6" stroke-width="4" fill="none" stroke-linecap="round"/>
+    <path d="M79 86 q8 7 16 0" stroke="#3a2a1a" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M115 86 q8 7 16 0" stroke="#3a2a1a" stroke-width="3" fill="none" stroke-linecap="round"/>
+    <path d="M100 98 L110 98 L105 104 Z" fill="#ff7d9c"/>
+    <path d="M105 104 q-5 8 -13 4 M105 104 q5 8 13 4" stroke="#3a2a1a" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+    <path d="M56 94 L34 90 M56 102 L34 104 M154 94 L176 90 M154 102 L176 104" stroke="#fff" stroke-width="2.2" stroke-linecap="round" opacity=".85"/>
+  </g>
+  <text class="zz zz1" x="146" y="46" font-size="16" font-weight="700" fill="#cfd8ff">z</text><text class="zz zz2" x="162" y="30" font-size="22" font-weight="700" fill="#cfd8ff">z</text><text class="zz zz3" x="180" y="12" font-size="30" font-weight="700" fill="#cfd8ff">Z</text>
+</svg>
+<svg class="dc dc4" viewBox="0 0 220 210" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <defs><linearGradient id="fur4" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9fd8ef"/><stop offset="1" stop-color="#5fb1d6"/></linearGradient></defs>
+  <ellipse class="cat-shadow" cx="105" cy="198" rx="58" ry="9" fill="rgba(0,0,0,.3)"/>
+  <g class="cat-body">
+    <g class="cat-tail"><path d="M152 152 Q192 142 184 104" stroke="url(#fur4)" stroke-width="17" fill="none" stroke-linecap="round"/><circle cx="184" cy="104" r="8.5" fill="#4a94ba"/></g>
+    <ellipse cx="105" cy="146" rx="50" ry="47" fill="url(#fur4)"/>
+    <path d="M63 128 q12 8 0 16" stroke="#4a94ba" stroke-width="5" fill="none" stroke-linecap="round"/>
+    <path d="M70 152 q12 8 0 16" stroke="#4a94ba" stroke-width="5" fill="none" stroke-linecap="round"/>
+    <path d="M147 128 q-12 8 0 16" stroke="#4a94ba" stroke-width="5" fill="none" stroke-linecap="round"/>
+    <ellipse cx="105" cy="162" rx="27" ry="27" fill="#eaf7ff"/>
+    <ellipse cx="84" cy="186" rx="15" ry="10" fill="#b8e0f2"/>
+    <ellipse cx="126" cy="186" rx="15" ry="10" fill="#b8e0f2"/>
+    <circle cx="105" cy="88" r="44" fill="url(#fur4)"/>
+    <path d="M68 66 L58 20 L100 46 Z" fill="url(#fur4)"/>
+    <path d="M142 66 L152 20 L110 46 Z" fill="url(#fur4)"/>
+    <path d="M70 57 L66 33 L88 46 Z" fill="#ff9eb5"/>
+    <path d="M140 57 L144 33 L122 46 Z" fill="#ff9eb5"/>
+    <path d="M94 48 q4 9 0 16" stroke="#4a94ba" stroke-width="4" fill="none" stroke-linecap="round"/>
+    <path d="M105 45 q4 10 0 18" stroke="#4a94ba" stroke-width="4" fill="none" stroke-linecap="round"/>
+    <path d="M116 48 q4 9 0 16" stroke="#4a94ba" stroke-width="4" fill="none" stroke-linecap="round"/>
+    <g class="cat-eye"><ellipse cx="87" cy="84" rx="7" ry="10" fill="#3a2a1a"/><circle cx="89.5" cy="80" r="2.6" fill="#fff"/></g><g class="cat-eye"><ellipse cx="123" cy="84" rx="7" ry="10" fill="#3a2a1a"/><circle cx="125.5" cy="80" r="2.6" fill="#fff"/></g>
+    <path d="M100 98 L110 98 L105 104 Z" fill="#ff7d9c"/>
+    <path d="M105 104 q-5 8 -13 4 M105 104 q5 8 13 4" stroke="#3a2a1a" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+    <path d="M56 94 L34 90 M56 102 L34 104 M154 94 L176 90 M154 102 L176 104" stroke="#fff" stroke-width="2.2" stroke-linecap="round" opacity=".85"/>
+  </g>
+  
+</svg>
+<svg class="dc dc5" viewBox="0 0 220 210" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <defs><linearGradient id="fur5" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b4e8b0"/><stop offset="1" stop-color="#7fcb84"/></linearGradient></defs>
+  <ellipse class="cat-shadow" cx="105" cy="198" rx="58" ry="9" fill="rgba(0,0,0,.3)"/>
+  <g class="cat-body">
+    <g class="cat-tail"><path d="M152 152 Q192 142 184 104" stroke="url(#fur5)" stroke-width="17" fill="none" stroke-linecap="round"/><circle cx="184" cy="104" r="8.5" fill="#63ab68"/></g>
+    <ellipse cx="105" cy="146" rx="50" ry="47" fill="url(#fur5)"/>
+    <path d="M63 128 q12 8 0 16" stroke="#63ab68" stroke-width="5" fill="none" stroke-linecap="round"/>
+    <path d="M70 152 q12 8 0 16" stroke="#63ab68" stroke-width="5" fill="none" stroke-linecap="round"/>
+    <path d="M147 128 q-12 8 0 16" stroke="#63ab68" stroke-width="5" fill="none" stroke-linecap="round"/>
+    <ellipse cx="105" cy="162" rx="27" ry="27" fill="#f0fbee"/>
+    <ellipse cx="84" cy="186" rx="15" ry="10" fill="#c8ebc5"/>
+    <ellipse cx="126" cy="186" rx="15" ry="10" fill="#c8ebc5"/>
+    <circle cx="105" cy="88" r="44" fill="url(#fur5)"/>
+    <path d="M68 66 L58 20 L100 46 Z" fill="url(#fur5)"/>
+    <path d="M142 66 L152 20 L110 46 Z" fill="url(#fur5)"/>
+    <path d="M70 57 L66 33 L88 46 Z" fill="#ff9eb5"/>
+    <path d="M140 57 L144 33 L122 46 Z" fill="#ff9eb5"/>
+    <path d="M94 48 q4 9 0 16" stroke="#63ab68" stroke-width="4" fill="none" stroke-linecap="round"/>
+    <path d="M105 45 q4 10 0 18" stroke="#63ab68" stroke-width="4" fill="none" stroke-linecap="round"/>
+    <path d="M116 48 q4 9 0 16" stroke="#63ab68" stroke-width="4" fill="none" stroke-linecap="round"/>
+    <g class="cat-eye"><ellipse cx="87" cy="84" rx="7" ry="10" fill="#3a2a1a"/><circle cx="89.5" cy="80" r="2.6" fill="#fff"/></g><g class="cat-eye"><ellipse cx="123" cy="84" rx="7" ry="10" fill="#3a2a1a"/><circle cx="125.5" cy="80" r="2.6" fill="#fff"/></g>
+    <path d="M100 98 L110 98 L105 104 Z" fill="#ff7d9c"/>
+    <path d="M105 104 q-5 8 -13 4 M105 104 q5 8 13 4" stroke="#3a2a1a" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+    <path d="M56 94 L34 90 M56 102 L34 104 M154 94 L176 90 M154 102 L176 104" stroke="#fff" stroke-width="2.2" stroke-linecap="round" opacity=".85"/>
+  </g>
+  
+</svg>
+<svg class="dc dc6" viewBox="0 0 220 210" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <defs><linearGradient id="fur6" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffd0de"/><stop offset="1" stop-color="#ff9fb9"/></linearGradient></defs>
+  <ellipse class="cat-shadow" cx="105" cy="198" rx="58" ry="9" fill="rgba(0,0,0,.3)"/>
+  <g class="cat-body">
+    <g class="cat-tail"><path d="M152 152 Q192 142 184 104" stroke="url(#fur6)" stroke-width="17" fill="none" stroke-linecap="round"/><circle cx="184" cy="104" r="8.5" fill="#ef7f9d"/></g>
+    <ellipse cx="105" cy="146" rx="50" ry="47" fill="url(#fur6)"/>
+    <path d="M63 128 q12 8 0 16" stroke="#ef7f9d" stroke-width="5" fill="none" stroke-linecap="round"/>
+    <path d="M70 152 q12 8 0 16" stroke="#ef7f9d" stroke-width="5" fill="none" stroke-linecap="round"/>
+    <path d="M147 128 q-12 8 0 16" stroke="#ef7f9d" stroke-width="5" fill="none" stroke-linecap="round"/>
+    <ellipse cx="105" cy="162" rx="27" ry="27" fill="#fff0f4"/>
+    <ellipse cx="84" cy="186" rx="15" ry="10" fill="#ffdbe6"/>
+    <ellipse cx="126" cy="186" rx="15" ry="10" fill="#ffdbe6"/>
+    <circle cx="105" cy="88" r="44" fill="url(#fur6)"/>
+    <path d="M68 66 L58 20 L100 46 Z" fill="url(#fur6)"/>
+    <path d="M142 66 L152 20 L110 46 Z" fill="url(#fur6)"/>
+    <path d="M70 57 L66 33 L88 46 Z" fill="#ff9eb5"/>
+    <path d="M140 57 L144 33 L122 46 Z" fill="#ff9eb5"/>
+    <path d="M94 48 q4 9 0 16" stroke="#ef7f9d" stroke-width="4" fill="none" stroke-linecap="round"/>
+    <path d="M105 45 q4 10 0 18" stroke="#ef7f9d" stroke-width="4" fill="none" stroke-linecap="round"/>
+    <path d="M116 48 q4 9 0 16" stroke="#ef7f9d" stroke-width="4" fill="none" stroke-linecap="round"/>
+    <path d="M79 86 q8 7 16 0" stroke="#3a2a1a" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M115 86 q8 7 16 0" stroke="#3a2a1a" stroke-width="3" fill="none" stroke-linecap="round"/>
+    <path d="M100 98 L110 98 L105 104 Z" fill="#ff7d9c"/>
+    <path d="M105 104 q-5 8 -13 4 M105 104 q5 8 13 4" stroke="#3a2a1a" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+    <path d="M56 94 L34 90 M56 102 L34 104 M154 94 L176 90 M154 102 L176 104" stroke="#fff" stroke-width="2.2" stroke-linecap="round" opacity=".85"/>
+  </g>
+  <text class="zz zz1" x="146" y="46" font-size="16" font-weight="700" fill="#cfd8ff">z</text><text class="zz zz2" x="162" y="30" font-size="22" font-weight="700" fill="#cfd8ff">z</text><text class="zz zz3" x="180" y="12" font-size="30" font-weight="700" fill="#cfd8ff">Z</text>
+</svg>
 <div id="app">
 
   <!-- МЕНЮ -->
@@ -359,6 +599,8 @@ label{display:block;margin:12px 0 6px;font-size:.95rem;opacity:.9}
   <div class="win-card">
     <div class="win-emoji">🏆</div>
     <div class="win-name" id="win-name"></div>
+    <img id="win-jk" class="win-jk" src="jungkook.png" alt="Чонгук с букетом">
+    <div class="win-jk-cap" id="win-jk-cap">Чонгук дарит вам букет!</div>
     <div class="win-sub" id="win-sub"></div>
     <div class="row" style="margin-top:24px">
       <button class="btn btn-gray" onclick="winToMenu()">🏠 В меню</button>
@@ -923,7 +1165,10 @@ const WIN13=10;
 let winGame=null;
 function showWin(name,sub,gameKey){
   winGame=gameKey;
-  $('win-name').textContent=name+' — победил!';
+  const isDraw=(name==='Ничья!');
+  $('win-name').textContent=isDraw?'Ничья!':'Вы победили! Победила команда '+name;
+  $('win-jk').style.display=isDraw?'none':'block';
+  $('win-jk-cap').style.display=isDraw?'none':'block';
   $('win-sub').innerHTML=sub;
   document.getElementById('win-overlay').style.display='flex';
   playFanfare();
@@ -1009,6 +1254,52 @@ function stopConfetti(){
   if(confettiRAF){cancelAnimationFrame(confettiRAF);confettiRAF=null;}
   if(confettiCanvas){confettiCanvas.remove();confettiCanvas=null;}
 }
+/* ---------- ГИРЛЯНДА: строится по ширине окна ---------- */
+(function(){
+  const NS='http://www.w3.org/2000/svg';
+  const COLORS=['#ff5e6c','#ffd54f','#4ecdc4','#ff9f43','#54a0ff','#b57bee','#2ecc71'];
+  const wrap=document.createElement('div');wrap.className='garland';wrap.setAttribute('aria-hidden','true');
+  const svg=document.createElementNS(NS,'svg');svg.setAttribute('class','garland-svg');wrap.appendChild(svg);
+  document.body.insertBefore(wrap,document.body.firstChild);
+  const el=(n,at)=>{const e=document.createElementNS(NS,n);for(const k in at)e.setAttribute(k,at[k]);return e;};
+  const defs=el('defs',{});
+  COLORS.forEach((c,i)=>{
+    const g=el('radialGradient',{id:'glow'+i});
+    g.appendChild(el('stop',{offset:'0','stop-color':c,'stop-opacity':'.95'}));
+    g.appendChild(el('stop',{offset:'1','stop-color':c,'stop-opacity':'0'}));
+    defs.appendChild(g);
+  });
+  function row(y0,sag,period,r,seed){
+    const w=window.innerWidth;
+    const n=Math.max(2,Math.ceil(w/period)+1);
+    let d='M0 '+y0;
+    for(let i=0;i<n;i++)d+=' Q'+(i*period+period/2)+' '+(y0+sag)+' '+((i+1)*period)+' '+y0;
+    svg.appendChild(el('path',{d:d,fill:'none',stroke:'#3a2d28','stroke-width':'2.4',opacity:'.9','stroke-linecap':'round'}));
+    for(let i=0;i<n;i++)for(const t of [0.25,0.5,0.75]){
+      const x=i*period+period*t;
+      if(x>w-6)continue;
+      const y=(1-t)*(1-t)*y0+2*t*(1-t)*(y0+sag)+t*t*y0;
+      const ci=(i*3+(t===0.5?1:0)+seed)%COLORS.length;
+      const g=el('g',{'class':'bulb',transform:'translate('+x+' '+y+')'});
+      g.style.animationDuration=(2+((i*7+(t===0.5?1:0)*13)%20)/10).toFixed(2)+'s';
+      g.style.animationDelay=((i*0.37+t*1.1+seed*0.5)%2).toFixed(2)+'s';
+      g.appendChild(el('circle',{r:(r*4.6).toFixed(1),fill:'url(#glow'+ci+')'}));
+      g.appendChild(el('rect',{x:(-r*0.75).toFixed(1),y:'0',width:(r*1.5).toFixed(1),height:(r*0.8).toFixed(1),rx:(r*0.3).toFixed(1),fill:'#9b8d7c'}));
+      g.appendChild(el('circle',{cy:(r*1.15).toFixed(1),r:r,fill:COLORS[ci]}));
+      g.appendChild(el('circle',{cx:(-r*0.32).toFixed(1),cy:(r*0.85).toFixed(1),r:(r*0.3).toFixed(1),fill:'rgba(255,255,255,.8)'}));
+      svg.appendChild(g);
+    }
+  }
+  function draw(){
+    while(svg.firstChild)svg.removeChild(svg.firstChild);
+    svg.appendChild(defs);
+    const w=window.innerWidth;
+    row(8,34,Math.max(190,Math.round(w/8)),7,0);
+    row(42,22,Math.max(120,Math.round(w/13)),4.5,3);
+  }
+  draw();
+  let rt;window.addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(draw,150);});
+})();
 </script>
 </body>
 </html>
