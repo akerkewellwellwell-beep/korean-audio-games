@@ -53,6 +53,12 @@ button{cursor:pointer;font-family:inherit}
 .memcard .front .word{font-size:1.2rem;font-weight:700;text-align:center;line-height:1.25;padding:2px}
 .memcard.found .front{border:2px solid #2ecc71;box-shadow:0 0 12px rgba(46,204,113,.45)}
 @media(max-width:480px){.memgrid{grid-template-columns:repeat(3,1fr);max-width:340px}}
+.gq-sent{font-size:1.5rem;text-align:center;font-weight:600;margin:18px 0;line-height:1.6;word-break:keep-all}
+.gq-sent .blank{display:inline-block;min-width:80px;border-bottom:3px solid #ffd54f;color:#ffd54f;font-weight:700;text-align:center}
+.gq-opt{flex:1;min-width:150px;font-size:1.15rem;line-height:1.3}
+.gq-opt small{font-size:.85rem;opacity:.85}
+.opt-right{background:#2ecc71!important;color:#08341c!important}
+.opt-wrong{background:#e74c3c!important;color:#fff!important}
 .feedback{margin-top:16px;padding:16px;border-radius:12px;font-size:1.05rem;display:none;line-height:1.5}
 .feedback.show{display:block}
 .feedback.good{background:rgba(46,204,113,.2);border:1px solid #2ecc71}
@@ -83,6 +89,9 @@ label{display:block;margin:12px 0 6px;font-size:.95rem;opacity:.9}
     <button class="menu-btn" onclick="showSetup('g2')">2️⃣ Пропущенное слово <small>Говорят 3 слова, на экране 4 картинки — найди картинку, которую НЕ назвали</small></button>
     <button class="menu-btn" onclick="showSetup('g3')">3️⃣ Не та картинка <small>3 картинки, по записи называют 3 слова — одно не совпадает со своей картинкой. Угадай какое</small></button>
     <button class="menu-btn" onclick="showSetup('g4')">4️⃣ Найди пару <small>Памятка: 12 закрытых карточек — слова и картинки. Сбери все 6 пар: пара найдена — ходишь снова, промах — ход переходит сопернику</small></button>
+    <button class="menu-btn" onclick="showSetup('g5')">5️⃣ Настоящее или прошедшее <small>Предложение с пропуском: -아/어요 или -았/었-? Временное слово подскажет. Кто первым наберёт 7 очков — победил</small></button>
+    <button class="menu-btn" onclick="showSetup('g6')">6️⃣ Подлежащее или дополнение <small>Какая частица: 이/가 (кто/что есть) или 을/를 (что едим, читаем…)? Кто первым наберёт 7 очков — победил</small></button>
+    <button class="menu-btn" onclick="showSetup('g7')">7️⃣ -이에요/예요 или -아/어요 <small>К существительному одно окончание, к глаголу/прилагательному — другое. Кто первым наберёт 7 очков — победил</small></button>
   </section>
 
   <!-- НАСТРОЙКА -->
@@ -202,6 +211,84 @@ label{display:block;margin:12px 0 6px;font-size:.95rem;opacity:.9}
       <div class="feedback" id="g4-fb"></div>
       <div class="row" style="margin-top:14px">
         <button class="btn btn-gray" id="g4-next" style="display:none" onclick="g4Next()">Новая игра ➜</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ИГРА 5 -->
+  <section id="s-g5" class="screen">
+    <div class="top">
+      <button class="btn btn-gray" onclick="toMenu()">🏠 Меню</button>
+      <div class="round-info" id="g5-round"></div>
+    </div>
+    <div class="scorebar">
+      <div class="team" id="g5-t1"></div>
+      <div class="turn" id="g5-turn"></div>
+      <div class="team" id="g5-t2"></div>
+    </div>
+    <div class="card">
+      <div class="question">Настоящее или прошедшее?</div>
+      <div class="gq-sent" id="g5-sent"></div>
+      <div class="hint">Временное слово подскажет: 오늘, 지금, 매일 — настоящее; 어제, 지난주, 방금 — прошедшее. Цель — 7 очков.</div>
+      <div class="row" style="margin-top:14px">
+        <button class="btn btn-gray gq-opt" id="g5-o0" onclick="gqAnswer(0)">Настоящее<br><small>-아/어요</small></button>
+        <button class="btn btn-gray gq-opt" id="g5-o1" onclick="gqAnswer(1)">Прошедшее<br><small>-았/었-</small></button>
+      </div>
+      <div class="feedback" id="g5-fb"></div>
+      <div class="row" style="margin-top:14px">
+        <button class="btn btn-gray" id="g5-next" style="display:none" onclick="gqNext()">Дальше ➜</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ИГРА 6 -->
+  <section id="s-g6" class="screen">
+    <div class="top">
+      <button class="btn btn-gray" onclick="toMenu()">🏠 Меню</button>
+      <div class="round-info" id="g6-round"></div>
+    </div>
+    <div class="scorebar">
+      <div class="team" id="g6-t1"></div>
+      <div class="turn" id="g6-turn"></div>
+      <div class="team" id="g6-t2"></div>
+    </div>
+    <div class="card">
+      <div class="question">Какая частица сюда?</div>
+      <div class="gq-sent" id="g6-sent"></div>
+      <div class="hint">Слово — подлежащее (кто/что есть) → 이/가. Слово — дополнение (что едим, что читаем) → 을/를. Цель — 7 очков.</div>
+      <div class="row" style="margin-top:14px">
+        <button class="btn btn-gray gq-opt" id="g6-o0" onclick="gqAnswer(0)">이/가<br><small>подлежащее</small></button>
+        <button class="btn btn-gray gq-opt" id="g6-o1" onclick="gqAnswer(1)">을/를<br><small>дополнение</small></button>
+      </div>
+      <div class="feedback" id="g6-fb"></div>
+      <div class="row" style="margin-top:14px">
+        <button class="btn btn-gray" id="g6-next" style="display:none" onclick="gqNext()">Дальше ➜</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ИГРА 7 -->
+  <section id="s-g7" class="screen">
+    <div class="top">
+      <button class="btn btn-gray" onclick="toMenu()">🏠 Меню</button>
+      <div class="round-info" id="g7-round"></div>
+    </div>
+    <div class="scorebar">
+      <div class="team" id="g7-t1"></div>
+      <div class="turn" id="g7-turn"></div>
+      <div class="team" id="g7-t2"></div>
+    </div>
+    <div class="card">
+      <div class="question">Какое окончание?</div>
+      <div class="gq-sent" id="g7-sent"></div>
+      <div class="hint">Существительное → -이에요/예요. Глагол или прилагательное → -아/어요. Цель — 7 очков.</div>
+      <div class="row" style="margin-top:14px">
+        <button class="btn btn-gray gq-opt" id="g7-o0" onclick="gqAnswer(0)">-이에요/예요<br><small>существительное</small></button>
+        <button class="btn btn-gray gq-opt" id="g7-o1" onclick="gqAnswer(1)">-아/어요<br><small>глагол, прилаг.</small></button>
+      </div>
+      <div class="feedback" id="g7-fb"></div>
+      <div class="row" style="margin-top:14px">
+        <button class="btn btn-gray" id="g7-next" style="display:none" onclick="gqNext()">Дальше ➜</button>
       </div>
     </div>
   </section>
@@ -403,7 +490,7 @@ function updateVoiceNote(){
 
 /* ---------- общее ---------- */
 let mode='teams',names=['Команда 1','Команда 2'],scores=[0,0],current=0,roundNo=1,pendingGame='g1';
-const GAME_TITLES={g1:'1️⃣ Картинка и звук',g2:'2️⃣ Пропущенное слово',g3:'3️⃣ Не та картинка',g4:'4️⃣ Найди пару'};
+const GAME_TITLES={g1:'1️⃣ Картинка и звук',g2:'2️⃣ Пропущенное слово',g3:'3️⃣ Не та картинка',g4:'4️⃣ Найди пару',g5:'5️⃣ Настоящее или прошедшее',g6:'6️⃣ Подлежащее или дополнение',g7:'7️⃣ -이에요/예요 или -아/어요'};
 
 function show(name){
   stopAudio();
@@ -428,7 +515,7 @@ function startGame(g){
   names[0]=$('name1').value.trim()||names[0];
   names[1]=$('name2').value.trim()||names[1];
   scores=[0,0];current=0;roundNo=1;
-  if(g==='g1')startG1();else if(g==='g2')startG2();else if(g==='g3')startG3();else startG4();
+  if(g==='g1')startG1();else if(g==='g2')startG2();else if(g==='g3')startG3();else if(g==='g4')startG4();else gqStart(g);
 }
 function paintScores(p){
   $(p+'-t1').textContent=names[0]+': '+scores[0];
@@ -625,6 +712,129 @@ function g4End(){
   $('g4-next').style.display='inline-block';
 }
 function g4Next(){g4NewBoard(true);}
+
+/* ---------- ИГРЫ 5–7: грамматика (первые 7 очков побеждают) ---------- */
+const GQ_TARGET=7;
+const GQ={
+  g5:{
+    opts:[{k:'present',label:'Настоящее'},{k:'past',label:'Прошедшее'}],
+    items:[
+      {s:'지금 한국어를 공부___',a:'present',exp:'지금 (сейчас) → настоящее: 공부해요 (-아/어요)'},
+      {s:'오늘 저녁에 친구를 만나___',a:'present',exp:'오늘 (сегодня) → настоящее: 만나요'},
+      {s:'매일 아침에 밥을 먹___',a:'present',exp:'매일 (каждый день) → настоящее: 먹어요'},
+      {s:'오늘 도서관에 가___',a:'present',exp:'오늘 (сегодня) → настоящее: 가요'},
+      {s:'주말에 영화를 보___',a:'present',exp:'здесь речь о планах на выходные → настоящее: 봐요'},
+      {s:'지금 날씨가 덥___',a:'present',exp:'지금 (сейчас) → настоящее: 덥어요'},
+      {s:'어제 한국어를 공부___',a:'past',exp:'어제 (вчера) → прошедшее: 공부했어요 (-았/었- + 요)'},
+      {s:'어저께 친구를 만나___',a:'past',exp:'어저께 (позавчера) → прошедшее: 만났어요'},
+      {s:'지난주에 운동을 하___',a:'past',exp:'지난주 (на прошлой неделе) → прошедшее: 했어요 (하다 → 했-)'},
+      {s:'방금 커피를 마시___',a:'past',exp:'방금 (только что) → прошедшее: 마셨어요'},
+      {s:'어제 아침에 책을 읽___',a:'past',exp:'어제 (вчера) → прошедшее: 읽었어요'},
+      {s:'어제 저녁에 텔레비전을 보___',a:'past',exp:'어제 (вчера) → прошедшее: 봤어요'}
+    ]
+  },
+  g6:{
+    opts:[{k:'joga',label:'이/가'},{k:'eulreul',label:'을/를'}],
+    items:[
+      {s:'책상___ 있어요',a:'joga',exp:'책상 — подлежащее (что «есть») → 이/가: 책상이 있어요'},
+      {s:'교실에 컴퓨터___ 있어요',a:'joga',exp:'компьютер — подлежащее → 컴퓨터가 있어요'},
+      {s:'사전___ 있어요?',a:'joga',exp:'словарь — подлежащее в вопросе → 사전이 있어요?'},
+      {s:'학생___ 많이 있어요',a:'joga',exp:'студент — подлежащее → 학생이 많이 있어요'},
+      {s:'시계___ 없어요',a:'joga',exp:'часы — подлежащее (их «нет») → 시계가 없어요'},
+      {s:'밥___ 먹어요',a:'eulreul',exp:'рис — то, что «едим» → дополнение → 을: 밥을 먹어요'},
+      {s:'주스___ 마셔요',a:'eulreul',exp:'сок — то, что «пьём» → 주스를 마셔요'},
+      {s:'친구___ 만나요',a:'eulreul',exp:'друг — с кем «встречаемся» → 친구를 만나요'},
+      {s:'한국어___ 공부해요',a:'eulreul',exp:'корейский — то, что «изучаем» → 한국어를 공부해요'},
+      {s:'커피___ 마셔요',a:'eulreul',exp:'кофе — то, что «пьём» → 커피를 마셔요'},
+      {s:'책___ 읽어요',a:'eulreul',exp:'книга — то, что «читаем» → 책을 읽어요'},
+      {s:'음악___ 들어요',a:'eulreul',exp:'музыка — то, что «слушаем» → 음악을 들어요'}
+    ]
+  },
+  g7:{
+    opts:[{k:'ieyo',label:'-이에요/예요'},{k:'aayo',label:'-아/어요'}],
+    items:[
+      {s:'저는 학생___',a:'ieyo',exp:'студент — существительное → -이에요 (оканчивается на согласную): 학생이에요'},
+      {s:'저는 한국 사람___',a:'ieyo',exp:'корейский человек — существительное → -이에요: 한국 사람이에요'},
+      {s:'이것은 책___',a:'ieyo',exp:'книга — существительное → -이에요: 책이에요'},
+      {s:'오늘 월요일___',a:'ieyo',exp:'понедельник — существительное → -이에요: 월요일이에요'},
+      {s:'이것은 창문___',a:'ieyo',exp:'окно — существительное → -예요 (оканчивается на гласную): 창문예요'},
+      {s:'그것은 사전___',a:'ieyo',exp:'словарь — существительное → -이에요: 사전이에요'},
+      {s:'저는 쉬___',a:'aayo',exp:'쉬다 — глагол → -아/어요: 쉬어요'},
+      {s:'마지나 씨는 자___',a:'aayo',exp:'자다 — глагол → -아/어요: 자요'},
+      {s:'저는 텔레비전을 보___',a:'aayo',exp:'보다 — глагол → -아/어요: 봐요'},
+      {s:'집이 크___',a:'aayo',exp:'большой (크다) — прилагательное → -아/어요: 커요'},
+      {s:'꽃이 예쁘___',a:'aayo',exp:'красивый (예쁘다) — прилагательное → -아/어요: 예뻐요'},
+      {s:'물맛이 좋___',a:'aayo',exp:'вкусный (좋다) — прилагательное → -아/어요: 좋아요'}
+    ]
+  }
+};
+let gq=null;
+function gqStart(key){
+  show(key);
+  paintScores(key);
+  gq={key,items:shuffle(GQ[key].items),pos:0,answered:false,won:false,lastOk:false};
+  gqRound();
+}
+function gqRound(){
+  const it=gq.items[gq.pos];
+  $(gq.key+'-sent').innerHTML=it.s.replace('___','<span class="blank">___</span>');
+  GQ[gq.key].opts.forEach((o,i)=>{
+    const b=$(gq.key+'-o'+i);
+    b.disabled=false;
+    b.classList.remove('opt-right','opt-wrong');
+  });
+  $(gq.key+'-fb').className='feedback';$(gq.key+'-fb').innerHTML='';
+  const nb=$(gq.key+'-next');
+  nb.style.display='none';
+  nb.textContent='Дальше ➜';
+  gq.answered=false;
+}
+function gqAnswer(i){
+  if(!gq||gq.answered)return;
+  const key=gq.key,cfg=GQ[key],it=gq.items[gq.pos];
+  const ok=cfg.opts[i].k===it.a;
+  gq.answered=true;gq.lastOk=ok;
+  cfg.opts.forEach((o,j)=>{
+    const b=$(key+'-o'+j);
+    b.disabled=true;
+    if(o.k===it.a)b.classList.add('opt-right');
+    else if(j===i&&!ok)b.classList.add('opt-wrong');
+  });
+  const fb=$(key+'-fb');
+  if(ok){
+    scores[current]++;
+    fb.className='feedback show good';
+    fb.innerHTML='✅ <b>Верно!</b><br>'+it.exp;
+  }else{
+    fb.className='feedback show bad';
+    const right=cfg.opts.find(o=>o.k===it.a).label;
+    fb.innerHTML='❌ <b>Неверно.</b><br>Правильно: '+right+'<br>'+it.exp;
+  }
+  paintScores(key);
+  if(ok&&scores[current]>=GQ_TARGET){
+    gq.won=true;
+    fb.innerHTML+='<br>🎉 <b>'+names[current]+' набирает '+GQ_TARGET+' очков — победа!</b>';
+    $(key+'-next').textContent='Новая игра ➜';
+  }else{
+    $(key+'-next').textContent='Дальше ➜';
+  }
+  $(key+'-next').style.display='inline-block';
+}
+function gqNext(){
+  if(!gq)return;
+  if(gq.won){
+    scores=[0,0];current=1-current;roundNo=1;
+    paintScores(gq.key);
+    gq.items=shuffle(GQ[gq.key].items);gq.pos=0;gq.won=false;gq.lastOk=false;
+    gqRound();
+    return;
+  }
+  if(!gq.lastOk){current=1-current;}
+  roundNo++;
+  gq.pos=(gq.pos+1)%gq.items.length;
+  paintScores(gq.key);
+  gqRound();
+}
 </script>
 </body>
 </html>
