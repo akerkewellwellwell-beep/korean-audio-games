@@ -11,7 +11,6 @@ body{font-family:'Segoe UI',system-ui,-apple-system,sans-serif;background:linear
 #app{max-width:900px;margin:0 auto;padding:16px}
 h1{text-align:center;margin:18px 0 10px;font-size:2.4rem;background:linear-gradient(90deg,#ffd54f,#ff9f43,#ff6b9d,#ffd54f);background-size:200% auto;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent;animation:titleShine 7s linear infinite}
 @keyframes titleShine{to{background-position:200% center}}
-.voiicenote{text-align:center;opacity:.6;font-size:.85rem;margin-bottom:20px}
 .screen{display:none}
 .screen.active{display:block}
 .card{background:linear-gradient(145deg,rgba(255,255,255,.13),rgba(255,255,255,.05));border:1px solid rgba(255,255,255,.22);border-radius:18px;padding:28px;margin-bottom:16px;box-shadow:0 8px 28px rgba(0,0,0,.3)}
@@ -143,7 +142,6 @@ label{display:block;margin:12px 0 6px;font-size:.95rem;opacity:.9}
       </g>
     </svg>
     <h1>🎧 Аудио-игры</h1>
-    <p class="voiicenote" id="voice-note">🔊 Проверяю звук…</p>
     <button class="menu-btn" style="--ac:255,107,107" onclick="showSetup('g1')">1️⃣ Картинка и звук <small>Совпадает ли услышанное корейское слово с картинкой? Кнопки «Да / Нет», «Снова прослушать», после ответа — объяснение. Кто первым наберёт 10 очков — победит!</small></button>
     <button class="menu-btn" style="--ac:255,159,67" onclick="showSetup('g2')">2️⃣ Пропущенное слово <small>Говорят 3 слова, на экране 4 картинки — найди картинку, которую НЕ назвали. Кто первым наберёт 10 очков — победит!</small></button>
     <button class="menu-btn" style="--ac:46,204,113" onclick="showSetup('g3')">3️⃣ Не та картинка <small>3 картинки, по записи называют 3 слова — одно не совпадает со своей картинкой. Угадай какое. Кто первым наберёт 10 очков — победит!</small></button>
