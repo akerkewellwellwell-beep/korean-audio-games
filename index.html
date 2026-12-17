@@ -7,18 +7,18 @@
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:'Segoe UI',system-ui,-apple-system,sans-serif;background:linear-gradient(135deg,#1e3a5f 0%,#2d1e5f 100%);min-height:100vh;color:#fff}
-#app{max-width:720px;margin:0 auto;padding:16px}
+#app{max-width:900px;margin:0 auto;padding:16px}
 h1{text-align:center;margin:24px 0 8px;font-size:2rem}
 .subtitle{text-align:center;opacity:.75;margin-bottom:8px}
 .voiicenote{text-align:center;opacity:.6;font-size:.85rem;margin-bottom:20px}
 .screen{display:none}
 .screen.active{display:block}
-.card{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.15);border-radius:16px;padding:20px;margin-bottom:16px}
+.card{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.15);border-radius:16px;padding:28px;margin-bottom:16px}
 .menu-btn{display:block;width:100%;margin:12px 0;padding:18px;font-size:1.1rem;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.2);color:#fff;border-radius:14px;cursor:pointer;text-align:left;transition:.2s;font-family:inherit}
 .menu-btn:hover{background:rgba(255,255,255,.22)}
 .menu-btn small{opacity:.7;display:block;margin-top:4px;font-weight:400}
 button{cursor:pointer;font-family:inherit}
-.btn{border:none;border-radius:12px;padding:14px 22px;font-size:1.05rem;font-weight:600;transition:.15s}
+.btn{border:none;border-radius:12px;padding:16px 26px;font-size:1.1rem;font-weight:600;transition:.15s}
 .btn:active{transform:scale(.97)}
 .btn-green{background:#2ecc71;color:#08341c}
 .btn-red{background:#e74c3c;color:#fff}
@@ -31,17 +31,17 @@ button{cursor:pointer;font-family:inherit}
 .team.active-turn{color:#ffd54f}
 .turn{font-size:.85rem;opacity:.85;text-align:center}
 .pic{text-align:center;margin:18px 0;line-height:1.2}
-.pic img{width:128px;height:128px}
+.pic img{width:150px;height:150px}
 .cards{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
 .pick{background:rgba(255,255,255,.1);border:2px solid rgba(255,255,255,.25);border-radius:16px;padding:16px;font-size:72px;line-height:1.1;cursor:pointer;transition:.15s;color:#fff;min-width:110px}
-.pick img{width:80px;height:80px;display:block;margin:0 auto}
+.pick img{width:88px;height:88px;display:block;margin:0 auto}
 .pick:hover{background:rgba(255,255,255,.25);transform:scale(1.05)}
 .pick:disabled{cursor:default;transform:none}
 .pick.correct{border-color:#2ecc71;background:rgba(46,204,113,.3)}
 .pick.wrong{border-color:#e74c3c;background:rgba(231,76,60,.3)}
 .pick.dim{opacity:.45}
 .pick .num{display:block;font-size:14px;opacity:.75;margin-bottom:6px}
-.memgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;max-width:460px;margin:16px auto}
+.memgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;max-width:520px;margin:16px auto}
 .memcard{aspect-ratio:3/4;background:none;border:none;padding:0;perspective:600px;cursor:pointer}
 .memcard:disabled{cursor:default}
 .memcard .inner{position:relative;display:block;width:100%;height:100%;transform-style:preserve-3d;transition:transform .45s}
@@ -53,19 +53,24 @@ button{cursor:pointer;font-family:inherit}
 .memcard .front .word{font-size:1.2rem;font-weight:700;text-align:center;line-height:1.25;padding:2px}
 .memcard.found .front{border:2px solid #2ecc71;box-shadow:0 0 12px rgba(46,204,113,.45)}
 @media(max-width:480px){.memgrid{grid-template-columns:repeat(3,1fr);max-width:340px}}
-.gq-sent{font-size:1.5rem;text-align:center;font-weight:600;margin:18px 0;line-height:1.6;word-break:keep-all}
+.gq-sent{font-size:1.75rem;text-align:center;font-weight:600;margin:18px 0;line-height:1.6;word-break:keep-all}
 .gq-sent .blank{display:inline-block;min-width:80px;border-bottom:3px solid #ffd54f;color:#ffd54f;font-weight:700;text-align:center}
 .gq-opt{flex:1;min-width:150px;font-size:1.15rem;line-height:1.3}
 .gq-opt small{font-size:.85rem;opacity:.85}
 .opt-right{background:#2ecc71!important;color:#08341c!important}
 .opt-wrong{background:#e74c3c!important;color:#fff!important}
-.feedback{margin-top:16px;padding:16px;border-radius:12px;font-size:1.05rem;display:none;line-height:1.5}
+.win-overlay{position:fixed;inset:0;background:rgba(10,15,30,.82);backdrop-filter:blur(4px);z-index:9998;align-items:center;justify-content:center}
+.win-card{background:linear-gradient(145deg,#2d1e5f,#1e3a5f);border:2px solid #ffd54f;border-radius:24px;padding:44px 52px;text-align:center;max-width:90%;box-shadow:0 0 70px rgba(255,213,79,.4)}
+.win-emoji{font-size:80px}
+.win-name{font-size:2.2rem;font-weight:800;margin:12px 0 8px;color:#ffd54f;word-break:break-word}
+.win-sub{font-size:1.2rem;opacity:.92;line-height:1.6}
+.feedback{margin-top:16px;padding:18px;border-radius:12px;font-size:1.15rem;display:none;line-height:1.5}
 .feedback.show{display:block}
 .feedback.good{background:rgba(46,204,113,.2);border:1px solid #2ecc71}
 .feedback.bad{background:rgba(231,76,60,.2);border:1px solid #e74c3c}
 .feedback b{font-size:1.15rem}
 .fbimg{width:26px;height:26px;vertical-align:-6px;margin:0 3px}
-.question{font-size:1.25rem;text-align:center;font-weight:700;margin-bottom:8px}
+.question{font-size:1.4rem;text-align:center;font-weight:700;margin-bottom:8px}
 .hint{text-align:center;opacity:.7;font-size:.95rem;margin-bottom:6px}
 .top{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;gap:10px}
 input[type=text]{background:rgba(0,0,0,.3);border:1px solid rgba(255,255,255,.3);border-radius:10px;padding:10px 14px;color:#fff;font-size:1rem;width:100%;font-family:inherit}
@@ -85,9 +90,9 @@ label{display:block;margin:12px 0 6px;font-size:.95rem;opacity:.9}
     <h1>🎧 Аудио-игры</h1>
     <p class="subtitle">Корейский язык — базовые слова из уроков 01–07 учебника</p>
     <p class="voiicenote" id="voice-note">🔊 Проверяю звук…</p>
-    <button class="menu-btn" onclick="showSetup('g1')">1️⃣ Картинка и звук <small>Совпадает ли услышанное корейское слово с картинкой? Кнопки «Да / Нет», «Снова прослушать», после ответа — объяснение</small></button>
-    <button class="menu-btn" onclick="showSetup('g2')">2️⃣ Пропущенное слово <small>Говорят 3 слова, на экране 4 картинки — найди картинку, которую НЕ назвали</small></button>
-    <button class="menu-btn" onclick="showSetup('g3')">3️⃣ Не та картинка <small>3 картинки, по записи называют 3 слова — одно не совпадает со своей картинкой. Угадай какое</small></button>
+    <button class="menu-btn" onclick="showSetup('g1')">1️⃣ Картинка и звук <small>Совпадает ли услышанное корейское слово с картинкой? Кнопки «Да / Нет», «Снова прослушать», после ответа — объяснение. Кто первым наберёт 10 очков — победит!</small></button>
+    <button class="menu-btn" onclick="showSetup('g2')">2️⃣ Пропущенное слово <small>Говорят 3 слова, на экране 4 картинки — найди картинку, которую НЕ назвали. Кто первым наберёт 10 очков — победит!</small></button>
+    <button class="menu-btn" onclick="showSetup('g3')">3️⃣ Не та картинка <small>3 картинки, по записи называют 3 слова — одно не совпадает со своей картинкой. Угадай какое. Кто первым наберёт 10 очков — победит!</small></button>
     <button class="menu-btn" onclick="showSetup('g4')">4️⃣ Найди пару <small>Памятка: 12 закрытых карточек — слова и картинки. Сбери все 6 пар: пара найдена — ходишь снова, промах — ход переходит сопернику</small></button>
     <button class="menu-btn" onclick="showSetup('g5')">5️⃣ Настоящее или прошедшее <small>Предложение с пропуском: -아/어요 или -았/었-? Временное слово подскажет. Кто первым наберёт 7 очков — победил</small></button>
     <button class="menu-btn" onclick="showSetup('g6')">6️⃣ Подлежащее или дополнение <small>Какая частица: 이/가 (кто/что есть) или 을/를 (что едим, читаем…)? Кто первым наберёт 7 очков — победил</small></button>
@@ -128,7 +133,6 @@ label{display:block;margin:12px 0 6px;font-size:.95rem;opacity:.9}
     <div class="card">
       <div class="question">Соответствует ли картина звуку?</div>
       <div class="pic" id="g1-pic"></div>
-      <div class="hint" id="g1-hint">Слушайте слово и решите, совпадает ли оно с картинкой</div>
       <div class="row">
         <button class="btn btn-blue big-listen" id="g1-replay" onclick="g1Replay()">🔊 Снова прослушать</button>
       </div>
@@ -136,6 +140,7 @@ label{display:block;margin:12px 0 6px;font-size:.95rem;opacity:.9}
         <button class="btn btn-red" id="g1-no" onclick="g1Answer(false)">✖ Нет</button>
         <button class="btn btn-green" id="g1-yes" onclick="g1Answer(true)">✔ Да</button>
       </div>
+      <div class="hint" id="g1-hint">Слушайте слово и решите, совпадает ли оно с картинкой. Цель — 10 очков.</div>
       <div class="feedback" id="g1-fb"></div>
       <div class="row" style="margin-top:14px">
         <button class="btn btn-gray" id="g1-next" style="display:none" onclick="g1Next()">Дальше ➜</button>
@@ -156,11 +161,11 @@ label{display:block;margin:12px 0 6px;font-size:.95rem;opacity:.9}
     </div>
     <div class="card">
       <div class="question">Найди слово, которое НЕ сказали</div>
-      <div class="hint">Прослушай запись: назовут 3 слова из 4 картинок. Нажми на картинку, которую не назвали.</div>
       <div class="cards" id="g2-cards" style="margin:16px 0"></div>
       <div class="row">
         <button class="btn btn-blue big-listen" id="g2-replay" onclick="g2Replay()">🔊 Снова прослушать</button>
       </div>
+      <div class="hint">Прослушай запись: назовут 3 слова из 4 картинок. Нажми на картинку, которую не назвали. Цель — 10 очков.</div>
       <div class="feedback" id="g2-fb"></div>
       <div class="row" style="margin-top:14px">
         <button class="btn btn-gray" id="g2-next" style="display:none" onclick="g2Next()">Дальше ➜</button>
@@ -181,11 +186,11 @@ label{display:block;margin:12px 0 6px;font-size:.95rem;opacity:.9}
     </div>
     <div class="card">
       <div class="question">Какое слово не совпадает с картинкой?</div>
-      <div class="hint">На экране 3 картинки, по записи называют 3 слова по порядку (№1, №2, №3). Одно слово не подходит к своей картинке — нажми на неё.</div>
       <div class="cards" id="g3-cards" style="margin:16px 0"></div>
       <div class="row">
         <button class="btn btn-blue big-listen" id="g3-replay" onclick="g3Replay()">🔊 Снова прослушать</button>
       </div>
+      <div class="hint">На экране 3 картинки, по записи называют 3 слова по порядку (№1, №2, №3). Одно слово не подходит к своей картинке — нажми на неё. Цель — 10 очков.</div>
       <div class="feedback" id="g3-fb"></div>
       <div class="row" style="margin-top:14px">
         <button class="btn btn-gray" id="g3-next" style="display:none" onclick="g3Next()">Дальше ➜</button>
@@ -206,8 +211,8 @@ label{display:block;margin:12px 0 6px;font-size:.95rem;opacity:.9}
     </div>
     <div class="card">
       <div class="question">Найди пары: слово + картинка</div>
-      <div class="hint">Открывай по две карточки. Если слово и картинка совпадают — пара остаётся открытой, и ваша команда ходит снова. Если нет — карточки закроются, и ход переходит сопернику.</div>
       <div class="memgrid" id="g4-cards"></div>
+      <div class="hint">Открывай по две карточки. Если слово и картинка совпадают — пара остаётся открытой, и ваша команда ходит снова. Если нет — карточки закроются, и ход переходит сопернику. Кто соберёт больше пар — победит.</div>
       <div class="feedback" id="g4-fb"></div>
       <div class="row" style="margin-top:14px">
         <button class="btn btn-gray" id="g4-next" style="display:none" onclick="g4Next()">Новая игра ➜</button>
@@ -229,11 +234,11 @@ label{display:block;margin:12px 0 6px;font-size:.95rem;opacity:.9}
     <div class="card">
       <div class="question">Настоящее или прошедшее?</div>
       <div class="gq-sent" id="g5-sent"></div>
-      <div class="hint">Временное слово подскажет: 오늘, 지금, 매일 — настоящее; 어제, 지난주, 방금 — прошедшее. Цель — 7 очков.</div>
       <div class="row" style="margin-top:14px">
         <button class="btn btn-gray gq-opt" id="g5-o0" onclick="gqAnswer(0)">Настоящее<br><small>-아/어요</small></button>
         <button class="btn btn-gray gq-opt" id="g5-o1" onclick="gqAnswer(1)">Прошедшее<br><small>-았/었-</small></button>
       </div>
+      <div class="hint">Временное слово подскажет: 오늘, 지금, 매일 — настоящее; 어제, 지난주, 방금 — прошедшее. Цель — 7 очков.</div>
       <div class="feedback" id="g5-fb"></div>
       <div class="row" style="margin-top:14px">
         <button class="btn btn-gray" id="g5-next" style="display:none" onclick="gqNext()">Дальше ➜</button>
@@ -255,11 +260,11 @@ label{display:block;margin:12px 0 6px;font-size:.95rem;opacity:.9}
     <div class="card">
       <div class="question">Какая частица сюда?</div>
       <div class="gq-sent" id="g6-sent"></div>
-      <div class="hint">Слово — подлежащее (кто/что есть) → 이/가. Слово — дополнение (что едим, что читаем) → 을/를. Цель — 7 очков.</div>
       <div class="row" style="margin-top:14px">
         <button class="btn btn-gray gq-opt" id="g6-o0" onclick="gqAnswer(0)">이/가<br><small>подлежащее</small></button>
         <button class="btn btn-gray gq-opt" id="g6-o1" onclick="gqAnswer(1)">을/를<br><small>дополнение</small></button>
       </div>
+      <div class="hint">Слово — подлежащее (кто/что есть) → 이/가. Слово — дополнение (что едим, что читаем) → 을/를. Цель — 7 очков.</div>
       <div class="feedback" id="g6-fb"></div>
       <div class="row" style="margin-top:14px">
         <button class="btn btn-gray" id="g6-next" style="display:none" onclick="gqNext()">Дальше ➜</button>
@@ -281,11 +286,11 @@ label{display:block;margin:12px 0 6px;font-size:.95rem;opacity:.9}
     <div class="card">
       <div class="question">Какое окончание?</div>
       <div class="gq-sent" id="g7-sent"></div>
-      <div class="hint">Существительное → -이에요/예요. Глагол или прилагательное → -아/어요. Цель — 7 очков.</div>
       <div class="row" style="margin-top:14px">
         <button class="btn btn-gray gq-opt" id="g7-o0" onclick="gqAnswer(0)">-이에요/예요<br><small>существительное</small></button>
         <button class="btn btn-gray gq-opt" id="g7-o1" onclick="gqAnswer(1)">-아/어요<br><small>глагол, прилаг.</small></button>
       </div>
+      <div class="hint">Существительное → -이에요/예요. Глагол или прилагательное → -아/어요. Цель — 7 очков.</div>
       <div class="feedback" id="g7-fb"></div>
       <div class="row" style="margin-top:14px">
         <button class="btn btn-gray" id="g7-next" style="display:none" onclick="gqNext()">Дальше ➜</button>
@@ -293,6 +298,19 @@ label{display:block;margin:12px 0 6px;font-size:.95rem;opacity:.9}
     </div>
   </section>
 
+</div>
+
+<!-- ЭКРАН ПОБЕДЫ -->
+<div id="win-overlay" class="win-overlay" style="display:none">
+  <div class="win-card">
+    <div class="win-emoji">🏆</div>
+    <div class="win-name" id="win-name"></div>
+    <div class="win-sub" id="win-sub"></div>
+    <div class="row" style="margin-top:24px">
+      <button class="btn btn-gray" onclick="winToMenu()">🏠 В меню</button>
+      <button class="btn btn-green" onclick="winAgain()">🔁 Играть ещё ➜</button>
+    </div>
+  </div>
 </div>
 
 <script>
@@ -540,7 +558,7 @@ function g1Round(){
   if(!match){do{wordIdx=randInt(WORDS.length);}while(wordIdx===picIdx);}
   g1={picIdx,wordIdx,match,answered:false};
   $('g1-pic').innerHTML='<img src="'+imgSrc(picIdx)+'" alt="">';
-  $('g1-hint').textContent='Слушайте слово и решите, совпадает ли оно с картинкой';
+  $('g1-hint').textContent='Слушайте слово и решите, совпадает ли оно с картинкой. Цель — 10 очков.';
   $('g1-fb').className='feedback';$('g1-fb').innerHTML='';
   $('g1-next').style.display='none';
   $('g1-yes').disabled=false;$('g1-no').disabled=false;$('g1-replay').disabled=false;
@@ -559,6 +577,10 @@ function g1Answer(yes){
     'Слово: '+imgTag(g1.wordIdx)+wName(g1.wordIdx)+'<br>'+
     (g1.match?'Слово совпадает с картинкой.':'Слово НЕ совпадает с картинкой.');
   $('g1-yes').disabled=true;$('g1-no').disabled=true;$('g1-replay').disabled=true;
+  if(ok&&scores[current]>=WIN13){
+    showWin(names[current],'Первым набрал(а) '+WIN13+' очков!<br>'+names[0]+': '+scores[0]+' • '+names[1]+': '+scores[1],'g1');
+    return;
+  }
   $('g1-next').style.display='inline-block';
 }
 function g1Next(){nextTurn('g1',g1Round);}
@@ -601,6 +623,10 @@ function g2Pick(i){
     'Сказали: '+spoken.join(', ')+'<br>'+
     'Не назвали: '+imgTag(g2.pics[g2.silent])+wName(g2.pics[g2.silent]);
   $('g2-replay').disabled=true;
+  if(ok&&scores[current]>=WIN13){
+    showWin(names[current],'Первым набрал(а) '+WIN13+' очков!<br>'+names[0]+': '+scores[0]+' • '+names[1]+': '+scores[1],'g2');
+    return;
+  }
   $('g2-next').style.display='inline-block';
 }
 function g2Next(){nextTurn('g2',g2Round);}
@@ -647,6 +673,10 @@ function g3Pick(i){
     'Слова по порядку: '+g3.words.map(wName).join(', ')+'<br>'+
     'Картинка №'+(g3.m+1)+': '+imgTag(g3.pics[g3.m])+WORDS[g3.pics[g3.m]].ru+', а слово было '+imgTag(g3.words[g3.m])+wName(g3.words[g3.m])+' — вот это не совпадает.';
   $('g3-replay').disabled=true;
+  if(ok&&scores[current]>=WIN13){
+    showWin(names[current],'Первым набрал(а) '+WIN13+' очков!<br>'+names[0]+': '+scores[0]+' • '+names[1]+': '+scores[1],'g3');
+    return;
+  }
   $('g3-next').style.display='inline-block';
 }
 function g3Next(){nextTurn('g3',g3Round);}
@@ -705,11 +735,9 @@ function g4Click(i){
 }
 function g4End(){
   g4.lock=true;
-  const fb=$('g4-fb');
-  fb.className='feedback show good';
-  const win=scores[0]===scores[1]?'Ничья!':(scores[0]>scores[1]?names[0]+' — победили!':names[1]+' — победили!');
-  fb.innerHTML='🎉 <b>Все пары найдены!</b><br>'+win+'<br>Пары: '+names[0]+' — '+scores[0]+', '+names[1]+' — '+scores[1];
-  $('g4-next').style.display='inline-block';
+  const sub='Все 6 пар найдены!<br>Пары: '+names[0]+' — '+scores[0]+', '+names[1]+' — '+scores[1];
+  if(scores[0]===scores[1])showWin('Ничья!',sub,'g4');
+  else showWin(scores[0]>scores[1]?names[0]:names[1],(scores[0]>scores[1]?names[0]:names[1])+' собирает больше пар!<br>'+sub,'g4');
 }
 function g4Next(){g4NewBoard(true);}
 
@@ -813,12 +841,11 @@ function gqAnswer(i){
   paintScores(key);
   if(ok&&scores[current]>=GQ_TARGET){
     gq.won=true;
-    fb.innerHTML+='<br>🎉 <b>'+names[current]+' набирает '+GQ_TARGET+' очков — победа!</b>';
-    $(key+'-next').textContent='Новая игра ➜';
+    showWin(names[current],'Первым набрал(а) '+GQ_TARGET+' очков!<br>'+names[0]+': '+scores[0]+' • '+names[1]+': '+scores[1],key);
   }else{
     $(key+'-next').textContent='Дальше ➜';
+    $(key+'-next').style.display='inline-block';
   }
-  $(key+'-next').style.display='inline-block';
 }
 function gqNext(){
   if(!gq)return;
@@ -834,6 +861,98 @@ function gqNext(){
   gq.pos=(gq.pos+1)%gq.items.length;
   paintScores(gq.key);
   gqRound();
+}
+
+/* ---------- ПОБЕДА: экран, фанфары, конфетти ---------- */
+const WIN13=10;
+let winGame=null;
+function showWin(name,sub,gameKey){
+  winGame=gameKey;
+  $('win-name').textContent=name+' — победил!';
+  $('win-sub').innerHTML=sub;
+  document.getElementById('win-overlay').style.display='flex';
+  playFanfare();
+  startConfetti();
+}
+function hideWin(){
+  stopConfetti();
+  document.getElementById('win-overlay').style.display='none';
+}
+function winAgain(){
+  hideWin();
+  const g=winGame;winGame=null;
+  if(g&&FRESH[g])FRESH[g]();
+}
+function winToMenu(){
+  hideWin();
+  winGame=null;
+  toMenu();
+}
+function gqFresh(key){
+  show(key);
+  scores=[0,0];current=1-current;roundNo=1;
+  paintScores(key);
+  gq={key,items:shuffle(GQ[key].items),pos:0,answered:false,won:false,lastOk:false};
+  gqRound();
+}
+const FRESH={
+  g1:()=>{show('g1');scores=[0,0];current=1-current;roundNo=1;paintScores('g1');g1Round();},
+  g2:()=>{show('g2');scores=[0,0];current=1-current;roundNo=1;paintScores('g2');g2Round();},
+  g3:()=>{show('g3');scores=[0,0];current=1-current;roundNo=1;paintScores('g3');g3Round();},
+  g4:()=>{show('g4');scores=[0,0];current=1-current;roundNo=1;paintScores('g4');g4NewBoard(false);},
+  g5:()=>gqFresh('g5'),
+  g6:()=>gqFresh('g6'),
+  g7:()=>gqFresh('g7')
+};
+let audioCtx=null;
+function playFanfare(){
+  try{
+    const AC=window.AudioContext||window.webkitAudioContext;
+    if(!AC)return;
+    audioCtx=audioCtx||new AC();
+    if(audioCtx.state==='suspended')audioCtx.resume();
+    const t0=audioCtx.currentTime+0.05;
+    const notes=[523.25,659.25,783.99,1046.5,783.99,1046.5,1318.5];
+    notes.forEach((f,i)=>{
+      const o=audioCtx.createOscillator(),g=audioCtx.createGain();
+      o.type='triangle';o.frequency.value=f;
+      const t=t0+i*0.13;
+      g.gain.setValueAtTime(0.0001,t);
+      g.gain.exponentialRampToValueAtTime(0.25,t+0.03);
+      g.gain.exponentialRampToValueAtTime(0.0001,t+0.32);
+      o.connect(g);g.connect(audioCtx.destination);
+      o.start(t);o.stop(t+0.35);
+    });
+  }catch(e){}
+}
+let confettiCanvas=null,confettiRAF=null;
+function startConfetti(){
+  stopConfetti();
+  confettiCanvas=document.createElement('canvas');
+  confettiCanvas.style.cssText='position:fixed;left:0;top:0;width:100vw;height:100vh;pointer-events:none;z-index:10000';
+  document.body.appendChild(confettiCanvas);
+  confettiCanvas.width=window.innerWidth;confettiCanvas.height=window.innerHeight;
+  const ctx=confettiCanvas.getContext('2d');
+  const colors=['#ffd54f','#ff6b6b','#4ecdc4','#a78bfa','#f9f871','#ff9f43','#54a0ff','#2ecc71'];
+  const parts=[];
+  const newPart=init=>({x:Math.random()*confettiCanvas.width,y:init?Math.random()*-confettiCanvas.height:-20,vx:(Math.random()-0.5)*2.5,vy:2+Math.random()*3,w:6+Math.random()*8,h:8+Math.random()*10,rot:Math.random()*Math.PI,vr:(Math.random()-0.5)*0.25,color:colors[randInt(colors.length)],round:Math.random()<0.3});
+  for(let i=0;i<160;i++)parts.push(newPart(true));
+  (function tick(){
+    ctx.clearRect(0,0,confettiCanvas.width,confettiCanvas.height);
+    parts.forEach(p=>{
+      p.x+=p.vx;p.y+=p.vy;p.rot+=p.vr;
+      if(p.y>confettiCanvas.height+20)Object.assign(p,newPart(false));
+      ctx.save();ctx.translate(p.x,p.y);ctx.rotate(p.rot);ctx.fillStyle=p.color;
+      if(p.round){ctx.beginPath();ctx.arc(0,0,p.w/2,0,7);ctx.fill();}
+      else ctx.fillRect(-p.w/2,-p.h/2,p.w,p.h);
+      ctx.restore();
+    });
+    confettiRAF=requestAnimationFrame(tick);
+  })();
+}
+function stopConfetti(){
+  if(confettiRAF){cancelAnimationFrame(confettiRAF);confettiRAF=null;}
+  if(confettiCanvas){confettiCanvas.remove();confettiCanvas=null;}
 }
 </script>
 </body>
